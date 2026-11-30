@@ -117,7 +117,7 @@ func TestPortfolioDemo(t *testing.T) {
 	if !strings.Contains(body, "<!DOCTYPE html>") {
 		t.Errorf("Response does not contain <!DOCTYPE html>")
 	}
-	if !strings.Contains(body, "Portfolio Demo") {
-		t.Errorf("Response missing card name 'Portfolio Demo'")
+	if !strings.Contains(body, "Alex Rivera") {
+		t.Errorf("Response missing user name 'Alex Rivera'")
 	}
 }

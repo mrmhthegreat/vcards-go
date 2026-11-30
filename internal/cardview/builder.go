@@ -53,6 +53,11 @@ func (b *Builder) Build() *View {
 	v := &View{}
 	alias := c.URLAlias
 
+	us := map[string]string{}
+	for _, s := range b.UserSets {
+		us[s.Key] = s.Value
+	}
+
 	// ---- V (card fields) -------------------------------------------------
 	tv := &V{
 		ID: c.ID, UrlAlias: alias, Name: c.Name, Occupation: c.Occupation,
@@ -178,10 +183,18 @@ func (b *Builder) Build() *View {
 		}
 	}
 	for _, p := range c.Products {
+		sym, code := "$", "USD"
+		if p.CurrencyID > 0 {
+			sym, code = currencyOf(strconv.Itoa(int(p.CurrencyID)))
+		} else if cid := us["currency_id"]; cid != "" {
+			sym, code = currencyOf(cid)
+		}
+		curr := &Currency{CurrencyCode: code, CurrencyIcon: sym, CurrencySymbol: sym}
 		pv := Product{
 			ID: p.ID, Name: p.Name, Description: p.Description,
 			Price: p.PriceFloat(), ProductIcon: p.Icon, ProductUrl: p.ProductURL,
 			CoverUrl: p.ImageURL, CurrencyId: p.CurrencyID,
+			Currency:  curr,
 			StoreName: p.StoreName, UrlAlias: alias,
 		}
 		if p.ImageURL != "" {
@@ -267,10 +280,6 @@ func (b *Builder) Build() *View {
 	v.Iframes = tv.Iframes
 
 	// ---- user settings ---------------------------------------------------
-	us := map[string]string{}
-	for _, s := range b.UserSets {
-		us[s.Key] = s.Value
-	}
 	enableAff, _ := strconv.Atoi(us["enable_affiliation"])
 	if b.Card != nil && b.Card.EnableAffiliation > 0 {
 		enableAff = b.Card.EnableAffiliation
@@ -298,11 +307,12 @@ func (b *Builder) Build() *View {
 	if p := us["pwa_icon"]; p != "" {
 		v.PWAIcon = p
 	}
+	sym, code := "$", "USD"
 	if cid := us["currency_id"]; cid != "" {
-		sym, code := currencyOf(cid)
-		v.Currency = &Currency{CurrencyCode: code, CurrencyIcon: sym, CurrencySymbol: sym}
-		v.UserCurrencyIcon = sym
+		sym, code = currencyOf(cid)
 	}
+	v.Currency = &Currency{CurrencyCode: code, CurrencyIcon: sym, CurrencySymbol: sym}
+	v.UserCurrencyIcon = sym
 	// payment methods offered on the card
 	for _, k := range []string{"stripe_enable", "paypal_enable", "paytack_enable",
 		"phonepe_enable", "manually_payment", "rozorpay_enable", "mercado_pago_enable",
@@ -405,7 +415,10 @@ func (b *Builder) Build() *View {
 	}
 	v.DatetimeMethod = 1
 	v.DefaultCountryCode = "+1"
-	v.HideDecimal = false
+	v.HideDecimal = 0
+	if us["hide_decimal"] == "1" || us["hide_decimal"] == "true" {
+		v.HideDecimal = 1
+	}
 	v.Feat = b.Features
 	v.LocParts = strings.Split(c.LocationURL, "/")
 

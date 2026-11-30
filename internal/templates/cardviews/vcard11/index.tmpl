@@ -258,11 +258,11 @@
                                                 </p>
                                             </div>
                                             {{if eq $.V.ShowServiceEnquiryBtn 1}}
-                                                {{if .LastService.ServiceUrl}}
+                                                {{if and $.LastService $.LastService.ServiceUrl}}
                                                     <div class="mb-2">
-                                                        <a href="{{or .LastService.ServiceUrl "javascript:void(0)"}}"
-                                                            target="{{if .LastService.ServiceUrl}}_blank{{else}}{{end}}"
-                                                            class="btn btn-primary-enquiry {{if not .LastService.ServiceUrl}} disabled {{end}}">
+                                                        <a href="{{or $.LastService.ServiceUrl "javascript:void(0)"}}"
+                                                            target="{{if $.LastService.ServiceUrl}}_blank{{else}}{{end}}"
+                                                            class="btn btn-primary-enquiry {{if not $.LastService.ServiceUrl}} disabled {{end}}">
                                                             <span>{{t "messages.contact_us.enquiry"}}</span>
                                                         </a>
                                                     </div>

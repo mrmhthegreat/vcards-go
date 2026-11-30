@@ -73,7 +73,7 @@ type View struct {
 	InquiryEnabled                             int
 	ContactRequestEnabled                      int
 	DatetimeMethod                             int
-	HideDecimal                                bool
+	HideDecimal                                int
 	DefaultCountryCode                         string
 	PasswordUnlocked                           bool
 	Now                                        string
