@@ -1,0 +1,17 @@
+/* vCards Go — theme 38 "Taupe" (ported from original vcard38.css) */
+@import url('https://fonts.googleapis.com/css2?family=Secular+One&family=Nunito:wght@400;500;600;700;800&display=swap');
+.theme-t38 {
+  --vc-a: #716659; --vc-a2: #a89a88;
+  --vc-bg: #ffffff; --vc-surface: #f4f2f0; --vc-text: #716659; --vc-muted: #a39a8e;
+  --vc-display: "Secular One", Georgia, serif;
+  background: #ffffff; color: #716659;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t38 h1, .theme-t38 h2, .theme-t38 h3 { font-family: "Secular One", Georgia, serif; }
+.theme-t38 .vc-service,.theme-t38 .vc-product,.theme-t38 .vc-action,.theme-t38 .vc-facts div,.theme-t38 .vc-contact-row{
+  background:#f4f2f0}
+.theme-t38 .vc-quote{background:#f4f2f0}
+.theme-t38 .vc-heading{color:#716659}
+.theme-t38 .vc-btn{background:#716659; color:#fff}
+.theme-t38 .vc-btn:hover{filter:brightness(1.08)}
+}

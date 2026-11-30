@@ -1,0 +1,23 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{with .Data}}{{with .Card}}{{.Language}}{{end}}{{end}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<meta name="description" content="{{with .Data}}{{with .Card}}{{truncate .Description 150}}{{end}}{{end}}">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/vcard.css">
+{{with .Data}}{{with .Theme}}
+<link rel="stylesheet" href="/assets/css/themes/{{.Key}}.css">
+{{end}}{{end}}
+{{with .Data}}{{with .Card}}
+<style>:root{--vc-primary:{{.PrimaryColor}};--vc-bg:{{.BackgroundColor}};--vc-text:{{.TextColor}};}{{.CustomCSS}}</style>
+{{end}}{{end}}
+</head>
+<body class="card-body">
+{{template "flash" .}}
+{{block "content" .}}{{end}}
+{{with .Data}}{{with .Card}}{{if .CustomJS}}<script>{{.CustomJS}}</script>{{end}}{{end}}{{end}}
+<script src="/assets/js/app.js"></script>
+</body>
+</html>{{end}}

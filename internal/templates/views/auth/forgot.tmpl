@@ -1,0 +1,12 @@
+{{define "content"}}
+<div class="auth-card">
+  <h1>{{.Tr "auth.reset_title"}}</h1>
+  <p class="muted">Enter your account email and we will send you a reset link (valid one hour).</p>
+  <form method="post" action="/forgot-password" class="form">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <label>{{.Tr "auth.email"}}<input type="email" name="email" required autofocus></label>
+    <button class="btn btn-primary btn-block" type="submit">{{.Tr "auth.reset_btn"}}</button>
+  </form>
+  <p class="auth-alt"><a href="/login">← {{.Tr "auth.login_btn"}}</a></p>
+</div>
+{{end}}

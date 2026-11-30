@@ -1,0 +1,51 @@
+{{define "content"}}
+<div class="page-head"><h1>Affiliate program</h1></div>
+<div class="grid-2">
+  <div class="card">
+    <h2>Program settings</h2>
+    <p class="muted">Commission: <b>{{.Data.Amount}}{{if eq .Data.Kind "percentage"}}%{{else}} flat{{end}}</b> of every paid subscription.</p>
+    <p class="muted">Edit these in <a href="/admin/settings">Settings</a> — keys <code>enable_affiliation</code>, <code>affiliation_amount</code>, <code>affiliation_amount_type</code>.</p>
+    <h2>Top affiliates</h2>
+    {{if .Data.Rows}}
+    <table class="table">
+      <thead><tr><th>Affiliate</th><th>Code</th><th>Earned</th><th>Balance</th><th>Referrals</th></tr></thead>
+      <tbody>
+      {{range .Data.Rows}}
+      <tr>
+        <td>{{.User.FullName}}<br><small class="muted">{{.User.Email}}</small></td>
+        <td><code>{{.User.AffiliateCode}}</code></td>
+        <td>{{printf "%.2f" .Stats.TotalEarned}}</td>
+        <td>{{printf "%.2f" .Stats.Balance}}</td>
+        <td>{{.Stats.Referred}}</td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}<p class="muted">No affiliates yet.</p>{{end}}
+  </div>
+  <div class="card">
+    <h2>Withdrawal requests</h2>
+    {{if .Data.Withdrawals}}
+    <table class="table">
+      <thead><tr><th>Affiliate</th><th>Amount</th><th>Status</th><th>Requested</th><th></th></tr></thead>
+      <tbody>
+      {{range .Data.Withdrawals}}
+      <tr>
+        <td>{{.Email}}</td>
+        <td>{{printf "%.2f" .Amount}}</td>
+        <td>{{if eq .IsApproved 1}}<span class="badge badge-success">approved</span>{{else if eq .IsApproved 2}}<span class="badge badge-danger">rejected</span>{{else}}<span class="badge badge-muted">pending</span>{{end}}</td>
+        <td>{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+        <td class="row-actions">
+          {{if eq .IsApproved 0}}
+          <form method="post" action="/admin/affiliates/{{.ID}}/approve" class="inline-form"><input type="hidden" name="_token" value="{{$.CSRF}}"><button class="btn btn-sm btn-success" type="submit">Approve</button></form>
+          <form method="post" action="/admin/affiliates/{{.ID}}/reject" class="inline-form"><input type="hidden" name="_token" value="{{$.CSRF}}"><button class="btn btn-sm btn-danger" type="submit">Reject</button></form>
+          {{end}}
+        </td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}<p class="muted">No withdrawal requests.</p>{{end}}
+  </div>
+</div>
+{{end}}

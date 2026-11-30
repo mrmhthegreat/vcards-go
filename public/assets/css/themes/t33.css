@@ -1,0 +1,18 @@
+/* vCards Go — theme 33 "Aurora" (ported from original vcard33.css) */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+.theme-t33 {
+  --vc-a: #7566e3; --vc-a2: #ce4d86;
+  --vc-bg: #efe6fb; --vc-surface: #ffffff; --vc-text: #34137c; --vc-muted: #8b7ab8;
+  --vc-display: "Figtree", Georgia, serif;
+  background: #efe6fb; color: #34137c;
+  font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t33 h1, .theme-t33 h2, .theme-t33 h3 { font-family: "Figtree", Georgia, serif; }
+.theme-t33 .vc-service,.theme-t33 .vc-product,.theme-t33 .vc-action,.theme-t33 .vc-facts div,.theme-t33 .vc-contact-row{
+  background:#ffffff}
+.theme-t33 .vc-quote{background:#ffffff}
+.theme-t33 .vc-heading{color:#7566e3}
+.theme-t33 .vc-btn{border-radius:999px}
+.theme-t33 .vc-btn{background:#7566e3; color:#fff}
+.theme-t33 .vc-btn:hover{filter:brightness(1.08)}
+}

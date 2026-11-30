@@ -1,0 +1,19 @@
+/* vCards Go — theme 10 "Mint Dark" (ported from original vcard10.css) */
+@import url('https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap');
+.theme-t10 {
+  --vc-a: #02daa7; --vc-a2: #019e75;
+  --vc-bg: #242630; --vc-surface: #31343f; --vc-text: #f2f4f8; --vc-muted: #a2a8bd;
+  --vc-display: "Work Sans", Georgia, serif;
+  background: #242630; color: #f2f4f8;
+  font-family: "Work Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t10 h1, .theme-t10 h2, .theme-t10 h3 { font-family: "Work Sans", Georgia, serif; }
+.theme-t10 .vc-service,.theme-t10 .vc-product,.theme-t10 .vc-action,.theme-t10 .vc-facts div,.theme-t10 .vc-contact-row{
+  background:#31343f; border-color:rgba(255,255,255,.09)}
+.theme-t10 .vc-form input,.theme-t10 .vc-form textarea{
+  background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); color:#f2f4f8}
+.theme-t10 .vc-apt-date,.theme-t10 .vc-apt-slot{background:rgba(255,255,255,.06)}
+.theme-t10 .vc-quote{background:#31343f}
+.theme-t10 .vc-btn{background:#02daa7; color:#fff}
+.theme-t10 .vc-btn:hover{filter:brightness(1.08)}
+}

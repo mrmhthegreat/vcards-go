@@ -1,0 +1,18 @@
+/* vCards Go — theme 29 "Rose" (ported from original vcard29.css) */
+@import url('https://fonts.googleapis.com/css2?family=Merienda:wght@400;500;600;700;800&display=swap');
+.theme-t29 {
+  --vc-a: #c82d4d; --vc-a2: #f7a8aa;
+  --vc-bg: #ffd6d7; --vc-surface: #fff5f5; --vc-text: #3c2024; --vc-muted: #a07b80;
+  --vc-display: "Merienda", Georgia, serif;
+  background: #ffd6d7; color: #3c2024;
+  font-family: "Merienda", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t29 h1, .theme-t29 h2, .theme-t29 h3 { font-family: "Merienda", Georgia, serif; }
+.theme-t29 .vc-service,.theme-t29 .vc-product,.theme-t29 .vc-action,.theme-t29 .vc-facts div,.theme-t29 .vc-contact-row{
+  background:#fff5f5}
+.theme-t29 .vc-quote{background:#fff5f5}
+.theme-t29 .vc-heading{color:#c82d4d}
+.theme-t29 .vc-btn{border-radius:999px}
+.theme-t29 .vc-btn{background:#c82d4d; color:#fff}
+.theme-t29 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,12 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+{{template "builder_form" .}}
+<div class="danger-zone card">
+  <h2>Danger zone</h2>
+  <form method="post" action="/dashboard/cards/{{.Data.Card.ID}}/delete" data-confirm="Delete this card and all its sections?">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <button class="btn btn-danger" type="submit">{{.Tr "card.delete"}}</button>
+  </form>
+</div>
+{{end}}

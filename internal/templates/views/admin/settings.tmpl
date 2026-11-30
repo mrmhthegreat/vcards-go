@@ -1,0 +1,64 @@
+{{define "content"}}
+{{with .Data}}
+<h1>Settings</h1>
+<form class="card form-card" method="post" action="/admin/settings">
+  <input type="hidden" name="_token" value="{{$.CSRF}}">
+  <h2>General</h2>
+  <div class="form-row">
+    <label>App name<input type="text" name="app_name" value="{{.Settings.app_name}}"></label>
+    <label>Default currency
+      <input type="text" name="currency" value="{{.Settings.currency}}" placeholder="USD">
+    </label>
+  </div>
+  <div class="form-row">
+    <label>Brand color<input type="text" name="brand_color" value="{{.Settings.brand_color}}" placeholder="#6366f1"></label>
+    <label class="check"><input type="checkbox" name="allow_registration" value="1" {{if eq .Settings.allow_registration "1"}}checked{{end}}> Allow public registration</label>
+  </div>
+  <label>Footer text<input type="text" name="footer_text" value="{{.Settings.footer_text}}"></label>
+
+  <h2>Social links</h2>
+  <div class="form-row-3">
+    <label>Facebook<input type="url" name="facebook_url" value="{{.Settings.facebook_url}}"></label>
+    <label>Twitter<input type="url" name="twitter_url" value="{{.Settings.twitter_url}}"></label>
+    <label>Instagram<input type="url" name="instagram_url" value="{{.Settings.instagram_url}}"></label>
+  </div>
+  <div class="form-row-3">
+    <label>LinkedIn<input type="url" name="linkedin_url" value="{{.Settings.linkedin_url}}"></label>
+    <span></span><span></span>
+  </div>
+
+  <h2>Payment gateways</h2>
+  <p class="muted">Gateway API keys are configured through environment variables (STRIPE_SECRET, RAZORPAY_KEY_ID, PAYPAL_CLIENT_ID, PAYSTACK_SECRET_KEY, FLUTTERWAVE_SECRET_KEY, PHONEPE_MERCHANT_ID, SSLCOMMERZ_STORE_ID, IYZICO_API_KEY, MERCADOPAGO_ACCESS_TOKEN, PAYFAST_MERCHANT_ID). Without keys the built-in sandbox simulator is used.</p>
+  <div class="form-row-3">
+    <label class="check"><input type="checkbox" name="stripe_enabled" value="1" {{if eq .Settings.stripe_enabled "1"}}checked{{end}}> Stripe enabled</label>
+    <label class="check"><input type="checkbox" name="razorpay_enabled" value="1" {{if eq .Settings.razorpay_enabled "1"}}checked{{end}}> Razorpay enabled</label>
+    <label class="check"><input type="checkbox" name="manual_enabled" value="1" {{if eq .Settings.manual_enabled "1"}}checked{{end}}> Manual payments enabled</label>
+  </div>
+  <div class="form-row-3">
+    <label class="check"><input type="checkbox" name="paypal_enabled" value="1" {{if eq .Settings.paypal_enabled "1"}}checked{{end}}> PayPal</label>
+    <label class="check"><input type="checkbox" name="paystack_enabled" value="1" {{if eq .Settings.paystack_enabled "1"}}checked{{end}}> Paystack</label>
+    <label class="check"><input type="checkbox" name="flutterwave_enabled" value="1" {{if eq .Settings.flutterwave_enabled "1"}}checked{{end}}> Flutterwave</label>
+    <label class="check"><input type="checkbox" name="phonepe_enabled" value="1" {{if eq .Settings.phonepe_enabled "1"}}checked{{end}}> PhonePe</label>
+    <label class="check"><input type="checkbox" name="sslcommerz_enabled" value="1" {{if eq .Settings.sslcommerz_enabled "1"}}checked{{end}}> SSLCommerz</label>
+    <label class="check"><input type="checkbox" name="iyzico_enabled" value="1" {{if eq .Settings.iyzico_enabled "1"}}checked{{end}}> iyzico</label>
+    <label class="check"><input type="checkbox" name="mercadopago_enabled" value="1" {{if eq .Settings.mercadopago_enabled "1"}}checked{{end}}> Mercado Pago</label>
+    <label class="check"><input type="checkbox" name="payfast_enabled" value="1" {{if eq .Settings.payfast_enabled "1"}}checked{{end}}> Payfast</label>
+  </div>
+
+  <h2>Affiliate program</h2>
+  <div class="form-row-3">
+    <label class="check"><input type="checkbox" name="enable_affiliation" value="1" {{if eq .Settings.enable_affiliation "1"}}checked{{end}}> Affiliate program enabled</label>
+    <label>Commission amount<input type="number" step="0.01" min="0" name="affiliation_amount" value="{{.Settings.affiliation_amount}}"></label>
+    <label>Commission type
+      <select name="affiliation_amount_type">
+        <option value="percentage" {{if eq .Settings.affiliation_amount_type "percentage"}}selected{{end}}>Percentage of subscription</option>
+        <option value="fixed" {{if eq .Settings.affiliation_amount_type "fixed"}}selected{{end}}>Fixed amount</option>
+      </select>
+    </label>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Save settings</button>
+  </div>
+</form>
+{{end}}
+{{end}}

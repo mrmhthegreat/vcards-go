@@ -1,0 +1,186 @@
+<div class="modal fade appointment-modal" {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}} id="AppointmentModal" tabindex="-1"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content" {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+            <div class="modal-header">
+                <h5 class="modal-title">{{t "messages.make_appointment"}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addAppointmentForm" method="POST" action="{{$.CardURLFull}}"> <input type="hidden" name="_csrf" value="{{$.CSRF}}">
+            <div class="modal-body">
+                <div class="alert alert-danger fs-4 text-white d-flex align-items-center d-none" role="alert"
+                    id="countryValidationErrorsBox"><i class="fa-solid fa-face-frown me-5"></i>
+                </div> <input type="hidden" name="from_time" id="timeSlot" >
+                <input type="hidden" name="to_time" id="toTime" >
+                <input type="hidden" name="date" id="Date" >
+                <input type="hidden" name="vcard_id" value=".V.ID" id="vCardId" >
+                <div class="mb-3 form-group">
+                    <label for="name" class="form-label required" >{{sprint "%s :" (t "messages.common.name")}}</label>
+                    <input type="text" name="name" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_name"}}" id="paypalIntUserName" >
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label required " >{{sprint "%s :" (t "messages.common.email")}}</label>
+                    <input type="text" name="email" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_email"}}" id="paypalIntUserEmail" >
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label" >{{sprint "%s :" (t "messages.common.phone")}}</label>
+                    <input type="text" name="phone" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_phone"}}" id="paypalIntUserPhone" onkeyup="if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g, &quot;&quot;)" >
+                </div>
+
+                
+                {{if gt (len $.ApptServices) 0}}
+                    <div class="mb-3">
+                        <label for="service_id" class="" >{{sprint "%s :" (t "messages.service")}}</label>
+                        <select id="appointmentService" name="service_id" class="form-control select2Selector form-select-solid custom-placeholder" data-control="select2">
+                            <option value="">{{t "messages.select_service"}}</option>
+                            {{range $n, $service := $.ApptServices}}
+                                <option value="{{$service.ID}}" data-amount="{{$service.Amount}}">
+                                    {{$service.Name}}
+                                </option>
+                            {{end}}
+                        </select>
+                    </div>
+                {{end}}
+
+                {{if and (and $.Appt.IsPaid (eq $.Appt.IsPaid 1)) (or (or (or (or (or (or (or (or (or (or (or (or $.GatewaysOn $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn)}}
+                    
+                    <div class="mb-3">
+                        <label for="payment_method" class="form-label required" >{{sprint "%s :" (t "messages.common.payment_methods")}}</label>
+                        <select name="payment_method" class="form-control custom-placeholder  form-select form-select-solid select2Selector" data-control="select2" required id="appointmentPaymentMethod" placeholder="{{t "messages.common.payment_methods"}}" >{{if eq $.Appt.IsPaid 0}}{{formOptions $.ApptOptionsAll}}{{else}}{{formOptions $.ApptOptionsEnabled}}{{end}}</select>
+                    </div>
+                    <div class="manual-payment-guide d-none">
+                        <input type="hidden" name="manual_payment_guide" value="{{if $.UserSetting.ManualPaymentGuide}}{{$.UserSetting.ManualPaymentGuide}}{{else}}{{end}}" id="manualPaymentGuideData" >
+                        <div class="">
+                            <div class="" style="text-align: justify">
+                                {{if $.UserSetting.ManualPaymentGuide}}{{$.UserSetting.ManualPaymentGuide}}{{else}}{{end}}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <label for="phone" class="form-label" >{{sprint "%s:" (t "messages.common.price")}}</label>
+
+                        <span id="paymentCurrencyCode"
+                            data-default-amount="{{$.Appt.Price}}"
+                            data-currency-icon="{{$.Currency.CurrencyIcon}}">
+                            {{currencyFmt $.Appt.Price $.Currency.CurrencyIcon}}
+                        </span>
+                        <input type="hidden" id="currencyCode" name="currency_code"
+                            value="{{$.Currency.CurrencyCode}}">
+                        <input type="hidden" id="amount" name="amount" value="{{$.Appt.Price}}">
+                    </div>
+                {{end}}
+
+                {{if and (and (and $.Appt.IsPaid (gt (len $.ApptServices) 0)) (eq $.Appt.IsPaid 0)) (or (or (or (or (or (or (or (or (or $.GatewaysOn $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn) $.GatewaysOn)}}
+                
+                <div class="mb-3">
+                    <label for="payment_method" class="form-label required" >{{sprint "%s :" (t "messages.common.payment_methods")}}</label>
+                    <select name="payment_method" class="form-control custom-placeholder  form-select form-select-solid select2Selector" data-control="select2" required id="appointmentPaymentMethod" placeholder="{{t "messages.common.payment_methods"}}" >{{if eq $.Appt.IsPaid 0}}{{formOptions $.ApptOptionsAll}}{{else}}{{formOptions $.ApptOptionsEnabled}}{{end}}</select>
+                </div>
+                <div class="manual-payment-guide d-none">
+                    <input type="hidden" name="manual_payment_guide" value="{{if $.UserSetting.ManualPaymentGuide}}{{$.UserSetting.ManualPaymentGuide}}{{else}}{{end}}" id="manualPaymentGuideData" >
+                    <div class="">
+                        <div class="" style="text-align: justify">
+                            {{if $.UserSetting.ManualPaymentGuide}}{{$.UserSetting.ManualPaymentGuide}}{{else}}{{end}}
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <label for="phone" class="form-label" >{{sprint "%s:" (t "messages.common.price")}}</label>
+
+                    <span id="paymentCurrencyCode"
+                        data-default-amount="{{$.Appt.Price}}"
+                        data-currency-icon="{{$.Currency.CurrencyIcon}}">
+                        {{currencyFmt $.Appt.Price $.Currency.CurrencyIcon}}
+                    </span>
+                    <input type="hidden" id="currencyCode" name="currency_code"
+                        value="{{$.Currency.CurrencyCode}}">
+                    <input type="hidden" id="amount" name="amount" value="{{$.Appt.Price}}">
+                </div>
+                {{end}}
+            </div>
+            <div class="modal-footer pt-0">
+                <button type="submit" class="submit-btn btn btn-primary m-0" id="serviceSave" >{{t "messages.common.save"}}</button>
+                <button type="button" class="btn btn-secondary my-0 ms-3 me-0"
+                    data-bs-dismiss="modal">{{t "messages.common.discard"}}</button>
+            </div> </form>
+        </div>
+    </div>
+</div>
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<script>
+    if ("{{$.GatewaysOn}}" == "1") {
+        var appointmentMercadoPagoPublicKey = new MercadoPago(
+            "{{$.GatewaysOn}}");
+    }
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const serviceSelect = document.getElementById('appointmentService');
+        const paymentMethod = document.getElementById('appointmentPaymentMethod');
+        const priceSpan = document.getElementById('paymentCurrencyCode');
+        const amountInput = document.getElementById('amount');
+
+        if (!paymentMethod || !priceSpan || !amountInput) return;
+
+        const paymentWrapper = paymentMethod.closest('.mb-3');
+        const priceWrapper = priceSpan.closest('.mt-3');
+
+        const defaultAmount = parseFloat(priceSpan.dataset.defaultAmount || 0);
+        const currencyIcon = priceSpan.dataset.currencyIcon;
+
+        const isPaidAppointment = defaultAmount > 0;
+
+        function updatePriceAndPayment() {
+            const selectedOption = serviceSelect
+                ? serviceSelect.options[serviceSelect.selectedIndex]
+                : null;
+
+            const serviceAmount = selectedOption?.getAttribute('data-amount');
+
+            if (isPaidAppointment) {
+                // Always show payment
+                paymentWrapper?.classList.remove('d-none');
+                priceWrapper?.classList.remove('d-none');
+                paymentMethod.setAttribute('required', 'required');
+
+                if (serviceAmount) {
+                    // Service selected → show service price
+                    priceSpan.textContent = currencyIcon + serviceAmount;
+                    amountInput.value = serviceAmount;
+                } else {
+                    // No service → appointment price
+                    priceSpan.textContent = currencyIcon + defaultAmount;
+                    amountInput.value = defaultAmount;
+                }
+                return;
+            }
+
+            if (serviceAmount) {
+                // Service selected → show payment + service price
+                paymentWrapper?.classList.remove('d-none');
+                priceWrapper?.classList.remove('d-none');
+
+                priceSpan.textContent = currencyIcon + serviceAmount;
+                amountInput.value = serviceAmount;
+
+                paymentMethod.setAttribute('required', 'required');
+            } else {
+                // Free + no service → hide payment
+                paymentWrapper?.classList.add('d-none');
+                priceWrapper?.classList.add('d-none');
+
+                paymentMethod.removeAttribute('required');
+                paymentMethod.value = null;
+                $(paymentMethod).val(null).trigger('change');
+            }
+        }
+
+        if (serviceSelect) {
+            serviceSelect.addEventListener('change', updatePriceAndPayment);
+            $(serviceSelect).on('select2:select select2:clear', updatePriceAndPayment);
+        }
+
+        // Initial state
+        updatePriceAndPayment();
+    });
+</script>

@@ -1,0 +1,107 @@
+@extends('vcardTemplates.vcard11.app')
+@section('title')
+    {{raw (t "messages.vcard.term-condition")}}
+@endsection
+@section('page_css')
+    <link href="/assets/css/portfolio.css" rel="stylesheet" type="text/css">
+    <link href="/assets/css/home.css" rel="stylesheet" type="text/css">
+@endsection
+@section('page_name')
+    {{raw (t "messages.vcard.term-condition")}}
+@endsection
+@section('content')
+    <div class="tab-content p-sm-4 p-3" id="v-pills-tabContent">
+        <section class="services-section pt-30">
+            <div class="section-heading mb-5">
+                <h2 class="fs-22 text-white ps-4">{{t "messages.feature.products"}}</h2>
+                <div class="text-end ">
+                    <a class="btn btn-primary" href="{{$.CardURL}}"
+                        role="button">{{t "messages.common.back"}}</a>
+                </div>
+            </div>
+            
+            <div class="row">
+                {{range $n, $product := $.V.Products}}
+                    <div class="col-md-6 mb-sm-5 mb-4">
+                        <a {{if $product.ProductUrl}} href="{{$product.ProductUrl}}" {{end}}>
+                            <div class="card  p-sm-4 p-3 h-100">
+                                <div class="tag d-flex justify-content-center align-items-center">
+                                    <span class="fs-6 text-white">{{add $n 1}}</span>
+                                </div>
+                                <div class="card-img-top mb-3">
+                                    <a
+                                        {{if $product.ProductUrl}} href="{{$product.ProductUrl}}"
+                                           target="_blank" {{end}}>
+                                        <div class="card-img-top mx-auto product-img-slider overflow-hidden">
+                                            {{range $n, $media := $product.Media}}
+                                                
+                                                <div class="product-img-slider-main h-100 w-100">
+                                                    <img src="{{mediaURL $media}}"
+                                                        class="w-100 h-100 object-fit-cover custom-border-radius object-fit-contain"
+                                                        loading="lazy">
+                                                </div>
+                                            {{end}}
+                                        </div>
+                                </div>
+                                <div class="card-body p-0 ps-sm-4 pt-sm-0 pt-3">
+                                    <div class="d-flex justify-content-between">
+                                        <h5 class="card-title fs-18">{{$product.Name}}</h5>
+                                        {{if not (not ($product.Price))}}
+                                            <a class="btn btn-primary text-decoration-none buy-product"
+                                                data-id="{{$product.ID}}"
+                                                {{if le (len $.V.Products) 6}}d-none{{else}}{{end}} href=""
+                                                role="button">{{t "messages.subscription.buy_now"}}</a>
+                                        {{end}}
+                                    </div>
+                                    {{if and $product.CurrencyId $product.Price}}
+                                        <p class=" fs-14 pb-4 mb-0  product-price-{{$product.ID}}">
+                                            {{currencyFmt $product.Price 2 $product.Currency.CurrencyCode}}
+                                        </p>
+                                    {{else if $product.Price}}
+                                        <p class=" fs-14 pb-4 mb-0  product-price-{{$product.ID}}">
+                                            {{currencyFmt $product.Price 2 $product.Currency.CurrencyCode}}</p>
+                                    {{end}}
+                                    <p class="card-text fs-14 pb-4 mb-0">
+                                        {{raw ($product.Description)}}
+                                    </p>
+                                    {{if eq $.V.ShowProductEnquiryBtn 1}}
+                                            {{if $product.ProductUrl}}
+                                                <div class="ms-1">
+                                                    <a href="{{or $product.ProductUrl "javascript:void(0)"}}"
+                                                        target="{{if $product.ProductUrl}}_blank{{else}}{{end}}"
+                                                        class="btn btn-primary text-decoration-none btn-product-enquiry text-white {{if not $product.ProductUrl}} disabled {{end}}">
+                                                        <span>{{t "messages.contact_us.enquiry"}}</span>
+                                                    </a>
+                                                </div>
+                                            {{end}}
+                                        {{end}}
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {{end}}
+            </div>
+        </section>
+        {{template "card-product-buy" .}}
+    </div>
+    <script>
+        $('.product-img-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            // autoplay: true,
+            // slidesToScroll: 1,
+            arrows: false,
+            responsive: [{
+                breakpoint: 575,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: true,
+                    dots: true,
+                },
+            }, ],
+        });
+    </script>
+@endsection

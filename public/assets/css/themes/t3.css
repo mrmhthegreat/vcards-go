@@ -1,0 +1,17 @@
+/* vCards Go — theme 03 "Sky" (ported from original vcard3.css) */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+.theme-t3 {
+  --vc-a: #4ca1f2; --vc-a2: #3172b1;
+  --vc-bg: #eef3f9; --vc-surface: #ffffff; --vc-text: #141e30; --vc-muted: #6b7b93;
+  --vc-display: "Manrope", Georgia, serif;
+  background: #eef3f9; color: #141e30;
+  font-family: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t3 h1, .theme-t3 h2, .theme-t3 h3 { font-family: "Manrope", Georgia, serif; }
+.theme-t3 .vc-service,.theme-t3 .vc-product,.theme-t3 .vc-action,.theme-t3 .vc-facts div,.theme-t3 .vc-contact-row{
+  background:#ffffff}
+.theme-t3 .vc-quote{background:#ffffff}
+.theme-t3 .vc-heading{color:#4ca1f2}
+.theme-t3 .vc-btn{background:#4ca1f2; color:#fff}
+.theme-t3 .vc-btn:hover{filter:brightness(1.08)}
+}

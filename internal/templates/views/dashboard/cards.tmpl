@@ -1,0 +1,43 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <h1>My vCards</h1>
+  {{if .CanCreate}}<a class="btn btn-primary" href="/dashboard/cards/create">{{$.Tr "dash.create_card"}}</a>
+  {{else}}<a class="btn btn-primary" href="/pricing">{{$.Tr "dash.upgrade"}}</a>{{end}}
+</div>
+{{if .Cards}}
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Card</th><th>URL</th><th>Views</th><th>{{$.Tr "common.status"}}</th><th>{{$.Tr "common.created"}}</th><th>{{$.Tr "common.actions"}}</th></tr></thead>
+  <tbody>
+  {{range .Cards}}
+  <tr>
+    <td><strong>{{.Name}}</strong><div class="muted">{{truncate .Occupation 40}}</div></td>
+    <td><a class="text-link" href="/{{.URLAlias}}" target="_blank" rel="noopener">/{{.URLAlias}}</a></td>
+    <td>{{.MadeBy}}</td>
+    <td>
+      <form method="post" action="/dashboard/cards/{{.ID}}/status" class="inline-form">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="badge {{if .Status}}badge-success{{else}}badge-muted{{end}}" type="submit" title="Toggle visibility">
+        {{if .Status}}{{$.Tr "dash.status.active"}}{{else}}{{$.Tr "dash.status.inactive"}}{{end}}</button>
+      </form>
+    </td>
+    <td class="muted">{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+    <td class="table-actions">
+      <a class="btn btn-sm btn-outline" href="/dashboard/cards/{{.ID}}">{{$.Tr "common.edit"}}</a>
+      <a class="btn btn-sm btn-outline" href="/dashboard/cards/{{.ID}}/qr">QR</a>
+      <form method="post" action="/dashboard/cards/{{.ID}}/delete" class="inline-form" data-confirm="Delete this card?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+      </form>
+    </td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+{{else}}
+<div class="empty card"><p>{{$.Tr "dash.no_cards"}}</p><a class="btn btn-primary" href="/dashboard/cards/create">{{$.Tr "dash.create_card"}}</a></div>
+{{end}}
+{{end}}
+{{end}}

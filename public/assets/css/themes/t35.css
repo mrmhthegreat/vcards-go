@@ -1,0 +1,20 @@
+/* vCards Go — theme 35 "Gold Lux" (ported from original vcard35.css) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+.theme-t35 {
+  --vc-a: #a98345; --vc-a2: #c9a86a;
+  --vc-bg: #f2ece7; --vc-surface: #fbf8f4; --vc-text: #2e2a24; --vc-muted: #9a8f7f;
+  --vc-display: "Outfit", Georgia, serif;
+  background: #f2ece7; color: #2e2a24;
+  font-family: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t35 h1, .theme-t35 h2, .theme-t35 h3 { font-family: "Outfit", Georgia, serif; }
+.theme-t35 .vc-service,.theme-t35 .vc-product,.theme-t35 .vc-action,.theme-t35 .vc-facts div,.theme-t35 .vc-contact-row{
+  background:#fbf8f4}
+.theme-t35 .vc-quote{background:#fbf8f4}
+.theme-t35 .vc-heading{color:#a98345}
+.theme-t35 .vc-btn{border-radius:2px}
+.theme-t35 .vc-gallery img,.theme-t35 .vc-gcell{border-radius:2px}
+.theme-t35 .hero-frame .vc-cover-bg{background:#fbf8f4}
+.theme-t35 .vc-btn{background:#a98345; color:#fff}
+.theme-t35 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,17 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="auth-body">
+<div class="auth-wrap">
+  <a class="brand auth-brand" href="/"><span class="brand-mark">v</span> {{.AppName}}</a>
+  {{template "flash" .}}
+  {{block "content" .}}{{end}}
+</div>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>{{end}}

@@ -1,0 +1,22 @@
+{{define "content"}}
+{{with .Data}}
+<section class="page-head"><div class="container"><h1>{{$.Tr "nav.blog"}}</h1></div></section>
+<section class="section">
+  <div class="container grid-2">
+    {{range .Posts}}
+    <article class="post-card">
+      <div class="post-art" aria-hidden="true"></div>
+      <div class="post-body">
+        <time class="muted">{{.CreatedAt.Format "Jan 2, 2006"}}</time>
+        <h2><a href="/blog/{{.Slug}}">{{.Title}}</a></h2>
+        <p>{{truncate .Description 160}}</p>
+        <a class="text-link" href="/blog/{{.Slug}}">Read more →</a>
+      </div>
+    </article>
+    {{else}}
+    <p class="muted">{{$.Tr "common.none"}}</p>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

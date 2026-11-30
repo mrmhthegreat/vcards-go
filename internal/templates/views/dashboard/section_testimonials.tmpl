@@ -1,0 +1,31 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" enctype="multipart/form-data" action="/dashboard/cards/{{.Data.Card.ID}}/testimonials">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Add testimonial</h2>
+    <div class="form-row">
+      <label>Person name *<input type="text" name="name" required></label>
+      <label>Rating
+        <select name="rating"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option></select>
+      </label>
+    </div>
+    <label>Quote *<textarea name="description" rows="3" required></textarea></label>
+    <label>Photo<input type="file" name="image" accept="image/*"></label>
+    <button class="btn btn-primary" type="submit">{{.Tr "common.add"}}</button>
+  </form>
+  <div class="card form-card">
+    <h2>Testimonials ({{len .Data.Items}})</h2>
+    {{range .Data.Items}}
+    <div class="list-item">
+      <div><strong>{{.Name}}</strong> <span class="stars">{{range seq .Rating}}★{{end}}</span><p class="muted">{{truncate .Description 110}}</p></div>
+      <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/testimonials/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+      </form>
+    </div>
+    {{else}}<p class="muted">No testimonials yet.</p>{{end}}
+  </div>
+</div>
+{{end}}

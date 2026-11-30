@@ -1,0 +1,39 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <h1>Users</h1>
+  <form method="get" action="/admin/users" class="search-form">
+    <input type="search" name="q" value="{{.Query}}" placeholder="Search email or name">
+    <button class="btn btn-outline btn-sm" type="submit">Search</button>
+  </form>
+</div>
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+  <tbody>
+  {{range .Users}}
+  <tr>
+    <td><strong>{{.FullName}}</strong></td>
+    <td>{{.Email}}</td>
+    <td>{{if .IsSuperAdmin}}<span class="badge badge-primary">super admin</span>{{else}}<span class="badge badge-muted">user</span>{{end}}</td>
+    <td>{{if .IsActive}}<span class="badge badge-success">active</span>{{else}}<span class="badge badge-danger">disabled</span>{{end}}</td>
+    <td class="muted">{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+    <td class="table-actions">
+      {{if not .IsSuperAdmin}}
+      <form method="post" action="/admin/users/{{.ID}}/toggle" class="inline-form">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-outline" type="submit">{{if .IsActive}}Disable{{else}}Enable{{end}}</button>
+      </form>
+      <form method="post" action="/admin/users/{{.ID}}/delete" class="inline-form" data-confirm="Delete user and ALL their data?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+      </form>
+      {{end}}
+    </td>
+  </tr>
+  {{else}}<tr><td colspan="6" class="muted">No users found.</td></tr>{{end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+{{end}}

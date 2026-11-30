@@ -1,0 +1,48 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="app-body">
+<aside class="sidebar" id="sidebar">
+  <a class="brand light" href="/dashboard"><span class="brand-mark">v</span> {{.AppName}}</a>
+  <nav class="side-nav">
+    <a href="/dashboard" class="side-link {{if eq .Path "/dashboard"}}active{{end}}">Dashboard</a>
+    <a href="/dashboard/cards" class="side-link {{if hasPrefix .Path "/dashboard/cards"}}active{{end}}">My vCards</a>
+    <a href="/dashboard/store" class="side-link {{if hasPrefix .Path "/dashboard/store"}}active{{end}}">WhatsApp store</a>
+    <a href="/dashboard/nfc" class="side-link {{if hasPrefix .Path "/dashboard/nfc"}}active{{end}}">NFC orders</a>
+    <a href="/dashboard/affiliate" class="side-link {{if hasPrefix .Path "/dashboard/affiliate"}}active{{end}}">Affiliate</a>
+    <a href="/dashboard/subscription" class="side-link {{if eq .Path "/dashboard/subscription"}}active{{end}}">Subscription</a>
+    <a href="/dashboard/profile" class="side-link {{if eq .Path "/dashboard/profile"}}active{{end}}">Profile</a>
+    {{if .User}}{{if .User.IsSuperAdmin}}
+    <div class="side-sep"></div>
+    <a href="/admin" class="side-link admin-link">Admin panel</a>
+    {{end}}{{end}}
+  </nav>
+  <div class="side-foot">
+    <a href="/" class="side-link">← Site</a>
+    <form method="post" action="/logout" class="inline-form">
+      <input type="hidden" name="_token" value="{{.CSRF}}">
+      <button class="link-btn" type="submit">Log out</button>
+    </form>
+  </div>
+</aside>
+<div class="app-main">
+  <header class="topbar">
+    <button class="nav-toggle dark" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="topbar-title">{{.Title}}</div>
+    <div class="topbar-user">
+      {{if .User}}<span class="avatar">{{slice .User.FirstName 0 1}}</span> {{.User.FullName}}{{end}}
+    </div>
+  </header>
+  {{template "flash" .}}
+  <main class="container-wide">
+  {{block "content" .}}{{end}}
+  </main>
+</div>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>{{end}}

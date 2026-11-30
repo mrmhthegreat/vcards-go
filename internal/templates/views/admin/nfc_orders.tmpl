@@ -1,0 +1,38 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>NFC orders</h1>
+  <a class="btn" href="/admin/nfc/cards">Manage card products</a>
+</div>
+<div class="card">
+  {{if .Data.Orders}}
+  <table class="table">
+    <thead><tr><th>#</th><th>Card</th><th>Customer</th><th>Qty</th><th>Total</th><th>Status</th><th>Placed</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data.Orders}}
+    <tr>
+      <td>{{.ID}}</td>
+      <td>{{if .Nfc}}{{.Nfc.Name}}{{else}}#{{.NfcID}}{{end}}</td>
+      <td>{{.Name}}<br><small class="muted">{{.Email}} · {{.Phone}}</small><br><small class="muted">{{truncate .Address 40}}</small></td>
+      <td>{{.Quantity}}</td>
+      <td>{{$.Data.Symbol}}{{printf "%.2f" .Amount}}</td>
+      <td><span class="badge {{if eq .OrderStatus 3}}badge-success{{else if eq .OrderStatus 4}}badge-danger{{else}}badge-muted{{end}}">{{NfcStatusLabel .OrderStatus}}</span></td>
+      <td>{{.CreatedAt.Format "Jan 2"}}</td>
+      <td>
+        <form method="post" action="/admin/nfc/orders/{{.ID}}/status" class="inline-form">
+          <input type="hidden" name="_token" value="{{$.CSRF}}">
+          <select name="status" onchange="this.form.submit()">
+            <option value="0" {{if eq .OrderStatus 0}}selected{{end}}>Pending</option>
+            <option value="1" {{if eq .OrderStatus 1}}selected{{end}}>Paid</option>
+            <option value="2" {{if eq .OrderStatus 2}}selected{{end}}>Shipped</option>
+            <option value="3" {{if eq .OrderStatus 3}}selected{{end}}>Delivered</option>
+            <option value="4" {{if eq .OrderStatus 4}}selected{{end}}>Cancelled</option>
+          </select>
+        </form>
+      </td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="muted">No NFC orders yet.</p>{{end}}
+</div>
+{{end}}

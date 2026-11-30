@@ -1,0 +1,20 @@
+/* vCards Go — theme 19 "Sand Script" (ported from original vcard19.css) */
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+HU&family=Karla:wght@400;500;600;700;800&display=swap');
+.theme-t19 {
+  --vc-a: #c29c77; --vc-a2: #d9c5bb;
+  --vc-bg: #f1e8e0; --vc-surface: #faf5ef; --vc-text: #3d362f; --vc-muted: #99897b;
+  --vc-display: "Playwrite HU", Georgia, serif;
+  background: #f1e8e0; color: #3d362f;
+  font-family: "Karla", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t19 h1, .theme-t19 h2, .theme-t19 h3 { font-family: "Playwrite HU", Georgia, serif; }
+.theme-t19 .vc-service,.theme-t19 .vc-product,.theme-t19 .vc-action,.theme-t19 .vc-facts div,.theme-t19 .vc-contact-row{
+  background:#faf5ef}
+.theme-t19 .vc-quote{background:#faf5ef}
+.theme-t19 .vc-heading{color:#c29c77}
+.theme-t19 .vc-id h1{font-family:"Playwrite HU",Georgia,serif;font-size:2.2rem;letter-spacing:0}
+.theme-t19 .vc-occupation{font-family:"Playwrite HU",Georgia,serif}
+.theme-t19 .vc-btn{border-radius:999px}
+.theme-t19 .vc-btn{background:#c29c77; color:#fff}
+.theme-t19 .vc-btn:hover{filter:brightness(1.08)}
+}

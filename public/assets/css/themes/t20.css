@@ -1,0 +1,19 @@
+/* vCards Go — theme 20 "Crimson Dark" (ported from original vcard20.css) */
+@import url('https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;500;600;700;800&display=swap');
+.theme-t20 {
+  --vc-a: #eb0029; --vc-a2: #ff5b6e;
+  --vc-bg: #121519; --vc-surface: #1c2125; --vc-text: #f2f3f5; --vc-muted: #9b9fa6;
+  --vc-display: "Abhaya Libre", Georgia, serif;
+  background: #121519; color: #f2f3f5;
+  font-family: "Abhaya Libre", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t20 h1, .theme-t20 h2, .theme-t20 h3 { font-family: "Abhaya Libre", Georgia, serif; }
+.theme-t20 .vc-service,.theme-t20 .vc-product,.theme-t20 .vc-action,.theme-t20 .vc-facts div,.theme-t20 .vc-contact-row{
+  background:#1c2125; border-color:rgba(255,255,255,.09)}
+.theme-t20 .vc-form input,.theme-t20 .vc-form textarea{
+  background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); color:#f2f3f5}
+.theme-t20 .vc-apt-date,.theme-t20 .vc-apt-slot{background:rgba(255,255,255,.06)}
+.theme-t20 .vc-quote{background:#1c2125}
+.theme-t20 .vc-btn{background:#eb0029; color:#fff}
+.theme-t20 .vc-btn:hover{filter:brightness(1.08)}
+}

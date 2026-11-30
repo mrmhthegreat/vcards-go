@@ -1,0 +1,116 @@
+{{define "builder_form"}}
+{{with .Data}}
+<form class="card form-card" method="post" enctype="multipart/form-data"
+      action="{{if .Card}}/dashboard/cards/{{.Card.ID}}{{else}}/dashboard/cards/create{{end}}">
+  <input type="hidden" name="_token" value="{{$.CSRF}}">
+  <h2>Identity</h2>
+  <div class="form-row">
+    <label>Card name *<input type="text" name="name" required value="{{if .Card}}{{.Card.Name}}{{end}}"></label>
+    <label>Occupation / headline<input type="text" name="occupation" value="{{if .Card}}{{.Card.Occupation}}{{end}}"></label>
+  </div>
+  <div class="form-row">
+    <label>First name<input type="text" name="first_name" value="{{if .Card}}{{.Card.FirstName}}{{end}}"></label>
+    <label>Last name<input type="text" name="last_name" value="{{if .Card}}{{.Card.LastName}}{{end}}"></label>
+  </div>
+  <div class="form-row">
+    <label>Email<input type="email" name="email" value="{{if .Card}}{{.Card.Email}}{{end}}"></label>
+    <label>Phone<input type="tel" name="phone" value="{{if .Card}}{{.Card.Phone}}{{end}}"></label>
+  </div>
+  <div class="form-row">
+    <label>Region code<input type="text" name="region_code" placeholder="+1" value="{{if .Card}}{{.Card.RegionCode}}{{end}}"></label>
+    <label>Date of birth<input type="date" name="dob" value="{{if .Card}}{{.Card.DOB}}{{end}}"></label>
+  </div>
+  <div class="form-row">
+    <label>Company<input type="text" name="company" value="{{if .Card}}{{.Card.Company}}{{end}}"></label>
+    <label>Job title<input type="text" name="job_title" value="{{if .Card}}{{.Card.JobTitle}}{{end}}"></label>
+  </div>
+  <div class="form-row">
+    <label>Location<input type="text" name="location" value="{{if .Card}}{{.Card.Location}}{{end}}"></label>
+    <label>Card language
+      <select name="language">
+        {{$l := "en"}}{{if .Card}}{{$l = .Card.Language}}{{end}}
+        <option value="en" {{if eq $l "en"}}selected{{end}}>English</option>
+        <option value="es" {{if eq $l "es"}}selected{{end}}>Español</option>
+        <option value="fr" {{if eq $l "fr"}}selected{{end}}>Français</option>
+        <option value="de" {{if eq $l "de"}}selected{{end}}>Deutsch</option>
+        <option value="pt" {{if eq $l "pt"}}selected{{end}}>Português</option>
+        <option value="ar" {{if eq $l "ar"}}selected{{end}}>العربية</option>
+        <option value="hi" {{if eq $l "hi"}}selected{{end}}>हिन्दी</option>
+        <option value="zh" {{if eq $l "zh"}}selected{{end}}>中文</option>
+      </select>
+    </label>
+  </div>
+  <label>About me<textarea name="description" rows="4">{{if .Card}}{{.Card.Description}}{{end}}</textarea></label>
+
+  <h2>Design</h2>
+  <div class="theme-picker" data-theme-picker>
+    <p class="hint">Pick one of the 68 card templates — the full original catalogue (vcard1–42 + 26 legacy designs).</p>
+    <div class="theme-grid">
+      {{$t := 1}}{{if .Card}}{{$t = .Card.TemplateID}}{{end}}
+      {{range .Templates}}
+      <label class="theme-thumb {{if eq $t .ID}}on{{end}}">
+        <input type="radio" name="template_id" value="{{.ID}}" {{if eq $t .ID}}checked{{end}}>
+        <span class="thumb"><img src="/{{.Path}}" alt="{{.Name}}" loading="lazy"></span>
+        <b>{{printf "%02d" .ID}} · {{.Name}}</b>
+      </label>
+      {{end}}
+    </div>
+  </div>
+  <div class="form-row-3">
+    <label>Font family
+      <select name="font_family">
+        {{$f := "Poppins"}}{{if .Card}}{{$f = .Card.FontFamily}}{{end}}
+        <option value="Poppins" {{if eq $f "Poppins"}}selected{{end}}>Poppins (sans)</option>
+        <option value="Serif" {{if eq $f "Serif"}}selected{{end}}>Serif</option>
+        <option value="Mono" {{if eq $f "Mono"}}selected{{end}}>Mono</option>
+        <option value="Rounded" {{if eq $f "Rounded"}}selected{{end}}>Rounded</option>
+      </select>
+    </label>
+    <label>Font size
+      <select name="font_size">
+        {{$fs := ""}}{{if .Card}}{{$fs = .Card.FontSize}}{{end}}
+        <option value="14" {{if eq $fs "14"}}selected{{end}}>Small</option>
+        <option value="16" {{if eq $fs "16"}}selected{{end}}>Normal</option>
+        <option value="18" {{if eq $fs "18"}}selected{{end}}>Large</option>
+      </select>
+    </label>
+  </div>
+  <div class="form-row-3 color-row">
+    <label>Primary color<input type="color" name="primary_color" value="{{if .Card}}{{.Card.PrimaryColor}}{{else}}#6366f1{{end}}"></label>
+    <label>Background<input type="color" name="background_color" value="{{if .Card}}{{.Card.BackgroundColor}}{{else}}#ffffff{{end}}"></label>
+    <label>Text color<input type="color" name="text_color" value="{{if .Card}}{{.Card.TextColor}}{{else}}#111827{{end}}"></label>
+  </div>
+  <div class="form-row-3">
+    <label>Cover image<input type="file" name="cover" accept="image/*"></label>
+    <label>Profile image<input type="file" name="profile" accept="image/*"></label>
+    <label>URL alias
+      <input type="text" name="url_alias" id="aliasInput" placeholder="your-name"
+             value="{{if .Card}}{{.Card.URLAlias}}{{end}}" {{if .Card}}{{else}}required{{end}}>
+      <span class="hint" id="aliasHint">Letters, digits and dashes</span>
+    </label>
+  </div>
+
+  <h2>Options</h2>
+  <div class="form-row">
+    <label class="check"><input type="checkbox" name="status" value="1" {{if .Card}}{{if .Card.Status}}checked{{end}}{{else}}checked{{end}}> Card is public</label>
+    <label class="check"><input type="checkbox" name="share_btn" value="1" {{if .Card}}{{if .Card.ShareBtn}}checked{{end}}{{else}}checked{{end}}> Show share button</label>
+    <label class="check"><input type="checkbox" name="branding" value="1" {{if .Card}}{{if .Card.Branding}}checked{{end}}{{end}}> Show "made with" badge</label>
+  </div>
+  {{with .Feature}}
+  {{if .password}}
+  <label>Card password (leave blank for none)<input type="text" name="password" value="{{if $.Data.Card}}{{$.Data.Card.Password}}{{end}}"></label>
+  {{end}}
+  {{if .custom_css}}
+  <label>Custom CSS<textarea name="custom_css" rows="3" placeholder=".section-title{letter-spacing:2px}">{{if $.Data.Card}}{{$.Data.Card.CustomCSS}}{{end}}</textarea></label>
+  {{end}}
+  {{if .custom_js}}
+  <label>Custom JS<textarea name="custom_js" rows="3" placeholder="console.log('hello')">{{if $.Data.Card}}{{$.Data.Card.CustomJS}}{{end}}</textarea></label>
+  {{end}}
+  {{end}}
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">{{$.Tr "card.save"}}</button>
+    <a class="btn btn-ghost" href="/dashboard/cards">{{$.Tr "card.cancel"}}</a>
+  </div>
+</form>
+{{end}}
+{{end}}

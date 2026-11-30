@@ -1,0 +1,235 @@
+{{define "vc-actions"}}
+{{with .Data}}
+<div class="vc-actions">
+  {{if .Phone}}<a class="vc-action" href="tel:{{.Phone | urlquery}}">{{template "icon-inbox" .}}<span>Call</span></a>{{end}}
+  {{if .Card.Email}}<a class="vc-action" href="mailto:{{.Card.Email}}">{{template "icon-globe" .}}<span>Email</span></a>{{end}}
+  {{if .WhatsApp}}<a class="vc-action" href="{{.WhatsApp}}" target="_blank" rel="noopener">{{template "social-whatsapp" .}}<span>WhatsApp</span></a>{{end}}
+  <a class="vc-action" href="/{{.Card.URLAlias}}/vcf">{{template "icon-card" .}}<span>Save contact</span></a>
+  {{if .Card.ShareBtn}}
+  <button class="vc-action" type="button" data-copy="{{.PublicURL}}">{{template "icon-qr" .}}<span>Share</span></button>
+  {{end}}
+</div>
+{{end}}
+{{end}}
+
+{{define "vc-about"}}
+{{with .Data}}{{with .Card}}{{if .Description}}
+<section class="vc-section" id="about">
+  <h2 class="vc-heading">{{$.Tr "public.about"}}</h2>
+  <p class="vc-text">{{.Description | nl2br}}</p>
+  <div class="vc-facts">
+    {{if .Company}}<div><span>Company</span><b>{{.Company}}</b></div>{{end}}
+    {{if .JobTitle}}<div><span>Role</span><b>{{.JobTitle}}</b></div>{{end}}
+    {{if .Location}}<div><span>Location</span><b>{{.Location}}</b></div>{{end}}
+    {{if .DOB}}<div><span>Birthday</span><b>{{.DOB}}</b></div>{{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-contact"}}
+{{with .Data}}{{with .Card}}
+{{if or .Email .Phone .Location}}
+<section class="vc-section" id="contact-info">
+  <h2 class="vc-heading">Contact</h2>
+  <div class="vc-contact-list">
+    {{if .Phone}}<a class="vc-contact-row" href="tel:{{$.Data.Phone | urlquery}}"><span class="vc-label">Phone</span><b>{{$.Data.Phone}}</b></a>{{end}}
+    {{if .AltPhone}}<a class="vc-contact-row" href="tel:{{.AltPhone | urlquery}}"><span class="vc-label">Alt. phone</span><b>{{.AltPhone}}</b></a>{{end}}
+    {{if .Email}}<a class="vc-contact-row" href="mailto:{{.Email}}"><span class="vc-label">Email</span><b>{{.Email}}</b></a>{{end}}
+    {{if .AltEmail}}<a class="vc-contact-row" href="mailto:{{.AltEmail}}"><span class="vc-label">Alt. email</span><b>{{.AltEmail}}</b></a>{{end}}
+    {{if .Location}}<div class="vc-contact-row"><span class="vc-label">Location</span><b>{{.Location}}</b></div>{{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-services"}}
+{{with .Data}}{{with .Card}}{{if .Services}}
+<section class="vc-section" id="services">
+  <h2 class="vc-heading">{{$.Tr "public.services"}}</h2>
+  <div class="vc-grid">
+    {{range .Services}}
+    <div class="vc-service">
+      {{if .ServiceURL}}<a class="vc-service-title" href="{{.ServiceURL}}" target="_blank" rel="noopener"><h3>{{.Name}}</h3></a>
+      {{else}}<h3 class="vc-service-title">{{.Name}}</h3>{{end}}
+      <p>{{.Description | nl2br}}</p>
+    </div>
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-products"}}
+{{with .Data}}{{with .Card}}{{if .Products}}
+<section class="vc-section" id="products">
+  <h2 class="vc-heading">{{$.Tr "public.products"}}</h2>
+  <div class="vc-grid">
+    {{range .Products}}
+    <div class="vc-product">
+      {{if .ProductURL}}<a href="{{.ProductURL}}" target="_blank" rel="noopener">{{end}}
+      {{if .ImageURL}}<img src="{{.ImageURL}}" alt="{{.Name}}" loading="lazy">{{end}}
+      <h3>{{.Name}}</h3>
+      {{if .ProductURL}}</a>{{end}}
+      {{if .Description}}<p>{{.Description | nl2br}}</p>{{end}}
+      <span class="vc-price">{{if .IsAvailable}}{{.Price}}{{else}}Sold out{{end}}</span>
+    </div>
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-gallery"}}
+{{with .Data}}{{with .Card}}{{if .GalleryImages}}
+<section class="vc-section" id="gallery">
+  <h2 class="vc-heading">{{$.Tr "public.gallery"}}</h2>
+  <div class="vc-gallery">
+    {{range .GalleryImages}}
+    {{if .ImageURL}}<a class="vc-gcell" href="{{.ImageURL}}" target="_blank" rel="noopener"><img src="{{.ImageURL}}" alt="gallery" loading="lazy"></a>
+    {{else if .Link}}<a class="vc-gcell vc-glink" href="{{.Link}}" target="_blank" rel="noopener">{{truncate .Link 40}}</a>{{end}}
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-testimonials"}}
+{{with .Data}}{{with .Card}}{{if .Testimonials}}
+<section class="vc-section" id="testimonials">
+  <h2 class="vc-heading">{{$.Tr "public.testimonials"}}</h2>
+  <div class="vc-quotes">
+    {{range .Testimonials}}
+    <blockquote class="vc-quote">
+      <span class="stars">{{range seq .Rating}}★{{end}}</span>
+      <p>{{.Description | nl2br}}</p>
+      <footer>{{.Name}}</footer>
+    </blockquote>
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-blogs"}}
+{{with .Data}}{{with .Card}}{{if .Blogs}}
+<section class="vc-section" id="blog">
+  <h2 class="vc-heading">{{$.Tr "card.blogs"}}</h2>
+  <div class="vc-posts">
+    {{range .Blogs}}
+    <article class="vc-post">
+      {{if .ImageURL}}<img src="{{.ImageURL}}" alt="{{.Title}}" loading="lazy">{{end}}
+      <div><h3>{{.Title}}</h3><p>{{.Description | nl2br}}</p></div>
+    </article>
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-hours"}}
+{{with .Data}}{{with .Card}}{{if .BusinessHours}}
+<section class="vc-section" id="hours">
+  <h2 class="vc-heading">{{$.Tr "public.hours"}}</h2>
+  <table class="vc-hours">
+    {{range .BusinessHours}}
+    <tr><td>{{.DayName}}</td><td>{{.StartTime}} – {{.EndTime}}</td></tr>
+    {{end}}
+  </table>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-links"}}
+{{with .Data}}{{with .Card}}{{if .CustomLinks}}
+<section class="vc-section" id="links">
+  <h2 class="vc-heading">Links</h2>
+  <div class="vc-link-list">
+    {{range .CustomLinks}}
+    <a class="{{if .ShowAsButton}}vc-btn{{else}}vc-inline-link{{end}}" href="{{.URL}}"
+       {{if .OpenNewTab}}target="_blank" rel="noopener"{{end}}>{{.Title}}</a>
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-social"}}
+{{with .Data}}{{with .Card}}{{with .SocialLink}}
+{{if .Platforms}}
+<section class="vc-section" id="social">
+  <h2 class="vc-heading">Follow</h2>
+  <div class="vc-social-row">
+    {{range .Platforms}}
+    <a class="vc-social" href="{{.Value}}" target="_blank" rel="noopener" title="{{.Key}}">
+      {{include (print "social-" .Key) $}}<span>{{.Key}}</span>
+    </a>
+    {{end}}
+  </div>
+</section>
+{{end}}{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-enquiry"}}
+{{with .Data}}{{if .EnquiryAllowed}}
+<section class="vc-section" id="contact">
+  <h2 class="vc-heading">{{$.Tr "public.contact"}}</h2>
+  <form class="vc-form" method="post" action="/{{.Card.URLAlias}}/enquiry">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <div class="vc-form-row">
+      <input type="text" name="name" placeholder="{{$.Tr "public.name"}}" required>
+      <input type="email" name="email" placeholder="{{$.Tr "public.email"}}" required>
+    </div>
+    <input type="tel" name="phone" placeholder="{{$.Tr "public.phone"}}">
+    <textarea name="message" rows="4" placeholder="{{$.Tr "public.message"}}" required></textarea>
+    <button class="vc-btn vc-btn-full" type="submit">{{$.Tr "public.send"}}</button>
+  </form>
+</section>
+{{end}}{{end}}
+{{end}}
+
+{{define "vc-branding"}}
+{{with .Data}}{{with .Card}}{{if .Branding}}
+<footer class="vc-branding">
+  {{$.Tr "public.made_with"}} <a href="{{$.AppURL}}" target="_blank" rel="noopener">{{$.AppName}}</a>
+</footer>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-appointments"}}
+{{with .Data}}{{if .Appointments}}{{with .Card}}
+<section class="vc-section" id="appointments">
+  <h2 class="vc-heading">{{$.Tr "public.appointments"}}</h2>
+  <div class="vc-apt" data-apt="{{.URLAlias}}">
+    <div class="vc-apt-dates" data-role="dates"></div>
+    <div class="vc-apt-slots" data-role="slots"></div>
+    <form class="vc-form vc-apt-form" data-role="form" method="post" action="/{{.URLAlias}}/appointments" hidden>
+      <input type="hidden" name="_token" value="{{$.CSRF}}">
+      <input type="hidden" name="date" data-role="date">
+      <input type="hidden" name="from_time" data-role="slot">
+      <input type="hidden" name="to_time" data-role="slot-to">
+      <div class="vc-form-row">
+        <input type="text" name="name" placeholder="{{$.Tr "public.name"}}" required>
+        <input type="email" name="email" placeholder="{{$.Tr "public.email"}}" required>
+      </div>
+      <input type="tel" name="phone" placeholder="{{$.Tr "public.phone"}}">
+      <input type="text" name="notes" placeholder="{{$.Tr "public.notes"}}">
+      <button class="vc-btn vc-btn-full" type="submit">{{$.Tr "public.book"}}</button>
+    </form>
+    <p class="vc-apt-msg" data-role="msg"></p>
+  </div>
+</section>
+{{end}}{{end}}{{end}}
+{{end}}
+
+{{define "vc-store"}}
+{{with .Data}}{{if .StoreSlug}}
+<section class="vc-section" id="store">
+  <a class="vc-store-link" href="/store/{{.StoreSlug}}" target="_blank" rel="noopener">
+    <span class="vc-store-ic">{{template "social-whatsapp" .}}</span>
+    <span><b>{{.StoreName}}</b><small>{{$.Tr "public.store_hint"}}</small></span>
+    <span aria-hidden="true">→</span>
+  </a>
+</section>
+{{end}}{{end}}
+{{end}}

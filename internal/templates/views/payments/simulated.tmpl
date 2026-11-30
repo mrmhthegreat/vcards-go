@@ -1,0 +1,21 @@
+{{define "content"}}
+{{with .Data}}
+<div class="auth-card">
+  <h1>Sandbox payment</h1>
+  <p class="muted">No live payment gateway keys are configured, so the platform is running its built-in payment simulator. This screen stands in for the Stripe/Razorpay hosted checkout.</p>
+  <div class="pay-instructions">
+    <p>Plan: <strong>{{.Plan.Name}}</strong></p>
+    <p>Amount: <strong>${{printf "%.2f" .Plan.Price}}</strong></p>
+    <p>Transaction: <b class="mono">{{.Txn.TransactionID}}</b></p>
+  </div>
+  <form method="post" action="/payment/simulated/{{.Txn.TransactionID}}/approve">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <button class="btn btn-primary btn-block" type="submit">Simulate successful payment</button>
+  </form>
+  <form method="post" action="/payment/simulated/{{.Txn.TransactionID}}/cancel">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <button class="btn btn-ghost btn-block" type="submit">Cancel payment</button>
+  </form>
+</div>
+{{end}}
+{{end}}

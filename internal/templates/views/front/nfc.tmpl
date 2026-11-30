@@ -1,0 +1,68 @@
+{{define "content"}}
+{{with .Data}}
+<section class="page-head">
+  <div class="container">
+    <h1>{{$.Tr "nfc.title"}}</h1>
+    <p class="muted">{{$.Tr "nfc.subtitle"}}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid-3 pricing-grid">
+      {{range .Cards}}
+      <div class="price-card">
+        <div class="nfc-visual"><span class="nfc-chip"></span><span class="nfc-wave"></span></div>
+        <h3>{{.Name}}</h3>
+        <div class="price">{{$.Data.Symbol}}{{printf "%.2f" .Price}}</div>
+        <p class="muted">{{.Description}}</p>
+        <button class="btn btn-primary btn-full" type="button"
+                onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
+          {{$.Tr "nfc.order"}}</button>
+      </div>
+      {{end}}
+      {{if not .Cards}}<p class="muted">No NFC cards are available right now.</p>{{end}}
+    </div>
+  </div>
+</section>
+<section class="section" id="order" style="padding-top:0">
+  <div class="container">
+    <div class="grid-2">
+      <form class="card form-card" method="post" action="/nfc/order">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <h2>Place your order</h2>
+        <p class="muted">We ship worldwide. Payment instructions follow by email after review.</p>
+        <div class="form-row-2">
+          <label>Full name<input type="text" name="name" required></label>
+          <label>{{$.Tr "nfc.designation"}}<input type="text" name="designation"></label>
+        </div>
+        <div class="form-row-2">
+          <label>Email<input type="email" name="email" required></label>
+          <label>{{$.Tr "public.phone"}}<input type="tel" name="phone" required></label>
+        </div>
+        <div class="form-row-2">
+          <label>{{$.Tr "nfc.company"}}<input type="text" name="company_name"></label>
+          <label>Country code<input type="text" name="region_code" placeholder="+1" maxlength="5"></label>
+        </div>
+        <label>Card type
+          <select name="nfc_id" required>
+            {{range .Cards}}<option value="{{.ID}}">{{.Name}} — {{$.Data.Symbol}}{{printf "%.2f" .Price}}</option>{{end}}
+          </select>
+        </label>
+        <label>{{$.Tr "nfc.quantity"}}<input type="number" name="quantity" min="1" value="1" required></label>
+        <label>{{$.Tr "nfc.address"}}<textarea name="address" rows="3" required></textarea></label>
+        <button class="btn btn-primary" type="submit">{{$.Tr "nfc.place_order"}}</button>
+      </form>
+      <div class="card">
+        <h2>How it works</h2>
+        <ol class="nfc-steps">
+          <li>Order your card here — we engrave and ship it to your address.</li>
+          <li>Link it to your digital vCard from the dashboard.</li>
+          <li>Anyone who taps the card (any modern phone, no app) sees your live profile.</li>
+        </ol>
+        <p class="muted">Cards use NTAG-compatible chips and work with iOS and Android. The link stays in sync with your vCard — update once, everywhere.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}
+{{end}}

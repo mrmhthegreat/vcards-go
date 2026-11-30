@@ -1,0 +1,4 @@
+{{define "flash"}}
+{{if .Flash.Success}}<div class="flash flash-success" role="status"><span>{{.Flash.Success}}</span><button class="flash-close" onclick="this.parentElement.remove()" aria-label="Dismiss">×</button></div>{{end}}
+{{if .Flash.Error}}<div class="flash flash-error" role="alert"><span>{{.Flash.Error}}</span><button class="flash-close" onclick="this.parentElement.remove()" aria-label="Dismiss">×</button></div>{{end}}
+{{end}}

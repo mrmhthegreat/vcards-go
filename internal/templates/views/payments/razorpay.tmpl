@@ -1,0 +1,19 @@
+{{define "content"}}
+{{with .Data}}
+<div class="auth-card">
+  <h1>Complete your payment</h1>
+  <p class="muted">Paying for the <strong>{{.Plan.Name}}</strong> plan via Razorpay.</p>
+  <p>Razorpay order <b class="mono">{{.Params.order_id}}</b> has been created. In production this page opens the Razorpay checkout widget automatically.</p>
+  <form method="post" action="/payment/razorpay/verify" id="rzpForm">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <input type="hidden" name="txn" value="{{.Params.txn}}">
+    <input type="hidden" name="razorpay_order_id" value="{{.Params.order_id}}">
+    <input type="hidden" name="razorpay_payment_id" value="">
+    <input type="hidden" name="razorpay_signature" value="">
+    <button class="btn btn-primary btn-block" type="submit">I have paid (continue)</button>
+  </form>
+  <a class="btn btn-ghost btn-block" href="/payment/cancel?txn={{.Params.txn}}">Cancel</a>
+  <p class="muted small">With live keys the Razorpay checkout.js script replaces this form and posts the real payment id + signature.</p>
+</div>
+{{end}}
+{{end}}

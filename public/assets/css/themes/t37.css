@@ -1,0 +1,20 @@
+/* vCards Go — theme 37 "Meadow" (ported from original vcard37.css) */
+@import url('https://fonts.googleapis.com/css2?family=Carattere&family=Montserrat:wght@400;500;600;700;800&display=swap');
+.theme-t37 {
+  --vc-a: #2a9f2e; --vc-a2: #8fd093;
+  --vc-bg: #e9f2ec; --vc-surface: #ffffff; --vc-text: #1e3b24; --vc-muted: #6b8a74;
+  --vc-display: "Carattere", Georgia, serif;
+  background: #e9f2ec; color: #1e3b24;
+  font-family: "Montserrat", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t37 h1, .theme-t37 h2, .theme-t37 h3 { font-family: "Carattere", Georgia, serif; }
+.theme-t37 .vc-service,.theme-t37 .vc-product,.theme-t37 .vc-action,.theme-t37 .vc-facts div,.theme-t37 .vc-contact-row{
+  background:#ffffff}
+.theme-t37 .vc-quote{background:#ffffff}
+.theme-t37 .vc-heading{color:#2a9f2e}
+.theme-t37 .vc-id h1{font-family:"Carattere",Georgia,serif;font-size:2.2rem;letter-spacing:0}
+.theme-t37 .vc-occupation{font-family:"Carattere",Georgia,serif}
+.theme-t37 .vc-btn{border-radius:999px}
+.theme-t37 .vc-btn{background:#2a9f2e; color:#fff}
+.theme-t37 .vc-btn:hover{filter:brightness(1.08)}
+}

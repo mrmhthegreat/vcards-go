@@ -1,0 +1,14 @@
+{{define "content"}}
+{{with .Data}}
+<div class="vc-lock">
+  <form class="vc-lock-card" method="post" action="/{{.Card.URLAlias}}/unlock">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <div class="lock-icon">{{template "icon-card" $}}</div>
+    <h1>{{$.Tr "public.locked_title"}}</h1>
+    <p class="muted">{{$.Tr "public.locked_text"}}</p>
+    <input type="password" name="password" placeholder="Password" autofocus required>
+    <button class="btn btn-primary btn-block" type="submit">{{$.Tr "public.unlock"}}</button>
+  </form>
+</div>
+{{end}}
+{{end}}

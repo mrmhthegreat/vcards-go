@@ -1,0 +1,20 @@
+/* vCards Go — theme 15 "Bronze Deco" (ported from original vcard15.css) */
+@import url('https://fonts.googleapis.com/css2?family=Limelight&family=Jost:wght@400;500;600;700;800&display=swap');
+.theme-t15 {
+  --vc-a: #a4866d; --vc-a2: #c8b6a8;
+  --vc-bg: #e4dad2; --vc-surface: #f6f0e9; --vc-text: #3b3129; --vc-muted: #9b8b7a;
+  --vc-display: "Limelight", Georgia, serif;
+  background: #e4dad2; color: #3b3129;
+  font-family: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t15 h1, .theme-t15 h2, .theme-t15 h3 { font-family: "Limelight", Georgia, serif; }
+.theme-t15 .vc-service,.theme-t15 .vc-product,.theme-t15 .vc-action,.theme-t15 .vc-facts div,.theme-t15 .vc-contact-row{
+  background:#f6f0e9}
+.theme-t15 .vc-quote{background:#f6f0e9}
+.theme-t15 .vc-heading{color:#a4866d}
+.theme-t15 .vc-btn{border-radius:2px}
+.theme-t15 .vc-gallery img,.theme-t15 .vc-gcell{border-radius:2px}
+.theme-t15 .hero-frame .vc-cover-bg{background:#f6f0e9}
+.theme-t15 .vc-btn{background:#a4866d; color:#fff}
+.theme-t15 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,84 @@
+<div class="modal fade " id="buyProductModal" tabindex="-1" aria-hidden="true"
+    {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+    <div class="modal-dialog">
+        <div class="modal-content" {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+            <div class="modal-header">
+                <h5 class="modal-title">{{t "messages.subscription.buy_product"}}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="productBuyForm" method="POST" action="{{$.CardURLFull}}"> <input type="hidden" name="_csrf" value="{{$.CSRF}}">
+            <div class="modal-body">
+                <div class="alert alert-danger fs-4 text-white d-flex align-items-center d-none" role="alert"
+                    id="countryValidationErrorsBox"><i class="fa-solid fa-face-frown me-5"></i>
+                </div>
+
+                <div class="mb-3 form-group">
+                    <label for="name" class="form-label required" >{{sprint "%s :" (t "messages.common.name")}}</label>
+                    <input type="text" name="name" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_name"}}" id="paypalIntUserName" >
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label required " >{{sprint "%s :" (t "messages.common.email")}}</label>
+                    <input type="text" name="email" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_email"}}" id="paypalIntUserEmail" >
+                </div>
+                <div class="mb-3">
+                    <label for="phone" class="form-label" >{{sprint "%s :" (t "messages.common.phone")}}</label>
+                    <input type="text" name="phone" class="form-control custom-placeholder" placeholder="{{t "messages.form.enter_phone"}}" id="paypalIntUserPhone" >
+                </div>
+                <div class="mb-3">
+                    <label for="address" class="form-label required" >{{sprint "%s :" (t "messages.setting.address")}}</label>
+                    <textarea name="address" class="form-control custom-placeholder" placeholder="{{t "messages.setting.address"}}" id="address" rows="{{2}}" required ></textarea>
+                </div>
+                
+                <div class="mb-3">
+                    <label for="payment_method" class="form-label required" >{{sprint "%s :" (t "messages.common.payment_methods")}}</label>
+                    <select name="payment_method" class="form-control custom-placeholder  form-select form-select-solid select2Selector" data-control="select2" required id="productPaymentMethod" placeholder="{{t "messages.common.payment_methods"}}" >{{formOptions $.ProductPayOptions}}</select>
+                </div>
+
+                <div class="manual-payment-guide d-none">
+                    <input type="hidden" name="manual_payment_guide" value="{{if $.UserSetting.ManualPaymentGuide}}{{$.UserSetting.ManualPaymentGuide}}{{else}}{{end}}" id="manualPaymentGuideData" >
+                    <div class="">
+                        <div class="mb-5" style="text-align: justify">
+                            {{if $.UserSetting.ManualPaymentGuide}}{{$.UserSetting.ManualPaymentGuide}}{{else}}{{end}}
+                        </div>
+                    </div>
+                </div>
+                {{if or (not (not ($.V.PrivacyPolicy))) (not (not ($.V.TermCondition)))}}
+                    <div class="form-check mb-3">
+                        <input type="checkbox" name="product_terms" class="form-check-input terms-condition"
+                            id="productTermCondition" placeholder>
+                        <label class="form-check-label" for="privacyPolicyCheckbox">
+                            <span>{{t "messages.vcard.agree_to_our"}}</span>
+                            <a href="{{$.PrivacyURL}}" target="_blank"
+                                class="text-decoration-none link-info fs-6"
+                                style="color: #0dcaf0 !important;">{{raw (t "messages.vcard.term_and_condition")}}</a>
+                            &
+                            <a href="{{$.PrivacyURL}}" target="_blank"
+                                class="text-decoration-none link-info fs-6"
+                                style="color: #0dcaf0 !important;">{{t "messages.vcard.privacy_policy"}}</a>
+                        </label>
+                    </div>
+                {{end}}
+                <div class="mt-3">
+                    <label for="price" class="form-label" >{{sprint "%s:" (t "messages.common.price")}}</label> <span
+                        class="form-label" id="price"></span>
+                </div>
+
+                <input type="hidden" name="product_id" id="productId" >
+            </div>
+            <div class="modal-footer pt-0 border-0">
+                <button type="submit" class="submit-btn btn btn-primary m-0" id="buyProductBtn" >{{t "messages.common.save"}}</button>
+                <button type="button" class="btn btn-secondary my-0 ms-3 me-0"
+                    data-bs-dismiss="modal">{{t "messages.common.discard"}}</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<script>
+    if ("{{$.GatewaysOn}}" == "1") {
+        var productMercadoPagoPublicKey = new MercadoPago(
+            "{{$.GatewaysOn}}");
+    }
+</script>

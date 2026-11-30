@@ -1,0 +1,141 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#efeae2;color:#1f2a24;min-height:100vh}
+.wp{max-width:560px;margin:0 auto;padding:0 14px 90px}
+.wp-head{background:#075e54;color:#fff;padding:20px 18px 16px}
+.wp-head h1{font-size:1.15rem}
+.wp-head p{font-size:.78rem;opacity:.85}
+.wp-banner{height:110px;background:linear-gradient(120deg,#25d366,#128c7e);position:relative}
+.wp-banner img{width:100%;height:100%;object-fit:cover}
+.wp-logo{width:64px;height:64px;border-radius:16px;background:#fff;position:absolute;top:78px;left:18px;border:3px solid #fff;overflow:hidden;display:grid;place-items:center;font-size:1.6rem;font-weight:800;color:#075e54}
+.wp-logo img{width:100%;height:100%;object-fit:cover}
+.wp-body{background:#fff;margin-top:40px;border-radius:18px 18px 0 0;padding:18px 16px}
+.wp-cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.wp-cat{flex:0 0 auto;padding:7px 14px;border-radius:999px;background:#eef6f0;border:1.5px solid transparent;font-size:.8rem;font-weight:600;color:#365a49;cursor:pointer}
+.wp-cat.on{background:#075e54;color:#fff}
+.wp-cat:focus{outline:none}
+.wp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.wp-item{border:1px solid #e4e9e6;border-radius:14px;overflow:hidden;background:#fbfdfc;display:flex;flex-direction:column}
+.wp-item .img{aspect-ratio:4/3;background:#e8f0ea center/cover no-repeat;display:grid;place-items:center;color:#9ab3a5;font-size:.75rem}
+.wp-item .img img{width:100%;height:100%;object-fit:cover}
+.wp-item .body{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+.wp-item h3{font-size:.88rem;line-height:1.25}
+.wp-item .price{font-weight:700;color:#075e54}
+.wp-item .desc{font-size:.72rem;color:#7d8f85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-item .add{margin-top:auto;background:#25d366;border:none;color:#fff;font:inherit;font-size:.78rem;font-weight:700;padding:8px;border-radius:9px;cursor:pointer}
+.wp-item .add:hover{background:#1fbf5b}
+.wp-item.out{opacity:.55}
+.wp-item .add[disabled]{background:#b9c7c0;cursor:not-allowed}
+.wp-cart{position:fixed;bottom:0;left:0;right:0;background:#fff;box-shadow:0 -6px 24px rgba(15,40,25,.14);padding:10px 14px;display:none;z-index:9}
+.wp-cart.open{display:block}
+.wp-cart .line{display:flex;justify-content:space-between;font-size:.8rem;margin:2px 0}
+.wp-cart .actions{display:flex;gap:8px;margin-top:8px}
+.wp-cart .total{font-weight:800}
+.wp-cart button,.wp-cart input{font:inherit}
+.wp-cart input{flex:1;border:1px solid #d6ded9;border-radius:9px;padding:8px 10px;font-size:.85rem}
+.btn-primary{background:#25d366;color:#fff;border:none;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;flex:1}
+.btn-ghost{background:#eef6f0;color:#075e54;border:none;border-radius:9px;padding:10px 14px;font-weight:600;cursor:pointer}
+.cart-badge{position:fixed;bottom:18px;right:18px;background:#25d366;color:#fff;width:56px;height:56px;border-radius:50%;border:none;font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(15,40,25,.3);z-index:8}
+.wp-note{background:#e8f7ec;border:1px solid #bfe8ca;color:#14532d;padding:10px 12px;border-radius:10px;font-size:.82rem;margin-bottom:10px;display:none}
+.wp-note.show{display:block}
+.muted{color:#7d8f85}
+.flash{max-width:560px;margin:10px auto -6px;padding:10px 14px;border-radius:10px;font-size:.85rem;background:#e8f7ec;color:#14532d}
+</style>
+</head>
+<body>
+{{template "flash" .}}
+{{block "content" .}}{{end}}
+<button class="cart-badge" type="button" data-open-cart aria-label="Cart">&#128722;<span data-count>0</span></button>
+<div class="wp-cart" data-cart>
+  <div data-role="lines"></div>
+  <div class="line"><span class="total">{{.Tr "nfc.total"}}: <b data-total>0.00</b></span></div>
+  <input type="text" data-customer placeholder="{{.Tr "store.customer"}}">
+  <div class="actions">
+    <button class="btn-ghost" type="button" data-clear>{{.Tr "store.remove"}}</button>
+    <button class="btn-primary" type="button" data-checkout>{{.Tr "store.checkout"}}</button>
+  </div>
+</div>
+<script>
+(function () {
+  var cart = {};
+  var wrap = document.querySelector("[data-store]");
+  if (!wrap) return;
+  var box = document.querySelector("[data-cart]");
+  var lines = box.querySelector('[data-role="lines"]');
+  var countEl = document.querySelector("[data-count]");
+  var totalEl = document.querySelector("[data-total]");
+  var custEl = box.querySelector("[data-customer]");
+  var form = document.getElementById("storeOrder");
+
+  function fmt(v) { return v.toFixed(2); }
+  function render() {
+    var total = 0, n = 0, html = "";
+    Object.keys(cart).forEach(function (id) {
+      var it = cart[id];
+      total += it.qty * it.price;
+      n += it.qty;
+      html += '<div class="line"><span>' + it.name + ' ×' + it.qty +
+        ' <button type="button" class="btn-ghost" style="padding:2px 8px;font-size:.7rem" data-dec="' + id + '">−</button></span><b>' + fmt(it.qty * it.price) + '</b></div>';
+    });
+    lines.innerHTML = html || '<div class="line muted">Cart is empty</div>';
+    totalEl.textContent = fmt(total);
+    countEl.textContent = n;
+    box.classList.toggle("open", n > 0);
+  }
+  wrap.addEventListener("click", function (e) {
+    var add = e.target.closest("[data-add]");
+    if (add && !add.disabled) {
+      var id = add.getAttribute("data-add");
+      if (!cart[id]) cart[id] = { name: add.getAttribute("data-name"), price: parseFloat(add.getAttribute("data-price")), qty: 0 };
+      cart[id].qty++;
+      render();
+      return;
+    }
+    var dec = e.target.closest("[data-dec]");
+    if (dec) {
+      var did = dec.getAttribute("data-dec");
+      if (cart[did]) { cart[did].qty--; if (cart[did].qty <= 0) delete cart[did]; }
+      render();
+    }
+    var cat = e.target.closest("[data-cat]");
+    if (cat) {
+      document.querySelectorAll(".wp-cat").forEach(function (b) { b.classList.remove("on"); });
+      cat.classList.add("on");
+      var cid = cat.getAttribute("data-cat");
+      document.querySelectorAll(".wp-item").forEach(function (el) {
+        el.style.display = (cid === "0" || el.getAttribute("data-cat") === cid) ? "" : "none";
+      });
+    }
+  });
+  document.querySelector("[data-clear]").addEventListener("click", function () { cart = {}; render(); });
+  document.querySelector("[data-open-cart]").addEventListener("click", function () { box.classList.toggle("open"); });
+  document.querySelector("[data-checkout]").addEventListener("click", function () {
+    var items = [];
+    Object.keys(cart).forEach(function (id) { items.push({ id: parseInt(id, 10), qty: cart[id].qty }); });
+    if (!items.length) return;
+    var body = new URLSearchParams();
+    body.set("_token", form.querySelector("input[name=_token]").value);
+    body.set("items", JSON.stringify(items));
+    body.set("name", custEl.value);
+    body.set("phone", custEl.value);
+    fetch(form.action, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Requested-With": "XMLHttpRequest" },
+      body: body.toString()
+    }).then(function (r) { return r.json(); }).then(function (res) {
+      if (res.whatsapp) {
+        document.querySelector('[data-role="note"]').classList.add("show");
+        window.open(res.whatsapp, "_blank");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>{{end}}

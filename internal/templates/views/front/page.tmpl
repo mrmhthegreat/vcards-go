@@ -1,0 +1,10 @@
+{{define "content"}}
+{{with .Data}}
+<section class="page-head"><div class="container"><h1>{{.Page.Title}}</h1></div></section>
+<section class="section">
+  <div class="container container-narrow prose">
+    {{.Page.Content | nl2br}}
+  </div>
+</section>
+{{end}}
+{{end}}

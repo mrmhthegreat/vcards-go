@@ -1,0 +1,25 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions"><h1>Admin overview</h1></div>
+<div class="stat-grid">
+  <div class="stat-card"><span class="stat-label">Users</span><span class="stat-value">{{.Users}}</span></div>
+  <div class="stat-card"><span class="stat-label">vCards</span><span class="stat-value">{{.Cards}}</span></div>
+  <div class="stat-card"><span class="stat-label">Active subscriptions</span><span class="stat-value">{{.ActiveSubs}}</span></div>
+  <div class="stat-card"><span class="stat-label">Card views</span><span class="stat-value">{{.Views}}</span></div>
+  <div class="stat-card"><span class="stat-label">Enquiries</span><span class="stat-value">{{.Enquiries}}</span></div>
+  <div class="stat-card"><span class="stat-label">Revenue</span><span class="stat-value">${{printf "%.2f" .Revenue}}</span></div>
+</div>
+<div class="grid-2">
+  <div class="card form-card">
+    <h2>Newest users</h2>
+    {{range .RecentUsers}}<div class="list-item"><div><strong>{{.FullName}}</strong><p class="muted">{{.Email}}</p></div><span class="muted">{{.CreatedAt.Format "Jan 2"}}</span></div>
+    {{else}}<p class="muted">—</p>{{end}}
+  </div>
+  <div class="card form-card">
+    <h2>Newest vCards</h2>
+    {{range .RecentCards}}<div class="list-item"><div><strong>{{.Name}}</strong><p class="muted">/{{.URLAlias}}</p></div><span class="muted">{{.CreatedAt.Format "Jan 2"}}</span></div>
+    {{else}}<p class="muted">—</p>{{end}}
+  </div>
+</div>
+{{end}}
+{{end}}

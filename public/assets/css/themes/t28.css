@@ -1,0 +1,18 @@
+/* vCards Go — theme 28 "Sketch" (ported from original vcard28.css) */
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Nunito:wght@400;500;600;700;800&display=swap');
+.theme-t28 {
+  --vc-a: #6549c2; --vc-a2: #9a7fe0;
+  --vc-bg: #f6f1ff; --vc-surface: #ffffff; --vc-text: #33275c; --vc-muted: #8d84a8;
+  --vc-display: "Rubik Dirt", Georgia, serif;
+  background: #f6f1ff; color: #33275c;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t28 h1, .theme-t28 h2, .theme-t28 h3 { font-family: "Rubik Dirt", Georgia, serif; }
+.theme-t28 .vc-service,.theme-t28 .vc-product,.theme-t28 .vc-action,.theme-t28 .vc-facts div,.theme-t28 .vc-contact-row{
+  background:#ffffff}
+.theme-t28 .vc-quote{background:#ffffff}
+.theme-t28 .vc-heading{color:#6549c2}
+.theme-t28 .hero-frame .vc-cover-bg{background:#ffffff}
+.theme-t28 .vc-btn{background:#6549c2; color:#fff}
+.theme-t28 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,17 @@
+/* vCards Go — theme 30 "Lemon" (ported from original vcard30.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t30 {
+  --vc-a: #f8c000; --vc-a2: #ffda4d;
+  --vc-bg: #fdf6de; --vc-surface: #ffffff; --vc-text: #141414; --vc-muted: #6f6a52;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #fdf6de; color: #141414;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t30 h1, .theme-t30 h2, .theme-t30 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t30 .vc-service,.theme-t30 .vc-product,.theme-t30 .vc-action,.theme-t30 .vc-facts div,.theme-t30 .vc-contact-row{
+  background:#ffffff}
+.theme-t30 .vc-quote{background:#ffffff}
+.theme-t30 .vc-heading{color:#f8c000}
+.theme-t30 .vc-btn{background:#f8c000; color:#fff}
+.theme-t30 .vc-btn:hover{filter:brightness(1.08)}
+}

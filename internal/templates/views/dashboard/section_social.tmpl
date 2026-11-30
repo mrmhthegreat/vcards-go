@@ -1,0 +1,28 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<form class="card form-card" method="post" action="/dashboard/cards/{{.Data.Card.ID}}/social">
+  <input type="hidden" name="_token" value="{{.CSRF}}">
+  <h2>Social profiles</h2>
+  <div class="form-row-3">
+    <label>Website<input type="url" name="website" value="{{.Data.Social.Website}}"></label>
+    <label>Facebook<input type="url" name="facebook" value="{{.Data.Social.Facebook}}"></label>
+    <label>Twitter / X<input type="url" name="twitter" value="{{.Data.Social.Twitter}}"></label>
+  </div>
+  <div class="form-row-3">
+    <label>Instagram<input type="url" name="instagram" value="{{.Data.Social.Instagram}}"></label>
+    <label>LinkedIn<input type="url" name="linkedin" value="{{.Data.Social.LinkedIn}}"></label>
+    <label>YouTube<input type="url" name="youtube" value="{{.Data.Social.Youtube}}"></label>
+  </div>
+  <div class="form-row-3">
+    <label>WhatsApp<input type="url" name="whatsapp" value="{{.Data.Social.WhatsApp}}"></label>
+    <label>Pinterest<input type="url" name="pinterest" value="{{.Data.Social.Pinterest}}"></label>
+    <label>Reddit<input type="url" name="reddit" value="{{.Data.Social.Reddit}}"></label>
+  </div>
+  <div class="form-row-3">
+    <label>Tumblr<input type="url" name="tumblr" value="{{.Data.Social.Tumblr}}"></label>
+    <span></span><span></span>
+  </div>
+  <button class="btn btn-primary" type="submit">{{.Tr "card.save"}}</button>
+</form>
+{{end}}

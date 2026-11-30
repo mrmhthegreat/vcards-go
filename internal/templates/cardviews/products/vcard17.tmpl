@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="{{repl "_" "-" $.LangSession}}">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    {{if $.Feat.SEO}}
+        {{if $.V.MetaDescription}}
+            <meta name="description" content="{{$.V.MetaDescription}}">
+        {{end}}
+        {{if $.V.MetaKeyword}}
+            <meta name="keywords" content="{{$.V.MetaKeyword}}">
+        {{end}}
+    {{else}}
+        <meta name="description" content="{{striptags $.V.Description}}">
+        <meta name="keywords" content="">
+    {{end}}
+    <meta property="og:image"
+        content="{{if or (eq $.V.CoverType 1) (eq $.V.CoverType 2)}}{{$.V.ProfileUrl}}{{else}}{{$.V.CoverUrl}}{{end}}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{if and (and $.Feat.SEO $.V.SiteTitle) $.V.HomeTitle}}
+        <title>{{$.V.HomeTitle}} | {{$.V.SiteTitle}}</title>
+    {{else}}
+        <title>{{$.V.Name}} | {{$.AppName}}</title>
+    {{end}}
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{$.AppFavicon}}" type="image/png">
+
+    <link href="/front/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/third-party.css">
+    <link rel="stylesheet" type="text/css" href="/css/plugins.css">
+    <link rel="stylesheet" href="/assets/css/custom-vcard.css">
+    <link rel="stylesheet" href="/assets/css/slider/css/slick.css">
+    <link rel="stylesheet" href="/assets/css/slider/css/slick-theme.min.css">
+    <link rel="stylesheet" href="/assets/css/vcard17.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+    {{if and $.Feat.CustomFonts $.V.FontFamily}}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family={{$.V.FontFamily}}">
+    {{end}}
+    {{if or (or $.V.FontFamily $.V.FontSize) $.V.CustomCss}}
+        <style>
+            {{if $.Feat.CustomFonts}}
+                {{if $.V.FontFamily}}
+                    body {
+                        font-family: {{$.V.FontFamily}};
+                    }
+
+                {{end}}
+                {{if $.V.FontSize}}
+                    div>h4 {
+                        font-size: {{$.V.FontSize}}px !important;
+                    }
+                {{end}}
+            {{end}}
+
+            {{if $.Feat.AdvancedCustomCss}}
+                {{raw ($.V.CustomCss)}}
+            {{end}}
+        </style>
+    {{end}}
+</head>
+
+<body>
+    <div class="vcard17-bg-effect position-fixed top-0 start-0 w-100 h-100">
+        <video class="vcard17-bg-video w-100 h-100 object-fit-cover" autoplay muted loop>
+            <source src="/assets/img/vcard17/vcard17-bg-video.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="container p-0 product-details-page">
+        <div class="main-content mx-auto w-100 overflow-hidden">
+
+            <div class="vcard-one__product py-3 mt-0 px-30">
+                <div class="d-flex align-items-center justify-content-between gap-3 mb-4"
+                    {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+                    <div>
+                        <h4 class="vcard-seventeen-heading mb-0 text-white" style="font-size:26px">
+                            {{t "messages.vcard.products"}}</h4>
+                    </div>
+                    <div class="text-center">
+                        <a class="vcard-seventeen-btn text-white d-block text-decoration-none"
+                            href="{{$.CardURL}}" role="button">{{t "messages.common.back"}}</a>
+                    </div>
+                </div>
+                <div class="container p-0">
+                    <div class="g-4 product-slider overflow-hidden mt-5">
+                        {{range $n, $product := $.V.Products}}
+                            <div class="d-flex justify-content-center mb-2">
+                                <a {{if $product.ProductUrl}} href="{{$product.ProductUrl}}" {{end}}
+                                    target="_blank" class="text-decoration-none fs-6">
+                                    <div class="card product-card w-100 h-100 mb-3">
+                                        <div>
+                                            <a {{if $product.ProductUrl}} href="{{$product.ProductUrl}}" {{end}}
+                                                target="_blank" class="text-decoration-none fs-6 d-block w-100 h-100">
+                                                <div
+                                                    class=" {{if lt (len $product.Media) 2}}d-block{{else}}{{end}} product-img-slider overflow-hidden">
+                                                    {{range $n, $media := $product.Media}}
+                                                        <div>
+                                                            <div class="product-img-height text-center w-100 mx-auto">
+                                                                <img src="{{mediaURL $media}}"
+                                                                    alt="{{$product.Name}}"
+                                                                    class=" object-fit-contain h-100 w-100"
+                                                                    loading="lazy">
+                                                            </div>
+                                                        </div>
+                                                    {{end}}
+                                                </div>
+                                            </a>
+                                        </div>
+                                        <div class="card-body text-center pb-0">
+                                            <h3 class="product-title text-white fw-5 text-center">{{$product.Name}}
+                                            </h3>
+                                            <p class="text-gray-100 mb-2">
+                                                {{$product.Description}}</p>
+                                            {{if and $product.CurrencyId $product.Price}}
+                                                <span
+                                                    class="fw-5 text-gradient amount text-center  product-price-{{$product.ID}}">{{currencyFmt $product.Price 2 $product.Currency.CurrencyCode}}</span>
+                                            {{else if $product.Price}}
+                                                <span
+                                                    class="fw-5 text-gradient amount text-center  product-price-{{$product.ID}}">{{currencyFmt $product.Price 2 $.UserCurrencyIcon}}</span>
+                                            {{end}}
+                                </a>
+                                <div class="d-flex justify-content-center">
+                                {{if not (not ($product.Price))}}
+                                    <div class="mt-2 text-center">
+                                        <button class="btn send-btn btn-gradient buy-product"
+                                            data-id="{{$product.ID}}">{{t "messages.subscription.buy_now"}}</button>
+                                    </div>
+                                {{end}}
+                                {{if eq $.V.ShowProductEnquiryBtn 1}}
+                                            {{if $product.ProductUrl}}
+                                                <div class="ms-1 mt-2">
+                                                    <a href="{{or $product.ProductUrl "javascript:void(0)"}}"
+                                                        target="{{if $product.ProductUrl}}_blank{{else}}{{end}}"
+                                                        class="btn send-btn btn-gradient btn-product-enquiry text-white {{if not $product.ProductUrl}} disabled {{end}}">
+                                                        <span>{{t "messages.contact_us.enquiry"}}</span>
+                                                    </a>
+                                                </div>
+                                            {{end}}
+                                        {{end}}
+                                </div>
+                            </div>
+                    </div>
+                </div>
+                {{end}}
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+    {{template "card-product-buy" .}}
+    <script src="https://js.stripe.com/v3/"></script>
+    <script type="text/javascript" src="/assets/js/front-third-party.js"></script>
+    <script type="text/javascript" src="/front/js/bootstrap.bundle.min.js"></script>
+    <script>
+        {{if and $.Feat.SEO $.V.GoogleAnalytics}}
+            {{raw ($.V.GoogleAnalytics)}}
+        {{end}}
+
+        {{if and $.Feat.AdvancedCustomJs $.V.CustomJs}}
+            {{raw ($.V.CustomJs)}}
+        {{end}}
+    </script>
+    
+
+    <script>
+        let stripe = '';
+        {{if and (not (not ($.StripeKey))) (not (not ($.StripeKey)))}}
+            stripe = Stripe('{{$.StripeKey}}');
+        {{end}}
+        let isEdit = false;
+        let password = "{{and $.Feat.AdvancedPassword (not (not ($.V.Password)))}}";
+        let passwordUrl = "{{$.R.CheckPassword}}";
+        let enquiryUrl = "{{$.R.EnquiryStore}}";
+        let appointmentUrl = "{{$.R.AppointmentStore}}";
+        let paypalUrl = "{{$.R.PaypalInit}}";
+        let slotUrl = "{{$.R.SessionTime}}";
+        let appUrl = "{{$.AppURL}}";
+        let vcardId = {{$.V.ID}};
+        let vcardAlias = "{{$.V.UrlAlias}}";
+        let languageChange = "language";
+        let lang = "{{$.LangSession}}";
+    </script>
+    <script>
+        let options = {
+            'key': "{{$.RazorpayKey}}",
+            'amount': 0, //  100 refers to 1
+            'currency': 'INR',
+            'name': "{{$.AppName}}",
+            'order_id': '',
+            'description': '',
+            'image': '{{assetDyn $.AppLogo}}', // logo here
+            'callback_url': "{{$.R.RazorpayProductSuccess}}",
+            'prefill': {
+                'email': '', // recipient email here
+                'name': '', // recipient name here
+                'contact': '', // recipient phone here
+            },
+            'readonly': {
+                'name': 'true',
+                'email': 'true',
+                'contact': 'true',
+            },
+            'theme': {
+                'color': '#0ea6e9',
+            },
+            'modal': {
+                'ondismiss': function() {
+                    $('#paymentGatewayModal').modal('hide');
+                    displayErrorMessage(Lang.get('js.payment_not_complete'));
+                    setTimeout(function() {
+                        Turbo.visit(window.location.href);
+                    }, 1000);
+                },
+            },
+        };
+    </script>
+    <script>
+        $('.product-img-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            autoplay: true,
+            slidesToScroll: 1,
+            arrows: false,
+            responsive: [{
+                breakpoint: 575,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: true,
+                    dots: true,
+                },
+            }, ],
+        });
+    </script>
+    @routes
+    <script src="/messages.js?$mixID"></script>
+    <script src="/assets/js/custom/helpers.js"></script>
+    <script src="/assets/js/custom/custom.js"></script>
+    <script src="/assets/js/vcards/vcard-view.js"></script>
+</body>
+
+</html>

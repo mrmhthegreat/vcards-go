@@ -1,0 +1,28 @@
+{{define "content"}}
+{{with .Data}}
+<div class="vc vc-t2 font-{{.Card.FontFamily}} {{if .Card.FontSize}}fs-{{.Card.FontSize}}{{else}}fs-16{{end}}">
+  <div class="vc-shell">
+    <aside class="vc-side">
+      <div class="vc-avatar lg">{{if .Card.ProfileURL}}<img src="{{.Card.ProfileURL}}" alt="{{.FullName}}">{{else}}{{slice .FullName 0 1}}{{end}}</div>
+      <h1>{{.FullName}}</h1>
+      {{if .Card.Occupation}}<p class="vc-occupation">{{.Card.Occupation}}</p>{{end}}
+      {{template "vc-actions" $}}
+      {{template "vc-contact" $}}
+      {{template "vc-social" $}}
+      {{template "vc-hours" $}}
+    </aside>
+    <div class="vc-body">
+      {{template "vc-about" $}}
+      {{template "vc-services" $}}
+      {{template "vc-products" $}}
+      {{template "vc-gallery" $}}
+      {{template "vc-links" $}}
+      {{template "vc-testimonials" $}}
+      {{template "vc-blogs" $}}
+      {{template "vc-enquiry" $}}
+      {{template "vc-branding" $}}
+    </div>
+  </div>
+</div>
+{{end}}
+{{end}}

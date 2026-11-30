@@ -1,0 +1,131 @@
+{{define "content"}}
+{{$lang := .Lang}}
+{{with .Data}}
+{{if .Sliders}}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge">{{$.Tr "home.hero.badge"}}</span>
+      <h1>{{(index .Sliders 0).Title}}</h1>
+      <p class="lead">{{(index .Sliders 0).SubTitle}}</p>
+      <div class="hero-actions">
+        <a href="{{if (index .Sliders 0).BtnLink}}{{(index .Sliders 0).BtnLink}}{{else}}/register{{end}}" class="btn btn-primary btn-lg">{{(index .Sliders 0).BtnText}}</a>
+        <a href="/demo" class="btn btn-ghost btn-lg" target="_blank" rel="noopener">{{$.Tr "home.cta.demo"}}</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>4</strong><span>card templates</span></div>
+        <div><strong>8+</strong><span>languages</span></div>
+        <div><strong>0</strong><span>apps required</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-card">
+          <div class="pc-cover"></div>
+          <div class="pc-avatar">AR</div>
+          <div class="pc-name">Alex Rivera</div>
+          <div class="pc-role">Creative Director</div>
+          <div class="pc-row"><span class="dot"></span> New York, USA</div>
+          <div class="pc-chips"><span>Brand Identity</span><span>Web Design</span><span>Art Direction</span></div>
+          <div class="pc-actions"><span class="pc-btn">Save contact</span><span class="pc-qr"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{$.Tr "home.features.title"}}</h2>
+      <p class="muted">{{$.Tr "home.features.subtitle"}}</p>
+    </div>
+    <div class="grid-3">
+      {{range .Features}}
+      <div class="feature-card">
+        <div class="feature-icon">{{include (print "icon-" .Icon) $}}</div>
+        <h3>{{.Title}}</h3>
+        <p>{{.Description}}</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>{{$.Tr "home.how.title"}}</h2></div>
+    <div class="grid-3 steps">
+      <div class="step"><div class="step-num">1</div><h3>{{$.Tr "home.how.1.title"}}</h3><p>{{$.Tr "home.how.1.text"}}</p></div>
+      <div class="step"><div class="step-num">2</div><h3>{{$.Tr "home.how.2.title"}}</h3><p>{{$.Tr "home.how.2.text"}}</p></div>
+      <div class="step"><div class="step-num">3</div><h3>{{$.Tr "home.how.3.title"}}</h3><p>{{$.Tr "home.how.3.text"}}</p></div>
+    </div>
+  </div>
+</section>
+
+{{if .Testimonials}}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>{{$.Tr "home.testimonials.title"}}</h2></div>
+    <div class="grid-3">
+      {{range .Testimonials}}
+      <blockquote class="quote-card">
+        <p>“{{.Description}}”</p>
+        <footer><strong>{{.Name}}</strong><span class="muted">{{.Position}}</span></footer>
+      </blockquote>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{$.Tr "home.pricing.title"}}</h2>
+      <p class="muted">{{$.Tr "home.pricing.subtitle"}}</p>
+    </div>
+    <div class="grid-3 pricing-grid">
+      {{range .Plans}}
+      <div class="price-card {{if eq .Name "Pro"}}featured{{end}}">
+        {{if eq .Name "Pro"}}<span class="price-tag">{{$.Tr "pricing.most_popular"}}</span>{{end}}
+        <h3>{{.Name}}</h3>
+        <div class="price">
+          {{if .Currency}}{{.Currency.CurrencyIcon}}{{end}}{{printf "%.2f" .Price}}
+          <small>{{if eq .Frequency 2}}{{$.Tr "pricing.per_year"}}{{else}}{{$.Tr "pricing.per_month"}}{{end}}</small>
+        </div>
+        <p class="muted">{{.Description}}</p>
+        <ul class="price-list">
+          {{if eq .NoOfVCards -1}}<li>{{$.Tr "pricing.unlimited"}}</li>{{else}}<li>{{$.Tr "pricing.cards_limit" "count" (printf "%d" .NoOfVCards)}}</li>{{end}}
+          {{if .Feature}}{{if .Feature.ProductsServices}}<li>Services &amp; products</li>{{end}}
+          {{if .Feature.Gallery}}<li>Gallery</li>{{end}}{{if .Feature.Analytics}}<li>Analytics</li>{{end}}
+          {{if .Feature.Blog}}<li>Card blog</li>{{end}}{{if .Feature.HideBranding}}<li>Hide branding</li>{{end}}{{end}}
+        </ul>
+        <a href="/pricing" class="btn {{if eq .Name "Pro"}}btn-primary{{else}}btn-outline{{end}}">{{$.Tr "pricing.choose"}}</a>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+{{if .FAQs}}
+<section class="section">
+  <div class="container container-narrow">
+    <div class="section-head"><h2>{{$.Tr "home.faq.title"}}</h2></div>
+    {{range .FAQs}}
+    <details class="faq-item"><summary>{{.Question}}</summary><p>{{.Answer}}</p></details>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div><h2>{{$.Tr "home.cta.title"}}</h2><p>{{$.Tr "home.cta.text"}}</p></div>
+    <a href="/register" class="btn btn-light btn-lg">{{$.Tr "home.cta.start"}}</a>
+  </div>
+</section>
+{{end}}
+{{end}}

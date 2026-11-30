@@ -1,0 +1,21 @@
+{{define "content"}}
+<div class="auth-card">
+  <h1>{{.Tr "auth.register.title"}}</h1>
+  <p class="muted">{{.Tr "auth.register.subtitle"}}</p>
+  <form method="post" action="/register" class="form">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <div class="form-row">
+      <label>{{.Tr "auth.first_name"}}<input type="text" name="first_name" required autofocus></label>
+      <label>{{.Tr "auth.last_name"}}<input type="text" name="last_name" required></label>
+    </div>
+    <label>{{.Tr "auth.email"}}<input type="email" name="email" required></label>
+    <div class="form-row">
+      <label>{{.Tr "auth.phone"}}<input type="tel" name="contact"></label>
+      <label>{{.Tr "auth.password"}}<input type="password" name="password" minlength="8" required></label>
+    </div>
+    <label>{{.Tr "auth.password_confirm"}}<input type="password" name="password_confirmation" minlength="8" required></label>
+    <button class="btn btn-primary btn-block" type="submit">{{.Tr "auth.register_btn"}}</button>
+  </form>
+  <p class="auth-alt">{{.Tr "auth.have_account"}} <a href="/login">{{.Tr "auth.login_btn"}}</a></p>
+</div>
+{{end}}

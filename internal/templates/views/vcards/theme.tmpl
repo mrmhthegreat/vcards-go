@@ -1,0 +1,36 @@
+{{define "content"}}
+{{with .Data}}
+{{$t := .Theme}}
+<div class="vc theme-{{$t.Key}} font-{{.Card.FontFamily}} {{if .Card.FontSize}}fs-{{.Card.FontSize}}{{else}}fs-16{{end}}">
+  <div class="vc-shell vc-shell-narrow">
+    <!-- cover: layout variant comes from the theme (hero-*) -->
+    <div class="vc-cover hero-{{$t.Hero}} pat-{{$t.Pattern}}" {{if .Card.CoverURL}}data-img="1"{{end}}>
+      {{if .Card.CoverURL}}<div class="vc-cover-img" style="background-image:url('{{.Card.CoverURL}}')"></div>{{end}}
+      <div class="vc-cover-bg" aria-hidden="true"></div>
+      <div class="vc-avatar av-{{$t.Avatar}}">{{if .Card.ProfileURL}}<img src="{{.Card.ProfileURL}}" alt="{{.FullName}}">{{else}}{{slice .FullName 0 1}}{{end}}</div>
+    </div>
+    <div class="vc-body">
+      <div class="vc-id">
+        <h1>{{.FullName}}</h1>
+        {{if .Card.Occupation}}<p class="vc-occupation">{{.Card.Occupation}}</p>{{end}}
+      </div>
+      {{template "vc-actions" $}}
+      {{template "vc-about" $}}
+      {{template "vc-contact" $}}
+      {{template "vc-services" $}}
+      {{template "vc-products" $}}
+      {{template "vc-gallery" $}}
+      {{template "vc-links" $}}
+      {{if .Appointments}}{{template "vc-appointments" $}}{{end}}
+      {{template "vc-testimonials" $}}
+      {{template "vc-blogs" $}}
+      {{template "vc-hours" $}}
+      {{template "vc-social" $}}
+      {{if .StoreSlug}}{{template "vc-store" $}}{{end}}
+      {{template "vc-enquiry" $}}
+      {{template "vc-branding" $}}
+    </div>
+  </div>
+</div>
+{{end}}
+{{end}}

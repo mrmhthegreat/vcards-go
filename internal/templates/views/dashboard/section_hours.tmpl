@@ -1,0 +1,25 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<form class="card form-card" method="post" action="/dashboard/cards/{{.Data.Card.ID}}/hours">
+  <input type="hidden" name="_token" value="{{.CSRF}}">
+  <h2>Business hours</h2>
+  <p class="muted">Enable the days you are available and set the time window shown on your card.</p>
+  <table class="table hours-table">
+    <thead><tr><th>Day</th><th>Open</th><th>From</th><th>Until</th></tr></thead>
+    <tbody>
+    {{$i := 0}}
+    {{range .Data.Hours}}
+    <tr>
+      <td><label class="check"><input type="checkbox" name="enabled_{{$i}}" value="1" {{if .StartTime}}checked{{end}}> {{.DayName}}</label></td>
+      <td>{{if .StartTime}}<span class="badge badge-success">open</span>{{else}}<span class="badge badge-muted">closed</span>{{end}}</td>
+      <td><input type="time" name="start_{{$i}}" value="{{.StartTime}}"></td>
+      <td><input type="time" name="end_{{$i}}" value="{{.EndTime}}"></td>
+    </tr>
+    {{$i = add $i 1}}
+    {{end}}
+    </tbody>
+  </table>
+  <button class="btn btn-primary" type="submit">{{.Tr "card.save"}}</button>
+</form>
+{{end}}

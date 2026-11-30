@@ -1,0 +1,47 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<link rel="stylesheet" href="/assets/css/app.css">
+</head>
+<body class="app-body admin">
+<aside class="sidebar dark" id="sidebar">
+  <a class="brand light" href="/admin"><span class="brand-mark">v</span> {{.AppName}} <small>admin</small></a>
+  <nav class="side-nav">
+    <a href="/admin" class="side-link {{if eq .Path "/admin"}}active{{end}}">Overview</a>
+    <a href="/admin/users" class="side-link {{if hasPrefix .Path "/admin/users"}}active{{end}}">Users</a>
+    <a href="/admin/cards" class="side-link {{if hasPrefix .Path "/admin/cards"}}active{{end}}">vCards</a>
+    <a href="/admin/plans" class="side-link {{if hasPrefix .Path "/admin/plans"}}active{{end}}">Plans</a>
+    <a href="/admin/transactions" class="side-link {{if hasPrefix .Path "/admin/transactions"}}active{{end}}">Transactions</a>
+    <a href="/admin/enquiries" class="side-link {{if hasPrefix .Path "/admin/enquiries"}}active{{end}}">Enquiries</a>
+    <a href="/admin/appointments" class="side-link {{if hasPrefix .Path "/admin/appointments"}}active{{end}}">Appointments</a>
+    <a href="/admin/stores" class="side-link {{if hasPrefix .Path "/admin/stores"}}active{{end}}">Stores</a>
+    <a href="/admin/nfc" class="side-link {{if hasPrefix .Path "/admin/nfc"}}active{{end}}">NFC orders</a>
+    <a href="/admin/affiliates" class="side-link {{if hasPrefix .Path "/admin/affiliates"}}active{{end}}">Affiliates</a>
+    <a href="/admin/cms/sliders" class="side-link {{if hasPrefix .Path "/admin/cms"}}active{{end}}">CMS</a>
+    <a href="/admin/settings" class="side-link {{if eq .Path "/admin/settings"}}active{{end}}">Settings</a>
+  </nav>
+  <div class="side-foot">
+    <a href="/dashboard" class="side-link">← User area</a>
+    <form method="post" action="/logout" class="inline-form">
+      <input type="hidden" name="_token" value="{{.CSRF}}">
+      <button class="link-btn" type="submit">Log out</button>
+    </form>
+  </div>
+</aside>
+<div class="app-main">
+  <header class="topbar">
+    <button class="nav-toggle dark" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="topbar-title">{{.Title}}</div>
+    <div class="topbar-user">{{if .User}}<span class="avatar">{{slice .User.FirstName 0 1}}</span> {{.User.FullName}}{{end}}</div>
+  </header>
+  {{template "flash" .}}
+  <main class="container-wide">
+  {{block "content" .}}{{end}}
+  </main>
+</div>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>{{end}}

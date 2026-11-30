@@ -1,0 +1,12 @@
+# binaries
+/vcards-server
+/vcards
+
+# runtime data
+storage/*.sqlite*
+storage/uploads/
+.env
+
+# tooling
+*.test
+*.out

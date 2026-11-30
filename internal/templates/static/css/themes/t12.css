@@ -1,0 +1,19 @@
+/* vCards Go — theme 12 "Stencil" (ported from original vcard12.css) */
+@import url('https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=DM+Serif+Display:wght@400;500;600;700;800&display=swap');
+.theme-t12 {
+  --vc-a: #f5c600; --vc-a2: #080a11;
+  --vc-bg: #fcefc7; --vc-surface: #ffffff; --vc-text: #080a11; --vc-muted: #5e5e5e;
+  --vc-display: "Saira Stencil One", Georgia, serif;
+  background: #fcefc7; color: #080a11;
+  font-family: "DM Serif Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t12 h1, .theme-t12 h2, .theme-t12 h3 { font-family: "Saira Stencil One", Georgia, serif; }
+.theme-t12 .vc-service,.theme-t12 .vc-product,.theme-t12 .vc-action,.theme-t12 .vc-facts div,.theme-t12 .vc-contact-row{
+  background:#ffffff}
+.theme-t12 .vc-quote{background:#ffffff}
+.theme-t12 .vc-heading{color:#f5c600}
+.theme-t12 .vc-btn{border-radius:0px}
+.theme-t12 .vc-gallery img,.theme-t12 .vc-gcell{border-radius:0px}
+.theme-t12 .vc-btn{background:#f5c600; color:#fff}
+.theme-t12 .vc-btn:hover{filter:brightness(1.08)}
+}
