@@ -1,0 +1,337 @@
+<!-- start top-header-section -->
+<div class="top-header px-sm-4 px-3 py-3">
+    <div class="row ps-lg-0 ps-5 align-items-center">
+        <div class=" col-lg-3 col-sm-5 col-7 ps-lg-0 ps-sm-4 ps-3">
+            <a href="{{$.R.CardShow}}" class="fs-14 text-white  home"><i
+                    class="fa-solid fa-house me-sm-3 me-2"></i></a> <span
+                class="fs-14 text-white home">{{template "v11-page_name" .}}</span>
+        </div>
+        <div class=" col-lg-9  col-sm-7 col-5 text-end d-flex justify-content-end align-items-center">
+            <a href="{{$.V11ContactURL}}"
+                class="fs-14 text-white me-4 contact d-sm-inline-block d-none"><i class="far fa-envelope me-2"></i>
+                {{t "messages.vcard_11.get_in_touch"}}</a>
+            
+            {{if not (not ($.UserSetting.EnableAffiliation))}}
+                <button type="button"
+                    class="sharedropbtn btn btn-primary d-xl-inline-block fs-14 ms-sm-4 copy-clipboard copy-referral-btn "
+                    data-id="{{$.V.User.AffiliateCode}}">
+                    <a class="text-white text-decoration-none">
+                        <i class="text-white fa-regular fa-copy me-2 vcard11-referral-icon"></i><span
+                            class="vcard11-referral-text">{{t "messages.vcard.copy_referral_link"}}</span>
+                    </a>
+                </button>
+            {{end}}
+            {{if eq $.V.LanguageEnable 1}}
+                <div class="dropdown">
+                    <button class="dropbtn btn btn-primary d-xl-none d-block fs-14 ms-sm-4 ms-3"><i
+                            class="fa-solid fa-language "></i></button>
+                    <button class="dropbtn btn btn-primary d-xl-block d-none fs-14 ">{{upper $.V.DefaultLangISO}}<i
+                            class="ps-1 fa-solid fa-sort-down"></i>
+                    </button>
+                    <div id="myDropdown" class="dropdown-content text-start overflow-auto">
+                        {{range $n, $language := $.Languages}}
+                            <li
+                                class="{{if eq $.V.DefaultLangISO $language.IsoCode}}active{{else}}{{end}}">
+                                <a href="javascript:void(0)" id="languageName" data-name="{{$language.IsoCode}}">
+                                    {{template "lang-flag" $language}}
+                                    {{upper $language.IsoCode}}
+                                </a>
+                            </li>
+                        {{end}}
+                    </div>
+                </div>
+            {{end}}
+            
+            <div class="sharedropdown">
+                <button class="sharedropbtn btn btn-primary d-lg-inline-block d-none fs-14 ms-sm-4 "><i
+                        class="fas fa-share-alt me-2"></i>{{t "messages.vcard.share"}}</button>
+                <a class="sharedropbtn btn btn-primary share d-lg-none d-lg-inline-block ms-sm-4 ms-3 ">
+                    <i class="fas fa-share-alt text-white"></i>
+                </a>
+                <div id="shareDropdown" class="sharedropdown-content">
+                    <div class="icons d-flex justify-content-between">
+                        <div
+                            class="share-icon border-gradient border-gradient-orange d-flex justify-content-center align-items-center me-2">
+                            <a href="http://www.facebook.com/sharer.php?u={{$.CardURL}}" target="_blank"><i
+                                    class="fa-brands fa-facebook-f d-flex justify-content-center align-items-center"></i></a>
+                        </div>
+                        <div
+                            class="share-icon border-gradient border-gradient-orange me-2 d-flex justify-content-center align-items-center">
+                            <a href="http://twitter.com/share?url={{$.CardURL}}&text={{$.V.Name}}&hashtags=sharebuttons"
+                                target="_blank"><i
+                                    class="fa-brands fa-twitter d-flex justify-content-center align-items-center"></i></a>
+                        </div>
+                        <div
+                            class="share-icon border-gradient border-gradient-orange me-2  d-flex justify-content-center align-items-center">
+                            <a target="_blank"
+                                href="http://www.linkedin.com/shareArticle?mini=true&url={{$.CardURL}}"><i
+                                    class="fa-brands fa-linkedin  d-flex justify-content-center align-items-center"
+                                    target="_blank"></i></a>
+                        </div>
+                        <div class="share-icon border-gradient border-gradient-orange me-2  d-flex justify-content-center align-items-center"
+                            target="_blank">
+                            <a href="mailto:?Subject=&Body={{$.CardURL}}"><i
+                                    class="fa-brands fa-solid fa-envelope d-flex justify-content-center align-items-center"
+                                    target="_blank"></i></a>
+                        </div>
+                        <div
+                            class="share-icon border-gradient border-gradient-orange me-2  d-flex justify-content-center align-items-center">
+                            <a href="http://pinterest.com/pin/create/link/?url={{$.CardURL}}" target="_blank"><i
+                                    class="fa-brands fa-pinterest-p d-flex justify-content-center align-items-center"></i></a>
+                        </div>
+                        <div
+                            class="share-icon border-gradient border-gradient-orange me-2  d-flex justify-content-center align-items-center">
+                            <a href="http://reddit.com/submit?url={{$.CardURL}}&title={{$.V.Name}}"
+                                target="_blank"><i
+                                    class="fa-brands fa-reddit d-flex justify-content-center align-items-center"></i></a>
+                        </div>
+                        <div
+                            class="share-icon border-gradient border-gradient-orange me-2  d-flex justify-content-center align-items-center">
+                            <a href="https://wa.me/?text={{$.CardURL}}" target="_blank"><i
+                                    class="fa-brands fa-whatsapp d-flex justify-content-center align-items-center"></i></a>
+                        </div>
+                        <div
+                            class="share-icon border-gradient border-gradient-orange me-2  d-flex justify-content-center align-items-center">
+                            <a href="https://www.snapchat.com/scan?attachmentUrl={{$.CardURL}}"
+                                target="_blank"><i
+                                    class="fa-brands fa-snapchat d-flex justify-content-center align-items-center"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- end top-header-section -->
+
+<!-- start offcanvas-section -->
+<a class="bars d-inline-block" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button"
+    aria-controls="offcanvasExample" style="z-index: 99999;">
+    <i class="d-lg-none d-block fas fa-bars d-flex justify-content-center align-items-center text-white"></i>
+</a>
+<div class="offcanvas offcanvas-start position-absolute bg-transparent d-lg-none d-block" tabindex="-1"
+    id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+    <div class="offcanvas-header">
+        <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"
+            style="z-index: 99999;"></button>
+    </div>
+    <div class="offcanvas-body main-header">
+        <header class="main-header p-4 d-lg-block">
+            <div class="hero-img position-relative br-15 mb-15">
+                <img src="{{$.V.ProfileUrl}}" class="w-100 custom-border-radius h-100 object-fit-cover br-15">
+            </div>
+            {{if and (and $.Feat.SocialLinks $.V.SocialLink) $.SocialLinks}}
+                <div class=" d-flex icon-box justify-content-center flex-wrap custom-social-position mt-3">
+                    {{range $n, $value := $.SocialLinks}}
+                        <div
+                            class="social-icon mb-2 me-2 border-gradient border-gradient-orange d-flex justify-content-center align-items-center">
+                            {{raw ($value)}}
+                        </div>
+                    {{end}}
+                </div>
+            {{end}}
+            <div class="nav-tabs nav flex-column nav-pills mb-7 mt-3" id="v-pills-tab" role="tablist"
+                aria-orientation="vertical">
+                <a href="{{$.R.CardShow}}"
+                    class="nav-link {{if false}}active{{else}}{{end}}"><i
+                        class="fa-solid fa-house me-3"></i>{{t "auth.home"}}</a>
+                <a href="{{$.V11ContactURL}}"
+                    class="nav-link {{if false}}active{{else}}{{end}}"><i
+                        class="fa-solid fa-envelope me-3"></i>{{t "auth.contact"}}</a>
+                {{if len $.V.Blogs}}
+                    <a href="{{$.V11BlogURL}}"
+                        class="nav-link {{if false}}active{{else}}{{end}}"><i
+                            class="fa-solid fa-book me-3"></i>{{t "messages.feature.blog"}}</a>
+                {{end}}
+                {{if not (not ($.V.PrivacyPolicy))}}
+                    <a href="{{$.V11PrivacyURL}}"
+                        class="nav-link {{if false}}active{{else}}{{end}}">
+                        <i class="fa fa-shield me-2" aria-hidden="true"></i>
+                        {{t "messages.vcard.privacy_policy"}}</a>
+                {{end}}
+                {{if not (not ($.V.TermCondition))}}
+                    <a href="{{$.V11TermURL}}"
+                        class="nav-link {{if false}}active{{else}}{{end}}">
+                        <i class="fas fa-file-contract me-2"></i>
+                        {{raw (t "messages.vcard.term-condition")}}</a>
+                {{end}}
+            </div>
+            <div class="row justify-content-center mt-3">
+                {{if $.V.EnableContact}}
+                    <div class="col-12 text-center mb-2 w-10">
+                        <a href="{{$.R.AddContact}}" class="btn btn-primary fs-14"><i
+                                class="fa-solid fa-address-book"></i>
+                            &nbsp;{{t "messages.setting.add_contact"}}</a>
+                    </div>
+                {{end}}
+            </div>
+        </header>
+    </div>
+</div>
+<!-- end offcanvas-section -->
+
+<header class="main-header p-4 d-lg-block d-none">
+    <div class="hero-img position-relative br-15 mb-15">
+        <img src="{{$.V.ProfileUrl}}" class="w-100 custom-border-radius h-100 object-fit-cover br-15">
+    </div>
+    {{if and (and $.Feat.SocialLinks $.V.SocialLink) $.SocialLinks}}
+        <div class=" d-flex icon-box justify-content-center flex-wrap custom-social-position mt-3">
+            {{range $n, $value := $.SocialLinks}}
+                <div
+                    class="social-icon mb-2 me-2 border-gradient border-gradient-orange d-flex justify-content-center align-items-center">
+                    {{raw ($value)}}
+                </div>
+            {{end}}
+        </div>
+    {{end}}
+        
+        <div class="custom-link-section">
+            {{if and $.Feat.CustomLinks $.CustomLinks}}
+                <div class="custom-link d-flex flex-wrap justify-content-center pt-4 w-100 ">
+                    {{range $n, $value := $.CustomLinks}}
+                        {{if eq $value.ShowAsButton 1}}
+                            <a href="{{$value.Link}}"
+                            {{if eq $value.OpenNewTab 1}} target="_blank" {{end}}
+                            style="
+                            {{if $value.ButtonColor}} background-color: {{$value.ButtonColor}}; {{end}}
+                            {{if eq $value.ButtonType "rounded"}} border-radius: 20px; {{end}}
+                            {{if eq $value.ButtonType "square"}} border-radius: 0px; {{end}}"
+                            class="m-2 d-flex justify-content-center align-items-center text-decoration-none link-text text-white font-primary btn mt-2">
+                            {{$value.LinkName}}
+                        </a>
+                    {{else}}
+                        <a href="{{$value.Link}}" {{if eq $value.OpenNewTab 1}} target="_blank" {{end}}
+                            class="m-2 d-flex justify-content-center align-items-center text-decoration-none link-text text-white mt-2">
+                            {{$value.LinkName}}
+                        </a>
+                    {{end}}
+                {{end}}
+            </div>
+        {{end}}
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <div class="nav-tabs nav flex-column nav-pills mb-7 mt-3" id="v-pills-tab" role="tablist"
+        aria-orientation="vertical">
+        <a href="{{$.CardURL}}"
+            class="nav-link {{if false}}active{{else}}{{end}}"><i
+                class="fa-solid fa-house me-3"></i>{{t "auth.home"}}</a>
+        <a href="{{if $.V11ContactURL}}{{$.V11ContactURL}}{{else}}#{{end}}"
+            class="nav-link {{if false}}active{{else}}{{end}}"><i
+                class="fa-solid fa-envelope me-3"></i>{{t "auth.contact"}}</a>
+        {{if len $.V.Blogs}}
+            <a href="{{if $.V11BlogURL}}{{$.V11BlogURL}}{{else}}#{{end}}"
+                class="nav-link {{if false}}active{{else}}{{end}}"><i
+                    class="fa-solid fa-book me-3"></i>{{t "messages.feature.blog"}}</a>
+        {{end}}
+        {{if not (not ($.V.PrivacyPolicy))}}
+            <a href="{{if $.V11PrivacyURL}}{{$.V11PrivacyURL}}{{else}}#{{end}}"
+                class="nav-link {{if false}}active{{else}}{{end}}">
+                <i class="fa fa-shield me-2" aria-hidden="true"></i>
+                {{t "messages.vcard.privacy_policy"}}</a>
+        {{end}}
+        {{if not (not ($.V.TermCondition))}}
+            <a href="{{if $.V11TermURL}}{{$.V11TermURL}}{{else}}#{{end}}"
+                class="nav-link {{if false}}active{{else}}{{end}}">
+                <i class="fas fa-file-contract me-2"></i>
+                {{raw (t "messages.vcard.term-condition")}}</a>
+        {{end}}
+    </div>
+    <div class="row justify-content-center mt-3">
+        {{if $.V.EnableContact}}
+            <div class="col-12 text-center mb-2">
+                {{if and (not (not ($.UserSetting.AskDetailsBeforeDownloadingContact))) (eq $.UserSetting.AskDetailsBeforeDownloadingContact 1)}}
+                    <a href="{{if $.Auth}}{{$.R.AddContact}}{{else}}javascript:void(0);{{end}}"
+                        class="btn btn-primary fs-14 card11-add-btn
+                        {{if $.Auth}}auth-contact-btn{{else}}ask-contact-detail-form{{end}}"
+                        data-action="{{if $.Auth}}{{$.R.ContactRequestStore}}{{else}}show-modal{{end}}">
+                        <i class="fas fa-download fa-address-book"></i>
+                        &nbsp;{{t "messages.setting.add_contact"}}</a>
+                {{else}}
+                    <a href="{{$.R.AddContact}}" class="btn btn-primary fs-14 card11-add-btn"><i
+                            class="fa-solid fa-address-book"></i> &nbsp;{{t "messages.setting.add_contact"}}</a>
+                {{end}}
+            </div>
+        {{end}}
+    </div>
+    {{template "card-contact-request" .}}
+</header>

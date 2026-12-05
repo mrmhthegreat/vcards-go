@@ -1,0 +1,317 @@
+@extends('vcardTemplates.vcard11.app')
+@section('title')
+{{t "messages.vcard.blog_details"}}
+@endsection
+@section('page_css')
+    <link href="/assets/css/blog.css" rel="stylesheet" type="text/css">
+    <link href="/assets/css/blog-single.css" rel="stylesheet" type="text/css">
+@endsection
+@section('page_name')
+    {{t "messages.vcard.blog_details"}}
+@endsection
+@section('content')
+    <div class="tab-content p-sm-4 p-3" id="v-pills-tabContent">
+        <div class="blog-single-tab tab-pane fade show active" id="nav-blog-single" role="tabpanel"
+             aria-labelledby="nav-blog-single-tab">
+            <section class="blog-section">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="blog-post mb-4">
+                            <div class="section-heading mb-4">
+                                <div class="d-flex justify-content-end text-align-end">
+                                    <a class="btn btn-primary" role="button"
+                                       href="">  {{t "messages.common.back"}}</a>
+                                </div>
+                                <h2 class="fs-22 text-white ps-4">{{$.BlogSingle.Title}}</h2>
+                                <div class="ps-4">
+                                    <span class="fs-14 "><i class="fa-regular fa-calendar"></i></span>
+                                    <span class="fs-12 text-white"> {{carbonFmt $.BlogSingle.CreatedAt "Do MMMM YYYY"}}</span>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div id="carouselExampleIndicators1" class="carousel slide" data-bs-ride="carousel">
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item-blog-single active">
+                                            <img src="{{$.BlogSingle.BlogIcon}}"
+                                                 class="w-100 h-100 rounded object-fit-cover">
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                        </div>
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                    </div>
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                    
+                                </div>
+                            </div>
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            <div class="blog-post-desc ">
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                <p class="fs-14 text-white mb-4">
+                                    {{raw ($.BlogSingle.Description)}}
+                                </p>
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                            </div>
+                        </div>
+                        <!-- start comment-section -->
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <!-- end comment-section -->
+
+                        <!-- start leave-comment section -->
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    <!-- end leave-comment section -->
+                    </div>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+
+                    
+
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                </div>
+            </section>
+        </div>
+    </div>
+@endsection
+

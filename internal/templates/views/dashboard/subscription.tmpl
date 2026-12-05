@@ -1,0 +1,70 @@
+{{define "content"}}
+{{with .Data}}
+<h1>Subscription</h1>
+{{if .Subscription}}
+<div class="sub-hero card">
+  <div>
+    <span class="muted">{{$.Tr "dash.plan"}}</span>
+    <h2>{{.Plan.Name}}</h2>
+    <p class="muted">
+      {{if lt .DaysLeft 400}}
+      {{if eq .Plan.Frequency 2}}Yearly{{else}}Monthly{{end}} ·
+      {{if .Plan.Currency}}{{.Plan.Currency.CurrencyIcon}}{{end}}{{printf "%.2f" .Subscription.PlanAmount}}
+      · {{$.Tr "dash.expires" "date" (.Subscription.EndsAt.Format "Jan 2, 2006")}}
+      {{else}}
+      Active — no renewal needed
+      {{end}}
+    </p>
+  </div>
+  {{if lt .DaysLeft 400}}
+  <div class="sub-days"><strong>{{.DaysLeft}}</strong><span>days left</span></div>
+  {{else}}
+  <div class="sub-days"><strong>Free</strong><span>forever</span></div>
+  {{end}}
+</div>
+{{else}}
+<div class="empty card"><p>No active subscription — choose a plan below.</p></div>
+{{end}}
+
+<h2 class="section-title">Available plans</h2>
+<div class="grid-3 pricing-grid">
+  {{$current := .Plan}}
+  {{range .Plans}}
+  <div class="price-card {{if and $current (eq .ID $current.ID)}}current{{end}}">
+    <h3>{{.Name}}</h3>
+    <div class="price">{{if .Currency}}{{.Currency.CurrencyIcon}}{{end}}{{printf "%.2f" .Price}}
+      <small>{{if eq .Frequency 2}}{{$.Tr "pricing.per_year"}}{{else}}{{$.Tr "pricing.per_month"}}{{end}}</small></div>
+    {{if and $current (eq .ID $current.ID)}}
+      <span class="btn btn-outline btn-block">{{$.Tr "pricing.current"}}</span>
+    {{else}}
+      <div class="btn-column">
+        <a class="btn btn-primary btn-block" href="/dashboard/subscription/checkout/{{.ID}}?gateway=stripe">Pay with Stripe</a>
+        <a class="btn btn-outline btn-block" href="/dashboard/subscription/checkout/{{.ID}}?gateway=razorpay">Pay with Razorpay</a>
+        <a class="btn btn-ghost btn-block" href="/dashboard/subscription/checkout/{{.ID}}?gateway=manual">Bank transfer</a>
+      </div>
+      {{if eq .Price 0.0}}<span class="price-note">{{$.Tr "pricing.free_forever"}}</span>{{end}}
+    {{end}}
+  </div>
+  {{end}}
+</div>
+
+<h2 class="section-title">Payment history</h2>
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Transaction</th><th>Plan</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead>
+  <tbody>
+  {{range .Transactions}}
+  <tr>
+    <td class="mono">{{.TransactionID}}</td>
+    <td>{{.Meta}}</td>
+    <td>{{printf "%.2f" .Amount}}</td>
+    <td>{{if eq .Type 1}}Manual{{else if eq .Type 2}}Stripe{{else if eq .Type 3}}Razorpay{{else}}—{{end}}</td>
+    <td>{{if eq .Status 1}}<span class="badge badge-success">Paid</span>{{else if eq .Status 2}}<span class="badge badge-danger">Rejected</span>{{else}}<span class="badge badge-warn">Pending</span>{{end}}</td>
+    <td class="muted">{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+  </tr>
+  {{else}}<tr><td colspan="6" class="muted">No transactions yet.</td></tr>{{end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+{{end}}

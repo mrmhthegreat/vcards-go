@@ -1,0 +1,17 @@
+/* vCards Go — theme 36 "Neon Rock" (ported from original vcard36.css) */
+@import url('https://fonts.googleapis.com/css2?family=New+Rocker&family=Nunito:wght@400;500;600;700;800&display=swap');
+.theme-t36 {
+  --vc-a: #40b5c5; --vc-a2: #144660;
+  --vc-bg: #d7fcfd; --vc-surface: #ffffff; --vc-text: #144660; --vc-muted: #6a95a5;
+  --vc-display: "New Rocker", Georgia, serif;
+  background: #d7fcfd; color: #144660;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t36 h1, .theme-t36 h2, .theme-t36 h3 { font-family: "New Rocker", Georgia, serif; }
+.theme-t36 .vc-service,.theme-t36 .vc-product,.theme-t36 .vc-action,.theme-t36 .vc-facts div,.theme-t36 .vc-contact-row{
+  background:#ffffff}
+.theme-t36 .vc-quote{background:#ffffff}
+.theme-t36 .vc-heading{color:#40b5c5}
+.theme-t36 .vc-btn{background:#40b5c5; color:#fff}
+.theme-t36 .vc-btn:hover{filter:brightness(1.08)}
+}

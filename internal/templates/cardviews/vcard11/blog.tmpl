@@ -1,0 +1,215 @@
+@extends('vcardTemplates.vcard11.app')
+@section('title')
+    {{t "messages.feature.blog"}}
+@endsection
+@section('page_css')
+    <link href="/assets/css/blog.css" rel="stylesheet" type="text/css">
+@endsection
+@section('page_name')
+    {{t "messages.feature.blog"}}
+@endsection
+@section('content')
+    {{if or (and $.MS $.MS.Blogs) (not ($.MS))}}
+        <div class="tab-content p-sm-4 p-3" id="v-pills-tabContent">
+            <div class="blog-tab tab-pane fade show active" id="v-pills-blog" role="tabpanel"
+                aria-labelledby="v-pills-blog-tab">
+                <!-- start blog-section -->
+                <section class="blog-section">
+                    <div class="row">
+                        <div class="col-lg-8">
+                            {{range $n, $blog := $.V.BlogsReversed}}
+                                
+                                <div class="blog-post mb-4">
+                                    <div class="section-heading mb-4">
+                                        <h2 class="fs-22 text-white ps-4 mb-1">{{$blog.ShortTitle}}</h2>
+                                        <div class="ps-4">
+                                            <span class="fs-14 "><i class="fa-regular fa-calendar"></i></span>
+                                            <span class="fs-12 text-white">
+                                                {{carbonFmt $blog.CreatedAt "Do MMMM YYYY"}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            <div class="carousel-inner">
+                                                <div class="carousel-item active">
+                                                    <img src="{{$blog.BlogIcon}}"
+                                                        class="w-100 h-100 object-fit-cover rounded">
+                                                </div>
+                                            </div>
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                            
+                                        </div>
+                                        <div id="myModalbox" class="modalbox">
+                                            <span class="close cursor" onclick="closeModalBox()">&times;</span>
+                                            <div class="modal-content">
+                                                <div class="mySlidesbox">
+                                                    <img src="{{$blog.BlogIcon}}" style="width:100%">
+                                                </div>
+                                                <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+                                                <a class="next" onclick="plusSlides(1)">&#10095;</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="blog-post-desc ">
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        <p class="fs-14 text-white mb-4">
+                                            
+                                            {{raw ($blog.ShortDesc)}}
+                                        </p>
+                                        <a href="{{$blog.BlogURL}}"
+                                            class="btn btn-primary fs-14">{{t "messages.vcard_11.read_more"}}</a>
+                                    </div>
+                                </div>
+                                {{if eq (add $n 1) 3}}
+                                    @break
+                                {{end}}
+                            {{end}}
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                            
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="blog-right-section">
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                <!-- end categories-section -->
+                                <!-- start last-post-section -->
+                                <div class="last-post-section mb-4">
+                                    <div class="section-heading mb-4">
+                                        <h2 class="fs-22 text-white ps-4">{{t "messages.vcard_11.Latest_post"}}</h2>
+                                    </div>
+                                    {{range $n, $blog := $.V.BlogsReversed}}
+                                        
+                                        <div class="last-posts d-flex">
+                                            <a href="{{$blog.BlogURL}}"
+                                                class="post d-block">
+                                                <img src="{{$blog.BlogIcon}}"
+                                                    class="w-100 h-100 object-fit-cover rounded">
+                                            </a>
+                                            
+                                            <div class="last-post-desc ps-3">
+                                                <a href="{{$blog.BlogURL}}"
+                                                    class="fs-14 text-white">{{$blog.ShortTitle}}</a>
+                                                <span class="d-flex align-items-center fs-12 text-white"><i
+                                                        class="fas fa-calendar me-2"></i>
+                                                    {{carbonFmt $blog.CreatedAt "Do MMMM YYYY"}}
+                                                </span>
+                                            </div>
+                                        </div>
+                                    {{end}}
+
+                                </div>
+                                <!-- end last-post-section -->
+                                <!-- start subscribe-section -->
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                
+                                <!-- end subscribe-section -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- end blog-section -->
+            </div>
+        </div>
+    {{end}}
+@endsection

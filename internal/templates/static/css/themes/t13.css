@@ -1,0 +1,18 @@
+/* vCards Go — theme 13 "Aqua" (ported from original vcard13.css) */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+.theme-t13 {
+  --vc-a: #3db8b6; --vc-a2: #7fd3d1;
+  --vc-bg: #ecf9f9; --vc-surface: #ffffff; --vc-text: #12484a; --vc-muted: #a2a8b4;
+  --vc-display: "Figtree", Georgia, serif;
+  background: #ecf9f9; color: #12484a;
+  font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t13 h1, .theme-t13 h2, .theme-t13 h3 { font-family: "Figtree", Georgia, serif; }
+.theme-t13 .vc-service,.theme-t13 .vc-product,.theme-t13 .vc-action,.theme-t13 .vc-facts div,.theme-t13 .vc-contact-row{
+  background:#ffffff}
+.theme-t13 .vc-quote{background:#ffffff}
+.theme-t13 .vc-heading{color:#3db8b6}
+.theme-t13 .vc-btn{border-radius:999px}
+.theme-t13 .vc-btn{background:#3db8b6; color:#fff}
+.theme-t13 .vc-btn:hover{filter:brightness(1.08)}
+}

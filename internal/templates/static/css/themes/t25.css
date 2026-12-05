@@ -1,0 +1,17 @@
+/* vCards Go — theme 25 "Forest" (ported from original vcard25.css) */
+@import url('https://fonts.googleapis.com/css2?family=Philosopher:wght@400;500;600;700;800&display=swap');
+.theme-t25 {
+  --vc-a: #186f65; --vc-a2: #f3c623;
+  --vc-bg: #e0ebe8; --vc-surface: #ffffff; --vc-text: #12312c; --vc-muted: #5f7a74;
+  --vc-display: "Philosopher", Georgia, serif;
+  background: #e0ebe8; color: #12312c;
+  font-family: "Philosopher", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t25 h1, .theme-t25 h2, .theme-t25 h3 { font-family: "Philosopher", Georgia, serif; }
+.theme-t25 .vc-service,.theme-t25 .vc-product,.theme-t25 .vc-action,.theme-t25 .vc-facts div,.theme-t25 .vc-contact-row{
+  background:#ffffff}
+.theme-t25 .vc-quote{background:#ffffff}
+.theme-t25 .vc-heading{color:#186f65}
+.theme-t25 .vc-btn{background:#186f65; color:#fff}
+.theme-t25 .vc-btn:hover{filter:brightness(1.08)}
+}

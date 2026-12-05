@@ -1,0 +1,50 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}" dir="{{if or (eq .Lang "ar") (eq .Lang "fa")}}rtl{{else}}ltr{{end}}">
+<head>
+{{template "head_common" .}}
+<title>{{.Title}} · {{.AppName}} Admin</title>
+</head>
+<body class="app-body admin">
+<aside class="sidebar dark" id="sidebar">
+  <a class="brand light" href="/admin"><span class="brand-mark">v</span> {{.AppName}} <small>admin</small></a>
+  <nav class="side-nav" aria-label="Admin">
+    <a href="/admin" class="side-link {{if eq .Path "/admin"}}active{{end}}">{{template "ico-grid"}} Overview</a>
+    <span class="side-label">People &amp; content</span>
+    <a href="/admin/users" class="side-link {{if hasPrefix .Path "/admin/users"}}active{{end}}">{{template "ico-users"}} Users</a>
+    <a href="/admin/cards" class="side-link {{if hasPrefix .Path "/admin/cards"}}active{{end}}">{{template "ico-cards"}} vCards</a>
+    <a href="/admin/enquiries" class="side-link {{if hasPrefix .Path "/admin/enquiries"}}active{{end}}">{{template "ico-mail"}} Enquiries</a>
+    <a href="/admin/appointments" class="side-link {{if hasPrefix .Path "/admin/appointments"}}active{{end}}">{{template "ico-calendar"}} Appointments</a>
+    <span class="side-label">Commerce</span>
+    <a href="/admin/plans" class="side-link {{if hasPrefix .Path "/admin/plans"}}active{{end}}">{{template "ico-tag"}} Plans</a>
+    <a href="/admin/transactions" class="side-link {{if hasPrefix .Path "/admin/transactions"}}active{{end}}">{{template "ico-receipt"}} Transactions</a>
+    <a href="/admin/stores" class="side-link {{if hasPrefix .Path "/admin/stores"}}active{{end}}">{{template "ico-store"}} Stores</a>
+    <a href="/admin/nfc" class="side-link {{if hasPrefix .Path "/admin/nfc"}}active{{end}}">{{template "ico-nfc"}} NFC orders</a>
+    <a href="/admin/affiliates" class="side-link {{if hasPrefix .Path "/admin/affiliates"}}active{{end}}">{{template "ico-gift"}} Affiliates</a>
+    <span class="side-label">Website</span>
+    <a href="/admin/cms/sliders" class="side-link {{if hasPrefix .Path "/admin/cms"}}active{{end}}">{{template "ico-layout"}} Site content</a>
+    <a href="/admin/settings" class="side-link {{if eq .Path "/admin/settings"}}active{{end}}">{{template "ico-settings"}} Settings</a>
+  </nav>
+  <div class="side-foot">
+    {{if .User}}<div class="side-user"><span class="avatar">{{initial .User.FirstName}}</span><div><b>{{.User.FullName}}</b><small>Super admin</small></div></div>{{end}}
+    <a href="/dashboard" class="side-link">{{template "ico-user"}} User area</a>
+    <form method="post" action="/logout" class="inline-form">
+      <input type="hidden" name="_token" value="{{.CSRF}}">
+      <button class="link-btn" type="submit">{{template "ico-logout"}} Log out</button>
+    </form>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="app-main">
+  <header class="topbar">
+    <button class="nav-toggle dark" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="topbar-title">{{.Title}}</div>
+    <div class="topbar-user"><span class="badge badge-primary">Admin</span>{{if .User}}<span class="avatar">{{initial .User.FirstName}}</span><span class="uname">{{.User.FullName}}</span>{{end}}</div>
+  </header>
+  {{template "flash" .}}
+  <main class="container-wide">
+  {{block "content" .}}{{end}}
+  </main>
+</div>
+<script src="/assets/js/vcards-ui.js"></script>
+</body>
+</html>{{end}}

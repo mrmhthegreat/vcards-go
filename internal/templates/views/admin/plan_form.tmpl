@@ -1,0 +1,63 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <h1>{{if .Plan.ID}}Edit plan{{else}}New plan{{end}}</h1>
+  <a class="btn btn-ghost" href="/admin/plans">← Plans</a>
+</div>
+<form class="card form-card" method="post" action="/admin/plans/save">
+  <input type="hidden" name="_token" value="{{$.CSRF}}">
+  <input type="hidden" name="id" value="{{.Plan.ID}}">
+  <h2>Plan details</h2>
+  <div class="form-row">
+    <label>Name *<input type="text" name="name" value="{{.Plan.Name}}" required></label>
+    <label>Description<input type="text" name="description" value="{{.Plan.Description}}"></label>
+  </div>
+  <div class="form-row-3">
+    <label>vCard limit (-1 = unlimited)<input type="number" name="no_of_vcards" value="{{.Plan.NoOfVCards}}"></label>
+    <label>Price<input type="text" name="price" value="{{.Plan.Price}}"></label>
+    <label>Currency
+      <select name="currency_id">
+      {{$c := .Plan.CurrencyID}}
+      {{range .Currencies}}<option value="{{.ID}}" {{if eq $c .ID}}selected{{end}}>{{.CurrencyIcon}} {{.CurrencyCode}}</option>{{end}}
+      </select>
+    </label>
+  </div>
+  <div class="form-row-3">
+    <label>Frequency
+      <select name="frequency">
+        <option value="1" {{if eq .Plan.Frequency 1}}selected{{end}}>Monthly</option>
+        <option value="2" {{if eq .Plan.Frequency 2}}selected{{end}}>Yearly</option>
+      </select>
+    </label>
+    <label>Trial days<input type="number" name="trial_days" value="{{.Plan.TrialDays}}"></label>
+    <label>Default (free signup plan)
+      <select name="is_default"><option value="1" {{if .Plan.IsDefault}}selected{{end}}>Yes</option><option value="" {{if not .Plan.IsDefault}}selected{{end}}>No</option></select>
+    </label>
+  </div>
+  <label class="check"><input type="checkbox" name="is_active" value="1" {{if .Plan.IsActive}}checked{{end}}> Plan is active and purchasable</label>
+
+  <h2>Plan features</h2>
+  <div class="feature-grid">
+    {{$f := .Feature}}
+    <label class="check"><input type="checkbox" name="f_products" value="1" {{if $f.ProductsServices}}checked{{end}}> Services &amp; products</label>
+    <label class="check"><input type="checkbox" name="f_testimonials" value="1" {{if $f.Testimonials}}checked{{end}}> Testimonials</label>
+    <label class="check"><input type="checkbox" name="f_social" value="1" {{if $f.SocialLinks}}checked{{end}}> Social links</label>
+    <label class="check"><input type="checkbox" name="f_enquiry" value="1" {{if $f.EnquiryForm}}checked{{end}}> Enquiry form</label>
+    <label class="check"><input type="checkbox" name="f_gallery" value="1" {{if $f.Gallery}}checked{{end}}> Gallery</label>
+    <label class="check"><input type="checkbox" name="f_blog" value="1" {{if $f.Blog}}checked{{end}}> Card blog</label>
+    <label class="check"><input type="checkbox" name="f_analytics" value="1" {{if $f.Analytics}}checked{{end}}> Analytics</label>
+    <label class="check"><input type="checkbox" name="f_password" value="1" {{if $f.PasswordProtect}}checked{{end}}> Password protection</label>
+    <label class="check"><input type="checkbox" name="f_css" value="1" {{if $f.CustomCSS}}checked{{end}}> Custom CSS</label>
+    <label class="check"><input type="checkbox" name="f_js" value="1" {{if $f.CustomJS}}checked{{end}}> Custom JS</label>
+    <label class="check"><input type="checkbox" name="f_fonts" value="1" {{if $f.CustomFonts}}checked{{end}}> Custom fonts</label>
+    <label class="check"><input type="checkbox" name="f_branding" value="1" {{if $f.HideBranding}}checked{{end}}> Hide branding</label>
+    <label class="check"><input type="checkbox" name="f_appointments" value="1" {{if $f.Appointments}}checked{{end}}> Appointments</label>
+    <label class="check"><input type="checkbox" name="f_seo" value="1" {{if $f.SEO}}checked{{end}}> SEO</label>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Save plan</button>
+    <a class="btn btn-ghost" href="/admin/plans">Cancel</a>
+  </div>
+</form>
+{{end}}
+{{end}}

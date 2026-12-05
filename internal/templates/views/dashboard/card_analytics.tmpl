@@ -1,0 +1,31 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+{{with .Data}}
+<div class="stat-grid">
+  <div class="stat-card"><span class="stat-label">Total views</span><span class="stat-value">{{.Summary.Total}}</span></div>
+  <div class="stat-card"><span class="stat-label">Last 14 days</span><span class="stat-value">{{.Summary.Last14}}</span></div>
+</div>
+<div class="card form-card">
+  <h2>Daily views (14 days)</h2>
+  {{if gt .Summary.Total 0}}
+  <div class="chart">
+    {{range .Summary.Daily}}
+    <div class="chart-col" title="{{.Date}}: {{.Views}}">
+      <div class="chart-bar" style="height:{{mul (div .Views $.Data.MaxViews) 100}}%"></div>
+      <span class="chart-val">{{.Views}}</span>
+      <span class="chart-day">{{.Label}}</span>
+    </div>
+    {{end}}
+  </div>
+  {{else}}
+  <div class="chart-empty">No views yet — share your card to start collecting analytics.</div>
+  {{end}}
+</div>
+<div class="grid-3">
+  <div class="card form-card"><h2>Browsers</h2>{{range .Summary.Browsers}}<div class="bar-row"><span>{{.Label}}</span><div class="bar"><i style="width:{{mul .Count 5}}px"></i></div><b>{{.Count}}</b></div>{{else}}<p class="muted">—</p>{{end}}</div>
+  <div class="card form-card"><h2>Devices</h2>{{range .Summary.Devices}}<div class="bar-row"><span>{{.Label}}</span><div class="bar"><i style="width:{{mul .Count 5}}px"></i></div><b>{{.Count}}</b></div>{{else}}<p class="muted">—</p>{{end}}</div>
+  <div class="card form-card"><h2>Operating systems</h2>{{range .Summary.OSes}}<div class="bar-row"><span>{{.Label}}</span><div class="bar"><i style="width:{{mul .Count 5}}px"></i></div><b>{{.Count}}</b></div>{{else}}<p class="muted">—</p>{{end}}</div>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="{{repl "_" "-" $.LangSession}}">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    {{if $.Feat.SEO}}
+        {{if $.V.MetaDescription}}
+            <meta name="description" content="{{$.V.MetaDescription}}">
+        {{end}}
+        {{if $.V.MetaKeyword}}
+            <meta name="keywords" content="{{$.V.MetaKeyword}}">
+        {{end}}
+    {{else}}
+        <meta name="description" content="{{striptags $.V.Description}}">
+        <meta name="keywords" content="">
+    {{end}}
+    <meta property="og:image" content="{{$.V.CoverUrl}}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{if and (and $.Feat.SEO $.V.SiteTitle) $.V.HomeTitle}}
+        <title>{{$.V.HomeTitle}} | {{$.V.SiteTitle}}</title>
+    {{else}}
+        <title>{{$.AppName}}</title>
+    {{end}}
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{$.AppFavicon}}" type="image/png">
+
+    <link href="/front/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/oldVcard/vcard34.css">
+    <link rel="stylesheet" href="/assets/css/oldVcard/vcard1.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/third-party.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/css/plugins.css">
+    <link rel="stylesheet" href="/assets/css/custom-vcard.css">
+    <link rel="stylesheet" href="/assets/css/slider/css/slick.css">
+    <link rel="stylesheet" href="/assets/css/slider/css/slick-theme.min.css">
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+    {{if and $.Feat.CustomFonts $.V.FontFamily}}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family={{$.V.FontFamily}}">
+    {{end}}
+    {{if or (or $.V.FontFamily $.V.FontSize) $.V.CustomCss}}
+        <style>
+            {{if $.Feat.CustomFonts}}
+                {{if $.V.FontFamily}}
+                    body {
+                        font-family: {{$.V.FontFamily}};
+                    }
+
+                {{end}}
+                {{if $.V.FontSize}}
+                    div>h4 {
+                        font-size: {{$.V.FontSize}}px !important;
+                    }
+                {{end}}
+            {{end}}
+
+            {{if $.Feat.AdvancedCustomCss}}
+                {{raw ($.V.CustomCss)}}
+            {{end}}
+        </style>
+    {{end}}
+</head>
+
+<body>
+    <div class="container p-0 h-100">
+        <div class="vcard-thirtyfour main-content bg-light w-100 mx-auto content-blur allSection collapse show">
+            <div class="vcard-one__product py-3 mt-0 px-30">
+                <div class="row justify-content-between mx-0 mb-5 align-items-center" {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+                    <div class="col-4 px-2 text-start">
+                        <h4 class="product-heading mb-0">{{t "messages.vcard.products"}}</h4>
+                    </div>
+                    <div class="col-4 px-2 text-center">
+                        <div class="text-end d-flex align-items-end justify-content-end">
+                            <a class="back-btn text-decoration-none"
+                                href="{{$.CardURL}}"
+                                role="button">{{t "messages.common.back"}}</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-slider">
+                    {{range $n, $product := $.V.Products}}
+                        <div class="px-2">
+                            <div class="product-card card mb-5">
+                                <div class="product-img card-img">
+                                    <a {{if $product.ProductUrl}} href="{{$product.ProductUrl}}" {{end}}
+                                        target="_blank" class="text-decoration-none fs-6">
+                                        <div class=" {{if lt (len $product.Media) 2}}d-flex justify-content-center{{else}}{{end}} product-img-slider overflow-hidden">
+                                            {{range $n, $media := $product.Media}}
+                                                <img src="{{mediaURL $media}}" alt="{{$product.Name}}"
+                                                    class="text-center mt-0 pb-2 object-fit-contain rounded-2" height="208px"
+                                                    loading="lazy">
+                                            {{end}}
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class=" card-body d-flex flex-column gap-3 w-100 align-items-center text-center px-3 pb-5">
+                                    <div class="product-desc d-flex justify-content-between align-items-center mt-0"
+                                        {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+                                        <h3 class="text-black fs-18 fw-5 mb-0 me-2">{{$product.Name}}</h3>
+                                    </div>
+                                    <p class="fs-14 text-dark mb-0">{{$product.Description}}</p>
+                                    <div class="product-amount text-primary fw-bold fs-18">
+                                            {{if and $product.CurrencyId $product.Price}}
+                                                <span
+                                                    class="fs-18 fw-6 text-dark  product-price-{{$product.ID}}">{{currencyFmt $product.Price 2 $product.Currency.CurrencyCode}}</span>
+                                            {{else if $product.Price}}
+                                                <span
+                                                    class="fs-18 fw-6 text-dark product-price-{{$product.ID}}">{{currencyFmt $product.Price 2 $.UserCurrencyIcon}}</span>
+                                            {{end}}
+                                        </div>
+                                    <div class="d-flex justify-content-center">
+                                    {{if not (not ($product.Price))}}
+                                        <div class="text-center">
+                                            <button class="buy-product"
+                                                data-id="{{$product.ID}}">{{t "messages.subscription.buy_now"}}</button>
+                                        </div>
+                                    {{end}}
+                                    {{if eq $.V.ShowProductEnquiryBtn 1}}
+                                            {{if $product.ProductUrl}}
+                                                <div class="ms-1">
+                                                    <a href="{{or $product.ProductUrl "javascript:void(0)"}}"
+                                                        target="{{if $product.ProductUrl}}_blank{{else}}{{end}}"
+                                                        class="btn btn-product-enquiry text-white {{if not $product.ProductUrl}} disabled {{end}}">
+                                                        <span>{{t "messages.contact_us.enquiry"}}</span>
+                                                    </a>
+                                                </div>
+                                            {{end}}
+                                        {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
+    {{template "card-product-buy" .}}
+    <script src="https://js.stripe.com/v3/"></script>
+    <script type="text/javascript" src="/assets/js/front-third-party.js"></script>
+    <script type="text/javascript" src="/front/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/slider/js/slick.min.js" type="text/javascript"></script>
+    <script>
+        {{if and $.Feat.SEO $.V.GoogleAnalytics}}
+            {{raw ($.V.GoogleAnalytics)}}
+        {{end}}
+
+        {{if and $.Feat.AdvancedCustomJs $.V.CustomJs}}
+            {{raw ($.V.CustomJs)}}
+        {{end}}
+    </script>
+    
+
+    <script>
+        let stripe = '';
+        {{if and (not (not ($.StripeKey))) (not (not ($.StripeKey)))}}
+            stripe = Stripe('{{$.StripeKey}}');
+        {{end}}
+        let isEdit = false;
+        let password = "";
+        let passwordUrl = "{{$.R.CheckPassword}}";
+        let enquiryUrl = "{{$.R.EnquiryStore}}";
+        let appointmentUrl = "{{$.R.AppointmentStore}}";
+        let paypalUrl = "{{$.R.PaypalInit}}";
+        let slotUrl = "{{$.R.SessionTime}}";
+        let appUrl = "{{$.AppURL}}";
+        let vcardId = {{$.V.ID}};
+        let vcardAlias = "{{$.V.UrlAlias}}";
+        let languageChange = "language";
+        let lang = "{{$.LangSession}}";
+    </script>
+    <script>
+        let options = {
+            'key': "{{$.RazorpayKey}}",
+            'amount': 0, //  100 refers to 1
+            'currency': 'INR',
+            'name': "{{$.AppName}}",
+            'order_id': '',
+            'description': '',
+            'image': '{{assetDyn $.AppLogo}}', // logo here
+            'callback_url': "{{$.R.RazorpayProductSuccess}}",
+            'prefill': {
+                'email': '', // recipient email here
+                'name': '', // recipient name here
+                'contact': '', // recipient phone here
+            },
+            'readonly': {
+                'name': 'true',
+                'email': 'true',
+                'contact': 'true',
+            },
+            'theme': {
+                'color': '#0ea6e9',
+            },
+            'modal': {
+                'ondismiss': function() {
+                    $('#paymentGatewayModal').modal('hide');
+                    displayErrorMessage(Lang.get('js.payment_not_complete'));
+                    setTimeout(function() {
+                        Turbo.visit(window.location.href);
+                    }, 1000);
+                },
+            },
+        };
+    </script>
+    <script>
+        $('.product-img-slider').slick({
+            dots: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            autoplay: true,
+            slidesToScroll: 1,
+            arrows: false,
+            responsive: [{
+                breakpoint: 575,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: true,
+                    dots: true,
+                },
+            }, ],
+        });
+    </script>
+    @routes
+    <script src="/messages.js"></script>
+    <script src="/assets/js/custom/helpers.js"></script>
+    <script src="/assets/js/custom/custom.js"></script>
+    <script src="/assets/js/vcards/route-shim.js"></script>
+    <script src="/assets/js/vcards/vcard-view.js"></script>
+    <script src="/assets/js/lightbox.js"></script>
+</body>
+
+</html>

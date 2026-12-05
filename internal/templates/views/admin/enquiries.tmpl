@@ -1,0 +1,29 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions"><h1>Contact messages</h1></div>
+<div class="card form-card">
+  {{range .Items}}
+  <div class="enquiry-item {{if .IsRead}}read{{end}}">
+    <div class="enquiry-head">
+      <strong>{{.Name}}</strong> <span class="muted">&lt;{{.Email}}&gt; {{if .Phone}}· {{.Phone}}{{end}}</span>
+      <span class="muted float-right">{{.CreatedAt.Format "Jan 2, 15:04"}}</span>
+    </div>
+    {{if .Subject}}<p class="muted">Subject: {{.Subject}}</p>{{end}}
+    <p>{{.Message | nl2br}}</p>
+    <div class="btn-row">
+      {{if not .IsRead}}
+      <form method="post" action="/admin/enquiries/{{.ID}}/read" class="inline-form">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-outline" type="submit">Mark read</button>
+      </form>
+      {{end}}
+      <form method="post" action="/admin/enquiries/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+      </form>
+    </div>
+  </div>
+  {{else}}<p class="muted">No messages yet.</p>{{end}}
+</div>
+{{end}}
+{{end}}

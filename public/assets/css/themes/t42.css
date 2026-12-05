@@ -1,0 +1,17 @@
+/* vCards Go — theme 42 "Duo" (ported from original vcard42.css) */
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800&display=swap');
+.theme-t42 {
+  --vc-a: #eb8001; --vc-a2: #192f5d;
+  --vc-bg: #faf6f1; --vc-surface: #ffffff; --vc-text: #192f5d; --vc-muted: #7d8aa3;
+  --vc-display: "Lato", Georgia, serif;
+  background: #faf6f1; color: #192f5d;
+  font-family: "Lato", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t42 h1, .theme-t42 h2, .theme-t42 h3 { font-family: "Lato", Georgia, serif; }
+.theme-t42 .vc-service,.theme-t42 .vc-product,.theme-t42 .vc-action,.theme-t42 .vc-facts div,.theme-t42 .vc-contact-row{
+  background:#ffffff}
+.theme-t42 .vc-quote{background:#ffffff}
+.theme-t42 .vc-heading{color:#eb8001}
+.theme-t42 .vc-btn{background:#eb8001; color:#fff}
+.theme-t42 .vc-btn:hover{filter:brightness(1.08)}
+}

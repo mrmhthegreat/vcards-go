@@ -1,0 +1,36 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <h1>All vCards</h1>
+  <form method="get" action="/admin/cards" class="search-form">
+    <input type="search" name="q" value="{{.Query}}" placeholder="Search name or alias">
+    <button class="btn btn-outline btn-sm" type="submit">Search</button>
+  </form>
+</div>
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Card</th><th>URL</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+  <tbody>
+  {{range .Cards}}
+  <tr>
+    <td><strong>{{.Name}}</strong><div class="muted">{{truncate .Occupation 40}}</div></td>
+    <td><a class="text-link" href="/{{.URLAlias}}" target="_blank" rel="noopener">/{{.URLAlias}}</a></td>
+    <td>{{if .Status}}<span class="badge badge-success">public</span>{{else}}<span class="badge badge-muted">hidden</span>{{end}}</td>
+    <td class="muted">{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+    <td class="table-actions">
+      <form method="post" action="/admin/cards/{{.ID}}/toggle" class="inline-form">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-outline" type="submit">{{if .Status}}Hide{{else}}Publish{{end}}</button>
+      </form>
+      <form method="post" action="/admin/cards/{{.ID}}/delete" class="inline-form" data-confirm="Delete card?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {{else}}<tr><td colspan="5" class="muted">No cards found.</td></tr>{{end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+{{end}}

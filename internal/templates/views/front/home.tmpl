@@ -1,0 +1,168 @@
+{{define "content"}}
+{{$lang := .Lang}}
+{{with .Data}}
+{{$title := "Your digital business card, done right"}}
+{{$sub := "Create a beautiful, shareable card in minutes. Share it with a link, QR code or NFC tap, and see who is looking."}}
+{{$btn := "Create your card"}}
+{{$link := "/register"}}
+{{with .Sliders}}{{$s := index . 0}}
+  {{if $s.Title}}{{$title = $s.Title}}{{end}}
+  {{if $s.SubTitle}}{{$sub = $s.SubTitle}}{{end}}
+  {{if $s.BtnText}}{{$btn = $s.BtnText}}{{end}}
+  {{if $s.BtnLink}}{{$link = $s.BtnLink}}{{end}}
+{{end}}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="badge">{{$.Tr "home.hero.badge"}}</span>
+      <h1>{{$title}}</h1>
+      <p class="lead">{{$sub}}</p>
+      <div class="hero-actions">
+        <a href="{{$link}}" class="btn btn-primary btn-lg">{{$btn}}</a>
+        <a href="/demo" class="btn btn-outline btn-lg" target="_blank" rel="noopener">{{$.Tr "home.cta.demo"}} {{template "ico-external"}}</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>68</strong><span>card templates</span></div>
+        <div><strong>13</strong><span>languages</span></div>
+        <div><strong>0</strong><span>apps required</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="float-chip a">{{template "ico-eye"}} 1,284 views</div>
+      <div class="float-chip b">{{template "ico-qr"}} Scan to save</div>
+      <div class="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-card">
+          <div class="pc-cover"></div>
+          <div class="pc-avatar">AR</div>
+          <div class="pc-name">Alex Rivera</div>
+          <div class="pc-role">Creative Director</div>
+          <div class="pc-row"><span class="dot"></span> New York, USA</div>
+          <div class="pc-chips"><span>Brand Identity</span><span>Web Design</span><span>Art Direction</span></div>
+          <div class="pc-actions"><span class="pc-btn">Save contact</span><span class="pc-qr"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="templates">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Templates</span>
+      <h2>Designs that look professional from day one</h2>
+      <p class="muted">Pick from 68 hand-crafted templates, then make it yours with your own colours, fonts and sections.</p>
+    </div>
+    <div class="showcase">
+      <a class="show-card" href="/demo" target="_blank" rel="noopener"><img src="/assets/img/templates/vcard1.png" alt="Classic Blue template" loading="lazy"><span>Classic Blue</span></a>
+      <a class="show-card" href="/demo" target="_blank" rel="noopener"><img src="/assets/img/templates/vcard2.png" alt="Coral template" loading="lazy"><span>Coral</span></a>
+      <a class="show-card" href="/demo" target="_blank" rel="noopener"><img src="/assets/img/templates/vcard3.png" alt="Sky template" loading="lazy"><span>Sky</span></a>
+      <a class="show-card" href="/demo" target="_blank" rel="noopener"><img src="/assets/img/templates/vcard4.png" alt="Evergreen template" loading="lazy"><span>Evergreen</span></a>
+      <a class="show-card" href="/demo" target="_blank" rel="noopener"><img src="/assets/img/templates/vcard5.png" alt="Violet template" loading="lazy"><span>Violet</span></a>
+    </div>
+    <p class="pricing-note"><a class="text-link" href="/register">Browse all templates inside the builder →</a></p>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{$.Tr "home.features.title"}}</h2>
+      <p class="muted">{{$.Tr "home.features.subtitle"}}</p>
+    </div>
+    <div class="grid-3">
+      {{range .Features}}
+      <div class="feature-card">
+        <div class="feature-icon">{{include (print "icon-" .Icon) $}}</div>
+        <h3>{{.Title}}</h3>
+        <p>{{.Description}}</p>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+<section class="stats-band">
+  <div class="container grid">
+    <div><strong>68</strong><span>Card templates</span></div>
+    <div><strong>11</strong><span>Payment gateways</span></div>
+    <div><strong>13</strong><span>Interface languages</span></div>
+    <div><strong>QR + NFC</strong><span>Share any way</span></div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head"><h2>{{$.Tr "home.how.title"}}</h2></div>
+    <div class="grid-3 steps">
+      <div class="step"><div class="step-num">1</div><h3>{{$.Tr "home.how.1.title"}}</h3><p>{{$.Tr "home.how.1.text"}}</p></div>
+      <div class="step"><div class="step-num">2</div><h3>{{$.Tr "home.how.2.title"}}</h3><p>{{$.Tr "home.how.2.text"}}</p></div>
+      <div class="step"><div class="step-num">3</div><h3>{{$.Tr "home.how.3.title"}}</h3><p>{{$.Tr "home.how.3.text"}}</p></div>
+    </div>
+  </div>
+</section>
+
+{{if .Testimonials}}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><h2>{{$.Tr "home.testimonials.title"}}</h2></div>
+    <div class="grid-3">
+      {{range .Testimonials}}
+      <blockquote class="quote-card">
+        <p>“{{.Description}}”</p>
+        <footer><strong>{{.Name}}</strong><span class="muted">{{.Position}}</span></footer>
+      </blockquote>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}
+
+<section class="section section-alt" id="pricing">
+  <div class="container">
+    <div class="section-head">
+      <h2>{{$.Tr "home.pricing.title"}}</h2>
+      <p class="muted">{{$.Tr "home.pricing.subtitle"}}</p>
+    </div>
+    <div class="grid-3 pricing-grid">
+      {{range .Plans}}
+      <div class="price-card {{if eq .Name "Pro"}}featured{{end}}">
+        {{if eq .Name "Pro"}}<span class="price-tag">{{$.Tr "pricing.most_popular"}}</span>{{end}}
+        <h3>{{.Name}}</h3>
+        <div class="price">
+          {{if .Currency}}{{.Currency.CurrencyIcon}}{{end}}{{printf "%.2f" .Price}}
+          <small>{{if eq .Frequency 2}}{{$.Tr "pricing.per_year"}}{{else}}{{$.Tr "pricing.per_month"}}{{end}}</small>
+        </div>
+        <p class="muted">{{.Description}}</p>
+        <ul class="price-list">
+          {{if eq .NoOfVCards -1}}<li>{{$.Tr "pricing.unlimited"}}</li>{{else}}<li>{{$.Tr "pricing.cards_limit" "count" (printf "%d" .NoOfVCards)}}</li>{{end}}
+          {{if .Feature}}{{if .Feature.ProductsServices}}<li>Services &amp; products</li>{{end}}
+          {{if .Feature.Gallery}}<li>Gallery</li>{{end}}{{if .Feature.Analytics}}<li>Analytics</li>{{end}}
+          {{if .Feature.Blog}}<li>Card blog</li>{{end}}{{if .Feature.HideBranding}}<li>Hide branding</li>{{end}}{{end}}
+        </ul>
+        <a href="/pricing" class="btn {{if eq .Name "Pro"}}btn-primary{{else}}btn-outline{{end}}">{{$.Tr "pricing.choose"}}</a>
+      </div>
+      {{end}}
+    </div>
+  </div>
+</section>
+
+{{if .FAQs}}
+<section class="section">
+  <div class="container container-narrow">
+    <div class="section-head"><h2>{{$.Tr "home.faq.title"}}</h2></div>
+    {{range .FAQs}}
+    <details class="faq-item"><summary>{{.Question}}</summary><p>{{.Answer}}</p></details>
+    {{end}}
+  </div>
+</section>
+{{end}}
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <div><h2>{{$.Tr "home.cta.title"}}</h2><p>{{$.Tr "home.cta.text"}}</p></div>
+    <a href="/register" class="btn btn-light btn-lg">{{$.Tr "home.cta.start"}}</a>
+  </div>
+</section>
+{{end}}
+{{end}}

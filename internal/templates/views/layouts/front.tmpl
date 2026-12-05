@@ -1,0 +1,72 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}" dir="{{if or (eq .Lang "ar") (eq .Lang "fa")}}rtl{{else}}ltr{{end}}">
+<head>
+{{template "head_common" .}}
+<title>{{.Title}} · {{.AppName}}</title>
+<meta name="description" content="{{.AppName}} — digital business cards with QR sharing, analytics, appointments and more.">
+</head>
+<body class="front">
+<header class="nav-wrap">
+  <nav class="nav container">
+    <a class="brand" href="/"><span class="brand-mark">v</span> {{.AppName}}</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="navLinks">
+      <a href="/#features" class="nav-link">{{.Tr "nav.features"}}</a>
+      <a href="/pricing" class="nav-link">{{.Tr "nav.pricing"}}</a>
+      <a href="/nfc" class="nav-link">{{.Tr "nav.nfc"}}</a>
+      <a href="/blog" class="nav-link">{{.Tr "nav.blog"}}</a>
+      <a href="/faq" class="nav-link">{{.Tr "nav.faq"}}</a>
+      <a href="/contact" class="nav-link">{{.Tr "nav.contact"}}</a>
+      <div class="nav-lang">
+        <select onchange="window.location='/change-language?lang='+this.value" aria-label="Language">
+          <option value="{{.Lang}}" selected>{{upper .Lang}}</option>
+          <option value="en">EN</option><option value="es">ES</option><option value="fr">FR</option>
+          <option value="de">DE</option><option value="pt">PT</option><option value="ar">AR</option>
+          <option value="hi">HI</option><option value="zh">ZH</option>
+        </select>
+      </div>
+      {{if .User}}
+        <a href="{{if .User.IsSuperAdmin}}/admin{{else}}/dashboard{{end}}" class="btn btn-primary btn-sm">{{.Tr "nav.dashboard"}}</a>
+      {{else}}
+        <a href="/login" class="btn btn-ghost btn-sm">{{.Tr "nav.login"}}</a>
+        <a href="/register" class="btn btn-primary btn-sm">{{.Tr "nav.register"}}</a>
+      {{end}}
+    </div>
+  </nav>
+</header>
+{{template "flash" .}}
+<main>
+{{block "content" .}}{{end}}
+</main>
+<footer class="footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand light" href="/"><span class="brand-mark">v</span> {{.AppName}}</a>
+      <p class="muted">Share your business card the modern way — one link, every network.</p>
+    </div>
+    <div>
+      <h4>Product</h4>
+      <a href="/#features">Features</a>
+      <a href="/pricing">Pricing</a>
+    <a href="/nfc">NFC cards</a>
+      <a href="/blog">Blog</a>
+      <a href="/faq">FAQ</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="/page/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/page/privacy-policy">Privacy policy</a>
+      <a href="/page/terms-conditions">Terms &amp; conditions</a>
+    </div>
+    <div>
+      <h4>Try it</h4>
+      <a href="/register">Create your card</a>
+      <a href="/login">Log in</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">© {{.Year}} {{.AppName}}. All rights reserved.</div>
+</footer>
+<script src="/assets/js/vcards-ui.js"></script>
+</body>
+</html>{{end}}

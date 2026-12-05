@@ -1,0 +1,26 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" enctype="multipart/form-data" action="/dashboard/cards/{{.Data.Card.ID}}/blogs">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Add post</h2>
+    <label>Title *<input type="text" name="title" required></label>
+    <label>Content<textarea name="description" rows="5"></textarea></label>
+    <label>Cover image<input type="file" name="image" accept="image/*"></label>
+    <button class="btn btn-primary" type="submit">{{.Tr "common.add"}}</button>
+  </form>
+  <div class="card form-card">
+    <h2>Posts ({{len .Data.Items}})</h2>
+    {{range .Data.Items}}
+    <div class="list-item">
+      <div><strong>{{.Title}}</strong><p class="muted">{{truncate .Description 110}}</p></div>
+      <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/blogs/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+      </form>
+    </div>
+    {{else}}<p class="muted">No posts yet.</p>{{end}}
+  </div>
+</div>
+{{end}}

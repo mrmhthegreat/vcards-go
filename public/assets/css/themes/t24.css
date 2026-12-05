@@ -1,0 +1,18 @@
+/* vCards Go — theme 24 "Pop" (ported from original vcard24.css) */
+@import url('https://fonts.googleapis.com/css2?family=Autour+One&family=Nunito:wght@400;500;600;700;800&display=swap');
+.theme-t24 {
+  --vc-a: #ed088b; --vc-a2: #1cbbb4;
+  --vc-bg: #f4f4ff; --vc-surface: #ffffff; --vc-text: #423f8d; --vc-muted: #8f8cc4;
+  --vc-display: "Autour One", Georgia, serif;
+  background: #f4f4ff; color: #423f8d;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t24 h1, .theme-t24 h2, .theme-t24 h3 { font-family: "Autour One", Georgia, serif; }
+.theme-t24 .vc-service,.theme-t24 .vc-product,.theme-t24 .vc-action,.theme-t24 .vc-facts div,.theme-t24 .vc-contact-row{
+  background:#ffffff}
+.theme-t24 .vc-quote{background:#ffffff}
+.theme-t24 .vc-heading{color:#ed088b}
+.theme-t24 .vc-btn{border-radius:999px}
+.theme-t24 .vc-btn{background:#ed088b; color:#fff}
+.theme-t24 .vc-btn:hover{filter:brightness(1.08)}
+}

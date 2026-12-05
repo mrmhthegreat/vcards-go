@@ -1,0 +1,17 @@
+/* vCards Go — theme 26 "Salmon" (ported from original vcard26.css) */
+@import url('https://fonts.googleapis.com/css2?family=Oswald&family=Nunito:wght@400;500;600;700;800&display=swap');
+.theme-t26 {
+  --vc-a: #fe816f; --vc-a2: #ffb3a6;
+  --vc-bg: #ffd9d4; --vc-surface: #fff5f2; --vc-text: #303030; --vc-muted: #a08a84;
+  --vc-display: "Oswald", Georgia, serif;
+  background: #ffd9d4; color: #303030;
+  font-family: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t26 h1, .theme-t26 h2, .theme-t26 h3 { font-family: "Oswald", Georgia, serif; }
+.theme-t26 .vc-service,.theme-t26 .vc-product,.theme-t26 .vc-action,.theme-t26 .vc-facts div,.theme-t26 .vc-contact-row{
+  background:#fff5f2}
+.theme-t26 .vc-quote{background:#fff5f2}
+.theme-t26 .vc-heading{color:#fe816f}
+.theme-t26 .vc-btn{background:#fe816f; color:#fff}
+.theme-t26 .vc-btn:hover{filter:brightness(1.08)}
+}

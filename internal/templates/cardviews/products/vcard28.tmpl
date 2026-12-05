@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="{{repl "_" "-" $.LangSession}}">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    {{if $.Feat.SEO}}
+        {{if $.V.MetaDescription}}
+            <meta name="description" content="{{$.V.MetaDescription}}">
+        {{end}}
+        {{if $.V.MetaKeyword}}
+            <meta name="keywords" content="{{$.V.MetaKeyword}}">
+        {{end}}
+    {{else}}
+        <meta name="description" content="{{striptags $.V.Description}}">
+        <meta name="keywords" content="">
+    {{end}}
+    <meta property="og:image"
+        content="{{if or (eq $.V.CoverType 1) (eq $.V.CoverType 2)}}{{$.V.ProfileUrl}}{{else}}{{$.V.CoverUrl}}{{end}}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {{if and (and $.Feat.SEO $.V.SiteTitle) $.V.HomeTitle}}
+        <title>{{$.V.HomeTitle}} | {{$.V.SiteTitle}}</title>
+    {{else}}
+        <title>{{$.V.Name}} | {{$.AppName}}</title>
+    {{end}}
+
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Favicon -->
+    <link rel="icon" href="{{$.AppFavicon}}" type="image/png">
+
+    <link href="/front/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/assets/css/third-party.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/css/plugins.css">
+    <link rel="stylesheet" href="/assets/css/custom-vcard.css">
+    <link rel="stylesheet" href="/assets/css/slider/css/slick.css">
+    <link rel="stylesheet" href="/assets/css/slider/css/slick-theme.min.css">
+    <link rel="stylesheet" href="/assets/css/vcard28.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap" rel="stylesheet">
+    {{if and $.Feat.CustomFonts $.V.FontFamily}}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family={{$.V.FontFamily}}">
+    {{end}}
+    
+</head>
+
+<body>
+
+    <div class="container p-0">
+
+        <div class="vcard-twentyeight bg-white main-content  w-100 mx-auto content-blur allSection collapse show">
+            <div class="vcard-one__product py-3 mt-0">
+                <div class="d-flex justify-content-between gap-2 align-items-center px-30 mb-3"
+                    {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+                    <div>
+                        <h4 class="product-heading mb-0">{{t "messages.vcard.products"}}</h4>
+                    </div>
+                    <div>
+                        <a class="back-btn text-decoration-none d-block text-white" href="{{$.CardURL}}"
+                            role="button">{{t "messages.common.back"}}</a>
+                    </div>
+                </div>
+                <div class="product-slider">
+                    {{range $n, $product := $.V.Products}}
+                        <div class="px-30">
+                            <div class="product-card card mb-10">
+                                <div class="product-img card-img">
+                                    <a {{if $product.ProductUrl}} href="{{$product.ProductUrl}}" {{end}}
+                                        target="_blank" class="text-decoration-none fs-6 d-block w-100 h-100">
+                                        <div
+                                            class=" {{if lt (len $product.Media) 2}}d-block{{else}}{{end}} product-img-slider-28 overflow-hidden">
+                                            {{range $n, $media := $product.Media}}
+                                                <div>
+                                                    <div class="product-img-height h-100 text-center w-100 mx-auto">
+                                                        <img src="{{mediaURL $media}}" alt="{{$product.Name}}"
+                                                            class=" object-fit-contain h-100 w-100" loading="lazy">
+                                                    </div>
+                                                </div>
+                                            {{end}}
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class=" card-body p-0 d-flex justify-content-between align-items-center flex-column w-100 gap-3">
+                                    <div class="product-desc d-flex justify-content-between align-items-center"
+                                        {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+                                        <h3 class="text-black fs-18 fw-5 mb-0 me-2">{{$product.Name}}</h3>
+                                    </div>
+                                    <p class="fs-14 text-dark mb-0">{{$product.Description}}</p>
+                                    <div class="product-amount text-primary fw-bold fs-18">
+                                            {{if and $product.CurrencyId $product.Price}}
+                                                <span
+                                                    class="fs-18 fw-6 text-primary  product-price-{{$product.ID}}">{{currencyFmt $product.Price 2 $product.Currency.CurrencyCode}}</span>
+                                            {{else if $product.Price}}
+                                                <span
+                                                    class="fs-18 fw-6 text-purple  product-price-{{$product.ID}}">{{currencyFmt $product.Price 2 $.UserCurrencyIcon}}</span>
+                                            {{end}}
+                                        </div>
+                                    <div class="d-flex justify-content-center">
+                                    {{if not (not ($product.Price))}}
+                                        <div class="text-center">
+                                            <button class="buy-product"
+                                                data-id="{{$product.ID}}">{{t "messages.subscription.buy_now"}}</button>
+                                        </div>
+                                    {{end}}
+                                    {{if eq $.V.ShowProductEnquiryBtn 1}}
+                                            {{if $product.ProductUrl}}
+                                                <div class="ms-1">
+                                                    <a href="{{or $product.ProductUrl "javascript:void(0)"}}"
+                                                        target="{{if $product.ProductUrl}}_blank{{else}}{{end}}"
+                                                        class="btn btn-product-enquiry text-white {{if not $product.ProductUrl}} disabled {{end}}">
+                                                        <span>{{t "messages.contact_us.enquiry"}}</span>
+                                                    </a>
+                                                </div>
+                                            {{end}}
+                                        {{end}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="vcard-twentyeight-effect position-fixed w-100 h-100 top-0 start-0">
+    </div>
+    {{template "card-product-buy" .}}
+    <script src="https://js.stripe.com/v3/"></script>
+    <script type="text/javascript" src="/assets/js/front-third-party.js"></script>
+    <script type="text/javascript" src="/front/js/bootstrap.bundle.min.js"></script>
+    <script src="/assets/js/slider/js/slick.min.js" type="text/javascript"></script>
+    <script>
+        {{if and $.Feat.SEO $.V.GoogleAnalytics}}
+            {{raw ($.V.GoogleAnalytics)}}
+        {{end}}
+
+        {{if and $.Feat.AdvancedCustomJs $.V.CustomJs}}
+            {{raw ($.V.CustomJs)}}
+        {{end}}
+    </script>
+    
+
+    <script>
+        let stripe = '';
+        {{if and (not (not ($.StripeKey))) (not (not ($.StripeKey)))}}
+            stripe = Stripe('{{$.StripeKey}}');
+        {{end}}
+        let isEdit = false;
+        let password = "";
+        let passwordUrl = "{{$.R.CheckPassword}}";
+        let enquiryUrl = "{{$.R.EnquiryStore}}";
+        let appointmentUrl = "{{$.R.AppointmentStore}}";
+        let paypalUrl = "{{$.R.PaypalInit}}";
+        let slotUrl = "{{$.R.SessionTime}}";
+        let appUrl = "{{$.AppURL}}";
+        let vcardId = {{$.V.ID}};
+        let vcardAlias = "{{$.V.UrlAlias}}";
+        let languageChange = "language";
+        let lang = "{{$.LangSession}}";
+    </script>
+    <script>
+        let options = {
+            'key': "{{$.RazorpayKey}}",
+            'amount': 0, //  100 refers to 1
+            'currency': 'INR',
+            'name': "{{$.AppName}}",
+            'order_id': '',
+            'description': '',
+            'image': '{{assetDyn $.AppLogo}}', // logo here
+            'callback_url': "{{$.R.RazorpayProductSuccess}}",
+            'prefill': {
+                'email': '', // recipient email here
+                'name': '', // recipient name here
+                'contact': '', // recipient phone here
+            },
+            'readonly': {
+                'name': 'true',
+                'email': 'true',
+                'contact': 'true',
+            },
+            'theme': {
+                'color': '#0ea6e9',
+            },
+            'modal': {
+                'ondismiss': function() {
+                    $('#paymentGatewayModal').modal('hide');
+                    displayErrorMessage(Lang.get('js.payment_not_complete'));
+                    setTimeout(function() {
+                        Turbo.visit(window.location.href);
+                    }, 1000);
+                },
+            },
+        };
+    </script>
+    <script>
+        $('.product-img-slider-28').slick({
+            dots: true,
+            infinite: true,
+            speed: 300,
+            slidesToShow: 1,
+            autoplay: true,
+            slidesToScroll: 1,
+            arrows: false,
+            responsive: [{
+                breakpoint: 575,
+                settings: {
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    infinite: true,
+                    dots: true,
+                },
+            }, ],
+        });
+    </script>
+    @routes
+    <script src="/messages.js?$mixID"></script>
+    <script src="/assets/js/custom/helpers.js"></script>
+    <script src="/assets/js/custom/custom.js"></script>
+    <script src="/assets/js/vcards/route-shim.js"></script>
+    <script src="/assets/js/vcards/vcard-view.js"></script>
+    <script src="/assets/js/lightbox.js"></script>
+    <script>
+        const svgShapes = [`<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 20 20" fill="none">
+            <path d="M11.4025 1.14664C9.16811 3.38346 8.84891 7.21802 11.0833 7.21802C13.1581 7.21802 16.1906 1.14664 14.5946 0.188004C13.7966 -0.291315 12.3601 0.188004 11.4025 1.14664Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M4.22028 1.94551C2.14546 3.86278 3.10307 7.21802 5.49709 7.21802C6.7739 7.21802 7.89111 5.78006 7.89111 4.02256C7.89111 0.827097 6.1355 -0.131541 4.22028 1.94551Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M15.3924 5.7804C12.2004 7.69768 11.7216 10.4138 14.9136 10.4138C17.6269 10.4138 21.2977 6.25972 19.5421 5.14131C18.7441 4.66199 16.9885 4.98154 15.3924 5.7804Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M1.02843 9.9343C-0.886789 11.8516 -0.0887816 13.4493 3.10325 14.4079C4.85886 14.8873 6.29528 16.485 6.29528 17.7632C6.29528 19.0414 7.41249 20 8.6893 20C10.2853 20 11.0833 18.2425 11.0833 14.4079C11.0833 9.29521 10.6045 8.81589 6.61448 8.81589C4.06086 8.81589 1.50723 9.29521 1.02843 9.9343Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M12.6794 14.5677C12.6794 16.0057 13.7967 16.8045 15.3927 16.485C19.3827 15.6861 19.8615 12.0113 16.0311 12.0113C14.1159 12.0113 12.6794 12.97 12.6794 14.5677Z" fill="#6549C2" fill-opacity="0.5"/>
+          </svg>`,
+            `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 15 16" fill="none">
+            <path d="M2.29995 2.67613C-3.40345 8.468 2.29995 17.1558 10.6649 15.0321C14.4672 14.0668 15.4178 12.7154 14.8474 8.66107C14.4672 5.76513 13.5166 3.25531 12.376 2.86919C8.95392 1.90388 5.15165 5.76513 6.29233 9.04719C7.05279 10.7848 8.57369 11.557 9.71437 10.7848C11.2353 10.0125 11.0452 9.04719 9.33415 7.88882C7.2429 6.53738 7.43301 6.15125 10.0946 6.15125C14.2771 6.15125 14.2771 11.1709 10.2847 12.7154C7.2429 13.8738 1.91973 10.9778 1.91973 7.88882C1.91973 7.11657 3.25052 4.99288 4.96154 3.44838C6.48245 1.71081 7.2429 0.359375 6.29233 0.359375C5.34177 0.359375 3.63075 1.32469 2.29995 2.67613Z" fill="#6549C2" fill-opacity="0.5"/>
+          </svg>`,
+            `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="18" viewBox="0 0 14 18" fill="none">
+            <path d="M4.9 1.23025C2.1 1.57369 0 2.26056 0 2.77571C0 4.49288 9.275 17.2 10.5 17.2C11.9 17.2 14 8.78581 14 3.29086C14 1.40197 12.95 0.199952 11.9 0.199952C10.675 0.371669 7.525 0.88682 4.9 1.23025ZM11.55 6.21005C11.025 7.75551 10.5 10.1595 10.5 11.705C10.5 13.9373 9.625 13.5939 7 10.3313C2.45 4.6646 2.625 3.46258 8.05 3.46258C11.55 3.46258 12.425 4.14945 11.55 6.21005Z" fill="#6549C2" fill-opacity="0.5"/>
+        </svg>`,
+            `<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" viewBox="0 0 20 20" fill="none">
+            <path d="M11.4025 1.14664C9.16811 3.38346 8.84891 7.21802 11.0833 7.21802C13.1581 7.21802 16.1906 1.14664 14.5946 0.188004C13.7966 -0.291315 12.3601 0.188004 11.4025 1.14664Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M4.22028 1.94551C2.14546 3.86278 3.10307 7.21802 5.49709 7.21802C6.7739 7.21802 7.89111 5.78006 7.89111 4.02256C7.89111 0.827097 6.1355 -0.131541 4.22028 1.94551Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M15.3924 5.7804C12.2004 7.69768 11.7216 10.4138 14.9136 10.4138C17.6269 10.4138 21.2977 6.25972 19.5421 5.14131C18.7441 4.66199 16.9885 4.98154 15.3924 5.7804Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M1.02843 9.9343C-0.886789 11.8516 -0.0887816 13.4493 3.10325 14.4079C4.85886 14.8873 6.29528 16.485 6.29528 17.7632C6.29528 19.0414 7.41249 20 8.6893 20C10.2853 20 11.0833 18.2425 11.0833 14.4079C11.0833 9.29521 10.6045 8.81589 6.61448 8.81589C4.06086 8.81589 1.50723 9.29521 1.02843 9.9343Z" fill="#6549C2" fill-opacity="0.5"/>
+            <path d="M12.6794 14.5677C12.6794 16.0057 13.7967 16.8045 15.3927 16.485C19.3827 15.6861 19.8615 12.0113 16.0311 12.0113C14.1159 12.0113 12.6794 12.97 12.6794 14.5677Z" fill="#6549C2" fill-opacity="0.5"/>
+          </svg>`
+        ];
+
+        const container = document.querySelector('.vcard-twentyeight-effect');
+        const particles = [];
+        const size = 110; // in px
+        const count = 60;
+
+        function isOverlapping(x, y, others) {
+            return others.some(p => {
+                return Math.abs(p.x - x) < size && Math.abs(p.y - y) < size;
+            });
+        }
+
+        for (let i = 0; i < count; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle-vcard28';
+            particle.innerHTML = svgShapes[i % svgShapes.length];
+            container.appendChild(particle);
+
+            let x, y, tries = 0;
+            do {
+                x = Math.random() * (container.clientWidth - size);
+                y = Math.random() * (container.clientHeight - size);
+                tries++;
+                if (tries > 1000) break;
+            } while (isOverlapping(x, y, particles));
+
+            const speedX = (Math.random() - 0.5) * 1.2;
+            const speedY = (Math.random() - 0.5) * 1.2;
+
+            particles.push({
+                el: particle,
+                x,
+                y,
+                speedX,
+                speedY
+            });
+        }
+
+        function animate() {
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+
+                p.x += p.speedX;
+                p.y += p.speedY;
+
+                if (p.x < 0 || p.x > container.clientWidth - size) p.speedX *= -1;
+                if (p.y < 0 || p.y > container.clientHeight - size) p.speedY *= -1;
+
+                for (let j = 0; j < particles.length; j++) {
+                    if (i === j) continue;
+                    const other = particles[j];
+                    if (Math.abs(p.x - other.x) < size && Math.abs(p.y - other.y) < size) {
+                        p.speedX *= -1;
+                        p.speedY *= -1;
+                        break;
+                    }
+                }
+
+                p.el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+
+</html>

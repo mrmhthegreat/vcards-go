@@ -1,0 +1,20 @@
+/* vCards Go — theme 39 "Ivory Script" (ported from original vcard39.css) */
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script&family=Mulish:wght@400;500;600;700;800&display=swap');
+.theme-t39 {
+  --vc-a: #b5a27f; --vc-a2: #dfd0b8;
+  --vc-bg: #ffffff; --vc-surface: #faf7f1; --vc-text: #151515; --vc-muted: #727272;
+  --vc-display: "Dancing Script", Georgia, serif;
+  background: #ffffff; color: #151515;
+  font-family: "Mulish", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t39 h1, .theme-t39 h2, .theme-t39 h3 { font-family: "Dancing Script", Georgia, serif; }
+.theme-t39 .vc-service,.theme-t39 .vc-product,.theme-t39 .vc-action,.theme-t39 .vc-facts div,.theme-t39 .vc-contact-row{
+  background:#faf7f1}
+.theme-t39 .vc-quote{background:#faf7f1}
+.theme-t39 .vc-heading{color:#b5a27f}
+.theme-t39 .vc-id h1{font-family:"Dancing Script",Georgia,serif;font-size:2.2rem;letter-spacing:0}
+.theme-t39 .vc-occupation{font-family:"Dancing Script",Georgia,serif}
+.theme-t39 .vc-btn{border-radius:999px}
+.theme-t39 .vc-btn{background:#b5a27f; color:#fff}
+.theme-t39 .vc-btn:hover{filter:brightness(1.08)}
+}

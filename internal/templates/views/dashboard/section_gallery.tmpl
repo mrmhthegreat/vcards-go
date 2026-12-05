@@ -1,0 +1,40 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" enctype="multipart/form-data" action="/dashboard/cards/{{.Data.Card.ID}}/gallery">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Add to gallery</h2>
+    <label>Type
+      <select name="type"><option value="image">Image upload</option><option value="link">External link</option></select>
+    </label>
+    <div class="form-row">
+      <label>Image<input type="file" name="image" accept="image/*"></label>
+      <label>Or link<input type="url" name="link" placeholder="https://"></label>
+    </div>
+    <div class="form-row">
+      <label>Category
+        <select name="category_id"><option value="0">—</option>{{range .Data.Categories}}<option value="{{.ID}}">{{.Name}}</option>{{end}}</select>
+      </label>
+      <label>…or create new<input type="text" name="new_category" placeholder="Portfolio"></label>
+    </div>
+    <button class="btn btn-primary" type="submit">{{.Tr "common.add"}}</button>
+  </form>
+  <div class="card form-card">
+    <h2>Gallery ({{len .Data.Items}})</h2>
+    <div class="gallery-grid">
+      {{range .Data.Items}}
+      <div class="gallery-cell">
+        {{if .ImageURL}}<img src="{{.ImageURL}}" alt="gallery image" loading="lazy">
+        {{else}}<div class="gallery-link"><a href="{{.Link}}" target="_blank" rel="noopener">{{truncate .Link 30}}</a></div>{{end}}
+        <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/gallery/{{.ID}}/delete" class="inline-form" data-confirm="Remove?">
+          <input type="hidden" name="_token" value="{{$.CSRF}}">
+          <button class="btn btn-sm btn-danger" type="submit">×</button>
+        </form>
+      </div>
+      {{end}}
+    </div>
+    {{if not .Data.Items}}<p class="muted">No gallery items yet.</p>{{end}}
+  </div>
+</div>
+{{end}}

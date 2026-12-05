@@ -1,0 +1,38 @@
+{{define "content"}}
+{{$sid := 0}}{{if .Data.Store.ID}}{{$sid = .Data.Store.ID}}{{end}}
+<div class="page-head">
+  <h1>{{if $sid}}Store settings{{else}}Create your WhatsApp store{{end}}</h1>
+  {{if $sid}}<a class="btn" href="/dashboard/store">← Stores</a>{{end}}
+</div>
+<form class="card form-card" method="post"
+      action="{{if $sid}}/dashboard/store/{{$sid}}{{else}}/dashboard/store/create{{end}}">
+  <input type="hidden" name="_token" value="{{.CSRF}}">
+  <div class="form-row-2">
+    <label>Store name<input type="text" name="store_name" value="{{.Data.Store.StoreName}}" required></label>
+    <label>WhatsApp number<input type="text" name="whatsapp_no" value="{{.Data.Store.WhatsAppNo}}" placeholder="15551234567" required>
+      <small class="muted">Digits only, with country code.</small></label>
+  </div>
+  <div class="form-row-2">
+    {{if not $sid}}
+    <label>Store address (URL)<input type="text" name="url_alias" placeholder="my-store" required></label>
+    {{else}}
+    <label>Address<small class="muted">/store/{{.Data.Store.URLAlias}}</small></label>
+    {{end}}
+    <label>Country code<input type="text" name="region_code" value="{{.Data.Store.RegionCode}}" placeholder="+1" maxlength="5"></label>
+  </div>
+  <div class="form-row-2">
+    <label>Template
+      <select name="template_id">
+        {{$cur := .Data.Store.TemplateID}}
+        {{range $id, $name := .Data.Templates}}
+        <option value="{{$id}}" {{if eq $cur $id}}selected{{end}}>{{$name}}</option>
+        {{end}}
+      </select>
+    </label>
+    <label>Banner image URL<input type="url" name="banner_url" value="{{.Data.Store.BannerURL}}" placeholder="https://..."></label>
+  </div>
+  <label>Short description<input type="text" name="description" value="{{.Data.Store.Description}}"></label>
+  <label>Logo URL<input type="url" name="logo_url" value="{{.Data.Store.LogoURL}}" placeholder="https://..."></label>
+  <button class="btn btn-primary" type="submit">{{if $sid}}{{.Tr "card.save"}}{{else}}Create store{{end}}</button>
+</form>
+{{end}}

@@ -1,0 +1,51 @@
+<div class="modal fade py-3" id="askContactDetailFormModel" tabindex="-1" aria-hidden="true"
+    aria-labelledby="askContactDetailFormModelLabel" {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+    <div class="modal-dialog modal-bottom">
+        <div class="modal-content" {{if or (eq $.V.DefaultLangName "Arabic") (eq $.V.DefaultLangName "Persian")}} dir="rtl" {{end}}>
+            <div class="modal-header d-flex flex-column align-items-start">
+                <h5 class="modal-title">{{t "messages.setting.share_your_details"}}</h5>
+                <p class="text-muted fs-14 m-0">{{t "messages.setting.add_to_conact_model_decs"}}</p>
+                <button type="button" class="btn-close position-absolute end-0 top-0 m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="askContactDetailForm" method="POST" action="{{$.CardURLFull}}"> <input type="hidden" name="_csrf" value="{{$.CSRF}}">
+            <div class="modal-body">
+                <input type="text" name="vcard_id" id="vcard_id" value="{{$.V.ID}}" hidden="hidden">
+                <input type="text" name="user_id" id="user_id"
+                    value="{{if $.Auth}}{{$.AuthUserID}}{{else}}{{end}}" hidden="hidden">
+                <div class="mb-3 form-group">
+                    <label for="name" class="form-label required" >{{sprint "%s :" (t "messages.common.name")}}</label>
+                    <input type="text" name="name" value="{{if $.Auth}}{{$.AuthName}}{{else}}{{end}}" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_name"}}" id="contactName" >
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label required " >{{sprint "%s :" (t "messages.common.email")}}</label>
+                    <input type="text" name="email" value="{{if $.Auth}}{{$.AuthEmail}}{{else}}{{end}}" class="form-control custom-placeholder" required placeholder="{{t "messages.form.enter_email"}}" id="contactEmail" >
+                </div>
+                <div class="mb-3">
+                    <div class="form-group">
+                        <div>
+                            <label for="phone" class="form-label required" >{{sprint "%s:" (t "messages.common.phone")}}</label>
+                        </div>
+                            <input type="text" name="phone" value="{{if $.Auth}}{{$.AuthContact}}{{else}}{{end}}" class="form-control custom-placeholder" placeholder="{{t "messages.form.enter_phone"}}" required id="contactrPhone" onkeyup="if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g, &quot;&quot;)" >
+                        <input type="hidden" name="region_code" value="" id="prefix_code" />
+                        <div class="mt-2">
+                            <span id="valid-msg"
+                                class="text-success d-none fw-400 fs-small mt-2">{{t "messages.placeholder.valid_number"}}</span>
+                            <span id="error-msg"
+                                class="text-danger d-none fw-400 fs-small mt-2">{{t "messages.placeholder.invalid_number"}}</span>
+                        </div>
+                        </div>
+                </div>
+            </div>
+            <div class="modal-footer pt-0 border-0">
+                <button type="submit" class="submit-btn btn btn-primary m-0" >{{t "messages.common.save"}}</button>
+                <button type="button" class="btn btn-secondary my-0 ms-3 me-0"
+                    data-bs-dismiss="modal">{{t "messages.common.discard"}}</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+<script src="/assets/js/intl-tel-input/build/intlTelInput.js"></script>
+<script>
+    let defaultCountryCodeValue = "{{$.DefaultCountryCode}}"
+</script>

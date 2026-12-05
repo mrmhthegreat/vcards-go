@@ -1,0 +1,38 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" enctype="multipart/form-data" action="/dashboard/cards/{{.Data.Card.ID}}/products">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Add product</h2>
+    <label>Name *<input type="text" name="name" required></label>
+    <div class="form-row-3">
+      <label>Price<input type="text" name="price" value="0"></label>
+      <label>Currency
+        <select name="currency_id">{{range .Data.Currencies}}<option value="{{.ID}}">{{.CurrencyIcon}} {{.CurrencyCode}}</option>{{end}}</select>
+      </label>
+      <label>Available
+        <select name="is_available"><option value="1">Yes</option><option value="">No</option></select>
+      </label>
+    </div>
+    <label>Description<textarea name="description" rows="3"></textarea></label>
+    <div class="form-row">
+      <label>Product URL<input type="url" name="product_url" placeholder="https://"></label>
+      <label>Image<input type="file" name="image" accept="image/*"></label>
+    </div>
+    <button class="btn btn-primary" type="submit">{{.Tr "common.add"}}</button>
+  </form>
+  <div class="card form-card">
+    <h2>Your products ({{len .Data.Items}})</h2>
+    {{range .Data.Items}}
+    <div class="list-item">
+      <div><strong>{{.Name}}</strong><span class="muted"> · {{.Price}}</span><p class="muted">{{truncate .Description 100}}</p></div>
+      <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/products/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+      </form>
+    </div>
+    {{else}}<p class="muted">No products yet.</p>{{end}}
+  </div>
+</div>
+{{end}}

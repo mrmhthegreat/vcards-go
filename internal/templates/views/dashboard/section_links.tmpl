@@ -1,0 +1,31 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" action="/dashboard/cards/{{.Data.Card.ID}}/links">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Add custom link</h2>
+    <div class="form-row">
+      <label>Title *<input type="text" name="title" required></label>
+      <label>URL *<input type="url" name="url" required placeholder="https://"></label>
+    </div>
+    <div class="form-row">
+      <label class="check"><input type="checkbox" name="show_as_button" value="1"> Show as button</label>
+      <label class="check"><input type="checkbox" name="open_new_tab" value="1" checked> Open in new tab</label>
+    </div>
+    <button class="btn btn-primary" type="submit">{{.Tr "common.add"}}</button>
+  </form>
+  <div class="card form-card">
+    <h2>Links ({{len .Data.Items}})</h2>
+    {{range .Data.Items}}
+    <div class="list-item">
+      <div><strong>{{.Title}}</strong><p class="muted">{{truncate .URL 60}}</p></div>
+      <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/links/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+      </form>
+    </div>
+    {{else}}<p class="muted">No custom links yet.</p>{{end}}
+  </div>
+</div>
+{{end}}

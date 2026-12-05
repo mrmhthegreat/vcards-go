@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="{{repl "_" "-" $.LangSession}}" dir="{{if isRTL $.LangSession}}rtl{{else}}ltr{{end}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{t "messages.vcard.products"}} | {{$.V.Name}}</title>
+<meta name="robots" content="noindex">
+{{with $.VcardFavicon}}<link rel="icon" href="{{.}}">{{end}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap">
+<link rel="stylesheet" href="/assets/css/studio.css">
+<style id="sv-theme">
+:root{
+{{if and $.V.PrimaryColor (ne $.V.PrimaryColor "#6366f1")}}--u-accent:{{$.V.PrimaryColor}};{{end}}
+{{with $.Dynamic}}
+{{if and .PrimaryColor (ne .PrimaryColor "#358ef4")}}--u-accent:{{.PrimaryColor}};{{end}}
+{{if .BackColor}}--u-bg:{{.BackColor}};{{end}}
+{{if .BackSecondsColor}}--u-surface:{{.BackSecondsColor}};{{end}}
+{{if .TextLabelColor}}--u-ink:{{.TextLabelColor}};{{end}}
+{{if .TextDescriptionColor}}--u-muted:{{.TextDescriptionColor}};{{end}}
+{{if .ButtonTextColor}}--u-on-accent:{{.ButtonTextColor}};{{end}}
+{{end}}
+}
+</style>
+{{if $.Feat.AdvancedCustomCss}}{{if $.V.CustomCss}}<style>{{raw $.V.CustomCss}}</style>{{end}}{{end}}
+</head>
+<body class="sv sv-page" data-variant="{{template "studio-variant"}}">
+{{template "card-studio-icons"}}
+<main class="sv-wrap">
+<article class="sv-card sv-card--page">
+  <header class="sv-pagehead">
+    <a class="sv-back" href="{{$.CardURL}}" aria-label="{{t "messages.common.back"}}">{{template "sv-i-arrow"}}</a>
+    <div>
+      <h1>{{t "messages.vcard.products"}}</h1>
+      <p>{{$.V.Name}}</p>
+    </div>
+  </header>
+
+  <div class="sv-body">
+    {{if $.V.Products}}
+    <ul class="sv-shop">
+      {{range $.V.Products}}
+      <li class="sv-shop-item">
+        <div class="sv-shop-img">
+          {{if .Media}}{{with index .Media 0}}<img src="{{mediaURL .}}" alt="" loading="lazy">{{end}}{{else if .CoverUrl}}<img src="{{.CoverUrl}}" alt="" loading="lazy">{{else}}{{template "sv-i-bag"}}{{end}}
+        </div>
+        <div class="sv-shop-info">
+          <h3>{{.Name}}</h3>
+          {{if .Description}}<p>{{.Description}}</p>{{end}}
+          <div class="sv-shop-foot">
+            {{if .Price}}<strong>{{if .Currency}}{{currencyFmt .Price 2 (or .Currency.CurrencyIcon .Currency.CurrencyCode)}}{{else}}{{currencyFmt .Price 2 $.UserCurrencyIcon}}{{end}}</strong>{{end}}
+            {{if .ProductUrl}}<a class="sv-btn sv-btn--primary sv-btn--sm" href="{{.ProductUrl}}" target="_blank" rel="noopener"><span>{{t "messages.studio.view_product"}}</span>{{template "sv-i-arrow"}}</a>
+            {{else if $.V.Email}}<a class="sv-btn sv-btn--primary sv-btn--sm" href="mailto:{{$.V.Email}}?subject={{.Name}}"><span>{{t "messages.studio.enquire"}}</span>{{template "sv-i-mail"}}</a>{{end}}
+          </div>
+        </div>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <p class="sv-empty-page">{{t "messages.studio.no_products"}}</p>
+    {{end}}
+    <footer class="sv-foot">
+      {{if or (not $.Feat.Advanced) (and $.Feat.Advanced.HideBranding (eq $.V.Branding 0))}}
+        {{if $.V.MadeBy}}<a{{if $.V.MadeByUrl}} href="{{$.V.MadeByUrl}}" target="_blank" rel="noopener"{{end}}>{{t "messages.made_by"}} {{$.V.MadeBy}}</a>
+        {{else}}<span>{{t "messages.made_by"}} {{$.Setting.AppName}}</span>{{end}}
+      {{end}}
+    </footer>
+  </div>
+</article>
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>{{.Tr "store.title"}}</h1>
+  {{if .Data.Allowed}}<a class="btn btn-primary" href="/dashboard/store/create">Create store</a>{{end}}
+</div>
+{{if not .Data.Allowed}}<div class="card"><p class="muted">The WhatsApp store is a premium feature — <a href="/pricing">upgrade your plan</a> to unlock it.</p></div>{{end}}
+<div class="card">
+  {{if .Data.Stores}}
+  <table class="table">
+    <thead><tr><th>Store</th><th>Address</th><th>WhatsApp</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data.Stores}}
+    <tr>
+      <td><b>{{.StoreName}}</b><br><small class="muted">{{.Description}}</small></td>
+      <td><a href="/store/{{.URLAlias}}" target="_blank" rel="noopener">/store/{{.URLAlias}}</a></td>
+      <td>+{{.WhatsAppNo}}</td>
+      <td>{{if .Status}}<span class="badge badge-success">live</span>{{else}}<span class="badge badge-muted">hidden</span>{{end}}</td>
+      <td class="row-actions">
+        <a class="btn btn-sm" href="/dashboard/store/{{.ID}}/products">Products</a>
+        <a class="btn btn-sm" href="/dashboard/store/{{.ID}}/orders">Orders</a>
+        <a class="btn btn-sm" href="/dashboard/store/{{.ID}}">Settings</a>
+        <form method="post" action="/dashboard/store/{{.ID}}/status"><input type="hidden" name="_token" value="{{$.CSRF}}"><button class="btn btn-sm" type="submit">{{if .Status}}Hide{{else}}Publish{{end}}</button></form>
+        <form method="post" action="/dashboard/store/{{.ID}}/delete" data-confirm="Delete this store and all its products?"><input type="hidden" name="_token" value="{{$.CSRF}}"><button class="btn btn-sm btn-danger" type="submit">Delete</button></form>
+      </td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="muted">No store yet. Create one to sell products over WhatsApp.</p>{{end}}
+</div>
+{{end}}

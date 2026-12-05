@@ -1,0 +1,293 @@
+@extends('vcardTemplates.vcard11.app')
+@section('title')
+    {{t "auth.contact"}}
+@endsection
+@section('page_css')
+    <link href="/assets/css/contact.css" rel="stylesheet" type="text/css">
+@endsection
+@section('page_name')
+    {{t "auth.contact"}}
+@endsection
+@section('content')
+    <div class="tab-content p-sm-4 p-3" id="v-pills-tabContent">
+        <div class="contact-tab tab-pane fade show active" id="v-pills-contact" role="tabpanel"
+            aria-labelledby="v-pills-contact-tab">
+            <!-- start contact-info section -->
+            {{if or (and $.MS $.MS.ContactList) (not ($.MS))}}
+                {{if or (or (or $.V.Email $.V.Phone) $.V.AlternativeEmail) $.V.AlternativePhone}}
+                    <section class="contact-info-section mt-3">
+                        <div class="section-heading mb-40">
+                            <h2 class="fs-22 text-white ps-4">{{t "messages.vcard_11.contact_detail"}}</h2>
+                        </div>
+                        <div class="row">
+                            {{if $.V.Email}}
+                                <div class="col-md-6 mb-sm-5 mb-4">
+                                    <div class="card flex-row p-sm-4 p-3 h-100">
+                                        <div class="tag d-flex justify-content-center align-items-center">
+                                            <span class="fs-6 text-white">01</span>
+                                        </div>
+                                        <div class="card-img-top d-flex justify-content-center align-items-center">
+                                            <i class="fa-solid fa-envelope"></i>
+                                        </div>
+                                        <div class="card-body p-0 ps-4">
+                                            <h5 class="card-title fs-18">{{t "messages.vcard_11.my_email"}}</h5>
+                                            
+                                            
+                                            
+                                            <a href="mailto:{{$.V.Email}}"
+                                                class="fs-14 text-break">{{upper $.V.Email}}</a> <br>
+                                            {{if $.V.AlternativeEmail}}
+                                                <a href="mailto:{{$.V.AlternativeEmail}}"
+                                                    class="fs-14 text-break">{{upper $.V.AlternativeEmail}}</a>
+                                            {{end}}
+                                        </div>
+                                    </div>
+                                </div>
+                            {{end}}
+                            {{if or $.V.Phone $.V.AlternativePhone}}
+                                <div class="col-md-6 mb-sm-5 mb-4">
+                                    <div class="card flex-row p-sm-4 p-3 h-100">
+                                        <div class="tag d-flex justify-content-center align-items-center">
+                                            <span class="fs-6 text-white">{{if eq $.V.Phone ""}}01{{else}}02{{end}}</span>
+                                        </div>
+                                        <div class="card-img-top d-flex justify-content-center align-items-center">
+                                            <i class="fa-solid fa-phone"></i>
+                                        </div>
+                                        <div class="card-body p-0 ps-4">
+                                            <h5 class="card-title fs-18">{{t "messages.vcard_11.my_phones"}}</h5>
+                                            
+                                            
+                                            
+                                            {{if $.V.Phone}}
+                                                <a href="tel:+{{$.V.RegionCode}}{{$.V.Phone}}"
+                                                    class="fs-14" dir="ltr">+ {{$.V.RegionCode}}-{{$.V.Phone}}</a><br>
+                                            {{end}}
+                                            {{if $.V.AlternativePhone}}
+                                                <a href="tel:+{{$.V.AlternativeRegionCode}}{{$.V.AlternativePhone}}"
+                                                    class="fs-14" dir="ltr">+ {{$.V.AlternativeRegionCode}}
+                                                    -{{$.V.AlternativePhone}}</a>
+                                            {{end}}
+
+                                        </div>
+                                    </div>
+                                </div>
+                            {{end}}
+                        </div>
+                    </section>
+                {{end}}
+            {{end}}
+            <!-- end contact-info section -->
+            <div class="row">
+                {{if or (and $.MS $.MS.Appointments) (not ($.MS))}}
+                    {{if and $.Feat.Appointments (len $.V.AppointmentHours)}}
+                        <div class="col-md-6">
+                            <!-- start make an appointment-section  -->
+
+                            
+                            <section class="make-appointment-section mb-sm-5 mb-4">
+                                <div class="section-heading mb-40">
+                                    <h2 class="fs-22 text-white ps-4">{{t "messages.make_appointment"}}</h2>
+                                </div>
+                                <form>
+                                    <div class="form-group d-flex mb-4">
+                                        <label for="start"
+                                            class="fs-14 text-white me-4">{{t "messages.date"}}:</label>
+                                        <input id="pickUpDate"
+                                            class="w-100 fs-14 form-control text-white appoint-input flatpickr-input date"
+                                            name="date" type="text" placeholder="{{t "messages.form.pick_date"}}"
+                                            style="text-align: center;border-radius: 12px;margin-top:-10px">
+                                    </div>
+                                    <div class="form-group d-flex">
+                                        <label for="start"
+                                            class="fs-14 text-white me-4"  id="hourSection" style="display: none;">{{t "messages.hour"}}:</label>
+                                        <div class="row w-100">
+                                            <div id="slotData" class="row">
+                                            </div>
+                                            <input type="hidden" id="templateId">
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-12 text-center mt-4">
+                                            <button type="button"
+                                                class="btn btn-primary appointmentAdd appoint-btn  fs-14 d-none">
+                                                {{t "messages.make_appointment"}}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                                {{template "card-appointment" .}}
+                            </section>
+
+                            <!-- end make an appointment-section  -->
+
+                        </div>
+                    {{end}}
+                {{end}}
+                <div class="col-md-6">
+                    <!-- start bussiness hours-section -->
+                    {{if or (and $.MS $.MS.BusinessHours) (not ($.MS))}}
+                        {{if len $.V.BusinessHours}}
+                            <section class="bussinesss-hours-section mb-4">
+                                <div class="section-heading mb-40">
+                                    <h2 class="fs-22 text-white ps-4">{{t "messages.business.business_hours"}}</h2>
+                                </div>
+                                <div class="hours px-4 py-3">
+                                    {{range $n, $day := $.V.BusinessHours}}
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span
+                                                class="fs-14 text-white">{{sprint "%s :" (upper (t (sprint "messages.business.%s" (dow $day.DayOfWeek))))}}</span>
+                                            <span
+                                                class="fs-14 text-white">{{sprint "%s%s" (sprint "%s - " $day.StartTime) $day.EndTime}}</span>
+                                        </div>
+                                    {{end}}
+                                </div>
+                            </section>
+                            <!-- end bussiness hours-section -->
+                        {{end}}
+                    {{end}}
+                </div>
+            </div>
+
+
+            
+            {{if and (and $.HasActiveSub $.HasActiveSub.Plan.PlanFeature.EnquiryForm) $.V.EnableEnquiryForm}}
+                <section class="contact-section mb-sm-5 mb-4">
+                    <div class="section-heading mb-40">
+                        <h2 class="fs-22 text-white ps-4">{{t "messages.contact_us.inquries"}}</h2>
+                    </div>
+                    <div class="row">
+                        {{if or (and $.MS $.MS.Map) (not ($.MS))}}
+                            <div class="col-md-6 mb-md-0 mb-4">
+                                {{if and (eq $.V.LocationType 0) (and $.V.LocationUrl (idx $.LocParts 5))}}
+                                    <div class="m-2 mt-0">
+                                        <iframe width="100%" height="300px"
+                                            src='https://maps.google.de/maps?q={{(idx $.LocParts 5)}}/&output=embed'
+                                            frameborder="0" scrolling="no" marginheight="0" marginwidth="0"
+                                            style="border-radius: 10px;"></iframe>
+                                    </div>
+                                {{end}}
+                                {{if and (eq $.V.LocationType 1) (not (not ($.V.LocationEmbedTag)))}}
+                                    <div class="m-2 mt-0">
+                                        <div class="embed-responsive embed-responsive-16by9 rounded overflow-hidden"
+                                            style="height: 300px;">
+                                            {{raw (or $.V.LocationEmbedTag "")}}
+                                        </div>
+                                    </div>
+                                {{end}}
+                            </div>
+                        {{end}}
+                        <div class="col-md-6 col-12">
+                            <form id="enquiryForm" enctype="multipart/form-data">
+                                <input type="hidden" name="_csrf" value="{{$.CSRF}}">
+                                <div id="enquiryError" class="alert alert-danger d-none"></div>
+                                <div class="form-group mb-4">
+                                    <div class="input-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <input type="name" class="form-control fs-12 text-white" id="name"
+                                        placeholder="{{t "messages.form.your_name"}} *" required name="name" />
+                                </div>
+                                <div class="form-group mb-4">
+                                    <div class="input-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <input type="email" class="form-control fs-12 text-white" id="email"
+                                        placeholder="{{t "messages.form.your_email"}} *" required name="email" />
+                                </div>
+                                <div class="form-group mb-4">
+                                    <div class="input-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <input type="text" class="form-control fs-12 text-white" id="phone"
+                                        placeholder="{{t "messages.form.enter_phone"}}" name="phone" />
+                                </div>
+                                <div class="form-group mb-4 text-area">
+                                    <div class="input-icon">
+                                        <i class="fas fa-message"></i>
+                                    </div>
+                                    <textarea name="message" id="message" class="text-area form-control fs-12 text-white h-auto" rows="5"
+                                        placeholder="{{t "messages.user.your_message"}} *"></textarea>
+                                </div>
+                                {{if and $.InquiryEnabled (eq $.InquiryEnabled 1)}}
+                                    <div class="mb-3 mt-3">
+                                        <div class="wrapper-file-input">
+                                            <div class="input-box" id="fileInputTrigger">
+                                                <h4> <i
+                                                        class="fa-solid fa-upload ms-2 mb-1"></i>{{t "messages.choose_file"}}
+                                                </h4> <input type="file" id="attachment" name="attachment" hidden accept=".jpg, .jpeg, .png"
+                                                    multiple />
+                                            </div> <small>{{t "messages.file_supported"}}</small>
+                                        </div>
+                                        <div class="wrapper-file-section">
+                                            <div class="selected-files" id="selectedFilesSection" style="display: none;">
+                                                <h5>{{t "messages.selected_files"}}</h5>
+                                                <ul class="file-list" id="fileList"></ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {{end}}
+                                {{if or (not (not ($.V.PrivacyPolicy))) (not (not ($.V.TermCondition)))}}
+                                    <div class="form-group mb-4">
+                                        <input type="checkbox" name="terms_condition"
+                                            class="form-check-input terms-condition" id="termConditionCheckbox"
+                                            placeholder>
+                                        <label class="form-check-label" for="privacyPolicyCheckbox"
+                                            style="display: inline;font-size:12px">
+                                            <span class="text-white">{{t "messages.vcard.agree_to_our"}}</span>
+                                            <a href="{{$.V11PrivacyURL}}"
+                                                target="_blank" class="text-decoration-none link-info fs-6"
+                                                style="font-size:12px !important">{{raw (t "messages.vcard.term_and_condition")}}</a>
+                                            <span class="text-white">&</span>
+                                            <a href="{{$.V11PrivacyURL}}"
+                                                target="_blank" class="text-decoration-none link-info fs-6"
+                                                style="font-size:12px !important">{{t "messages.vcard.privacy_policy"}}</a>
+                                        </label>
+                                    </div>
+                                {{end}}
+                                <button type="submit"
+                                    class="contact-btn btn btn-primary fs-14">{{t "messages.contact_us.send_message"}}</button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            {{end}}
+            <!-- start QR-code section -->
+            {{if and $.V.ShowQrCode (eq $.V.ShowQrCode 1)}}
+                <section class="qr-code-section">
+                    <div class="section-heading mb-40">
+                        <h2 class="fs-22 text-white ps-4">{{t "messages.vcard.qr_code"}}</h2>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-center">
+                        <div class="image-box me-sm-5">
+                            <div class="image mb-4 text-center">
+                                <img src="{{$.V.ProfileUrl}}" class="w-100 h-100 object-fit-cover">
+                            </div>
+                            {{if $.V.EnableDownloadQrCode}}
+                                <div class="row mb-sm-0 mb-4">
+                                    <div class="col-12 text-center">
+                                        <a class="btn btn-primary w-auto qr-code-btn" id="qr-code-btn"
+                                            download="qr_code.png">{{t "messages.vcard.download_my_qr_code"}}</a>
+                                    </div>
+                                </div>
+                            {{end}}
+                        </div>
+                        <div class="qr-code qr-code-image" id="qr-code-eleven">
+                            
+
+                            {{if $.V.QRMediaURL}}
+                                <img src="{{$.V.QRMediaURL}}" alt="QR Code" width="120" height="120" />
+                            {{else}}
+                                {{if and $.CustomQR.ApplySetting (eq $.CustomQR.ApplySetting 1)}}
+                                    {{$.QRCustomSvg}}
+                                {{else}}
+                                    {{raw (qrSvg $.CardURLFull 130)}}
+                                {{end}}
+                            {{end}}
+                        </div>
+                    </div>
+                </section>
+        </div>
+        {{end}}
+        <!-- end QR-code section -->
+    </div>
+@endsection

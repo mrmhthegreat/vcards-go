@@ -1,0 +1,17 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}" dir="{{if or (eq .Lang "ar") (eq .Lang "fa")}}rtl{{else}}ltr{{end}}">
+<head>
+{{template "head_common" .}}
+<title>{{.Title}} · {{.AppName}}</title>
+</head>
+<body class="auth-body" style="grid-template-columns:1fr">
+<main class="auth-main">
+<div class="auth-wrap">
+  <a class="brand auth-brand" href="/"><span class="brand-mark">v</span> {{.AppName}}</a>
+  {{template "flash" .}}
+  {{block "content" .}}{{end}}
+</div>
+</main>
+<script src="/assets/js/vcards-ui.js"></script>
+</body>
+</html>{{end}}

@@ -1,0 +1,17 @@
+/* vCards Go — theme 18 "Fresh" (ported from original vcard18.css) */
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap');
+.theme-t18 {
+  --vc-a: #3599ba; --vc-a2: #f69904;
+  --vc-bg: #d7eaf2; --vc-surface: #ffffff; --vc-text: #20313c; --vc-muted: #6b8899;
+  --vc-display: "Rubik", Georgia, serif;
+  background: #d7eaf2; color: #20313c;
+  font-family: "Rubik", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t18 h1, .theme-t18 h2, .theme-t18 h3 { font-family: "Rubik", Georgia, serif; }
+.theme-t18 .vc-service,.theme-t18 .vc-product,.theme-t18 .vc-action,.theme-t18 .vc-facts div,.theme-t18 .vc-contact-row{
+  background:#ffffff}
+.theme-t18 .vc-quote{background:#ffffff}
+.theme-t18 .vc-heading{color:#3599ba}
+.theme-t18 .vc-btn{background:#3599ba; color:#fff}
+.theme-t18 .vc-btn:hover{filter:brightness(1.08)}
+}

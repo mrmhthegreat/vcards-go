@@ -1,0 +1,19 @@
+/* vCards Go — theme 16 "Mono" (ported from original vcard16.css) */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+.theme-t16 {
+  --vc-a: #212121; --vc-a2: #000000;
+  --vc-bg: #f3f3f3; --vc-surface: #ffffff; --vc-text: #212121; --vc-muted: #757575;
+  --vc-display: "Figtree", Georgia, serif;
+  background: #f3f3f3; color: #212121;
+  font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t16 h1, .theme-t16 h2, .theme-t16 h3 { font-family: "Figtree", Georgia, serif; }
+.theme-t16 .vc-service,.theme-t16 .vc-product,.theme-t16 .vc-action,.theme-t16 .vc-facts div,.theme-t16 .vc-contact-row{
+  background:#ffffff}
+.theme-t16 .vc-quote{background:#ffffff}
+.theme-t16 .vc-heading{color:#212121}
+.theme-t16 .vc-btn{border-radius:0px}
+.theme-t16 .vc-gallery img,.theme-t16 .vc-gcell{border-radius:0px}
+.theme-t16 .vc-btn{background:#212121; color:#fff}
+.theme-t16 .vc-btn:hover{filter:brightness(1.08)}
+}

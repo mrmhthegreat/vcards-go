@@ -1,0 +1,36 @@
+{{define "content"}}
+{{$sid := .Data.Store.ID}}
+<div class="page-head">
+  <h1>{{.Data.Store.StoreName}} — orders</h1>
+  <a class="btn" href="/dashboard/store/{{$sid}}/products">← Products</a>
+</div>
+<div class="card">
+  {{if .Data.Orders}}
+  <table class="table">
+    <thead><tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Placed</th></tr></thead>
+    <tbody>
+    {{range .Data.Orders}}
+    <tr>
+      <td>{{.ID}}</td>
+      <td>{{.CustomerName}}<br><small class="muted">{{.Phone}}</small></td>
+      <td><small class="muted">{{.Items}}</small></td>
+      <td>{{printf "%.2f" .Total}}</td>
+      <td>
+        <form method="post" action="/dashboard/store/{{$sid}}/orders/{{.ID}}/status" class="inline-form">
+          <input type="hidden" name="_token" value="{{$.CSRF}}">
+          <select name="status" onchange="this.form.submit()">
+            <option value="0" {{if eq .Status 0}}selected{{end}}>Pending</option>
+            <option value="1" {{if eq .Status 1}}selected{{end}}>Placed</option>
+            <option value="2" {{if eq .Status 2}}selected{{end}}>Shipped</option>
+            <option value="3" {{if eq .Status 3}}selected{{end}}>Delivered</option>
+          </select>
+        </form>
+      </td>
+      <td>{{.CreatedAt.Format "Jan 2, 15:04"}}</td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="muted">No orders yet. Orders appear here the moment a customer checks out.</p>{{end}}
+</div>
+{{end}}

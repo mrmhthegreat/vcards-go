@@ -1,0 +1,49 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" action="/dashboard/cards/{{.Data.Card.ID}}/appointments">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Weekly availability</h2>
+    <p class="muted">Visitors can book 30-minute slots inside these windows.</p>
+    <table class="table hours-table">
+      <thead><tr><th>Day</th><th>From</th><th>Until</th></tr></thead>
+      <tbody>
+      {{$win := .Data.Windows}}
+      {{range $i, $day := .Data.DayNames}}
+      {{$w := index $win $i}}
+      <tr>
+        <td>{{$day}}</td>
+        <td><input type="time" name="start_{{$i}}" value="{{$w.StartTime}}"></td>
+        <td><input type="time" name="end_{{$i}}" value="{{$w.EndTime}}"></td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    <button class="btn btn-primary" type="submit">{{.Tr "card.save"}}</button>
+  </form>
+  <div class="card">
+    <h2>Booked appointments</h2>
+    {{if .Data.Booked}}
+    <table class="table">
+      <thead><tr><th>When</th><th>Visitor</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+      {{range .Data.Booked}}
+      <tr>
+        <td><b>{{.Date}}</b><br><small class="muted">{{.FromTime}} – {{.ToTime}}</small></td>
+        <td>{{.Name}}<br><small class="muted">{{.Email}}{{if .Phone}} · {{.Phone}}{{end}}</small></td>
+        <td><span class="badge {{if eq .Status 1}}badge-success{{else if eq .Status 2}}badge-danger{{else}}badge-muted{{end}}">{{StatusLabel .Status}}</span></td>
+        <td class="row-actions">
+          <a class="btn btn-sm" href="/dashboard/appointments/{{.ID}}/ics">.ics</a>
+          {{if ne .Status 1}}<form method="post" action="/dashboard/appointments/{{.ID}}/status"><input type="hidden" name="_token" value="{{$.CSRF}}"><input type="hidden" name="status" value="1"><button class="btn btn-sm btn-success" type="submit">Approve</button></form>{{end}}
+          {{if ne .Status 2}}<form method="post" action="/dashboard/appointments/{{.ID}}/status"><input type="hidden" name="_token" value="{{$.CSRF}}"><input type="hidden" name="status" value="2"><button class="btn btn-sm btn-danger" type="submit">Cancel</button></form>{{end}}
+          {{if eq .Status 1}}<form method="post" action="/dashboard/appointments/{{.ID}}/status"><input type="hidden" name="_token" value="{{$.CSRF}}"><input type="hidden" name="status" value="3"><button class="btn btn-sm" type="submit">Complete</button></form>{{end}}
+        </td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}<p class="muted">No bookings yet. Configure your availability and share the card.</p>{{end}}
+  </div>
+</div>
+{{end}}

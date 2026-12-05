@@ -1,0 +1,20 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="card form-card">
+  <h2>Enquiries ({{len .Data.Items}})</h2>
+  {{range .Data.Items}}
+  <div class="enquiry-item">
+    <div class="enquiry-head">
+      <strong>{{.Name}}</strong> <span class="muted">&lt;{{.Email}}&gt; {{if .Phone}}· {{.Phone}}{{end}}</span>
+      <span class="muted float-right">{{.CreatedAt.Format "Jan 2, 15:04"}}</span>
+    </div>
+    <p>{{.Message | nl2br}}</p>
+    <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/enquiries/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+      <input type="hidden" name="_token" value="{{$.CSRF}}">
+      <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+    </form>
+  </div>
+  {{else}}<p class="muted">No enquiries yet — share your card to start receiving messages.</p>{{end}}
+</div>
+{{end}}

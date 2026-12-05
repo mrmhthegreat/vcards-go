@@ -1,0 +1,19 @@
+/* vCards Go — theme 34 "Spartan" (ported from original vcard34.css) */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap');
+.theme-t34 {
+  --vc-a: #f68338; --vc-a2: #191919;
+  --vc-bg: #f1efeb; --vc-surface: #ffffff; --vc-text: #191919; --vc-muted: #6f6f6f;
+  --vc-display: "League Spartan", Georgia, serif;
+  background: #f1efeb; color: #191919;
+  font-family: "League Spartan", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t34 h1, .theme-t34 h2, .theme-t34 h3 { font-family: "League Spartan", Georgia, serif; }
+.theme-t34 .vc-service,.theme-t34 .vc-product,.theme-t34 .vc-action,.theme-t34 .vc-facts div,.theme-t34 .vc-contact-row{
+  background:#ffffff}
+.theme-t34 .vc-quote{background:#ffffff}
+.theme-t34 .vc-heading{color:#f68338}
+.theme-t34 .vc-btn{border-radius:0px}
+.theme-t34 .vc-gallery img,.theme-t34 .vc-gcell{border-radius:0px}
+.theme-t34 .vc-btn{background:#f68338; color:#fff}
+.theme-t34 .vc-btn:hover{filter:brightness(1.08)}
+}

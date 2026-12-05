@@ -1,0 +1,18 @@
+/* vCards Go — theme 27 "Honey" (ported from original vcard27.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t27 {
+  --vc-a: #ec9245; --vc-a2: #f7b267;
+  --vc-bg: #f9e7cb; --vc-surface: #fffaf0; --vc-text: #4a3a20; --vc-muted: #a08a5f;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #f9e7cb; color: #4a3a20;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t27 h1, .theme-t27 h2, .theme-t27 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t27 .vc-service,.theme-t27 .vc-product,.theme-t27 .vc-action,.theme-t27 .vc-facts div,.theme-t27 .vc-contact-row{
+  background:#fffaf0}
+.theme-t27 .vc-quote{background:#fffaf0}
+.theme-t27 .vc-heading{color:#ec9245}
+.theme-t27 .vc-btn{border-radius:999px}
+.theme-t27 .vc-btn{background:#ec9245; color:#fff}
+.theme-t27 .vc-btn:hover{filter:brightness(1.08)}
+}

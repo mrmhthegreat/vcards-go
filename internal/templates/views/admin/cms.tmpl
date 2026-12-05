@@ -1,0 +1,78 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <h1>CMS</h1>
+  <div class="tabs">
+    <a class="tab {{if eq .Section "sliders"}}active{{end}}" href="/admin/cms/sliders">Sliders</a>
+    <a class="tab {{if eq .Section "features"}}active{{end}}" href="/admin/cms/features">Features</a>
+    <a class="tab {{if eq .Section "faqs"}}active{{end}}" href="/admin/cms/faqs">FAQs</a>
+    <a class="tab {{if eq .Section "testimonials"}}active{{end}}" href="/admin/cms/testimonials">Testimonials</a>
+    <a class="tab {{if eq .Section "blogs"}}active{{end}}" href="/admin/cms/blogs">Blog</a>
+    <a class="tab {{if eq .Section "pages"}}active{{end}}" href="/admin/cms/pages">Pages</a>
+  </div>
+</div>
+
+<form class="card form-card" method="post" enctype="multipart/form-data" action="/admin/cms/{{.Section}}/save">
+  <input type="hidden" name="_token" value="{{$.CSRF}}">
+  <h2>{{if eq .Section "sliders"}}Add slider{{else if eq .Section "features"}}Add feature{{else if eq .Section "faqs"}}Add FAQ{{else if eq .Section "testimonials"}}Add testimonial{{else if eq .Section "blogs"}}Add blog post{{else}}Add page{{end}}</h2>
+
+  {{if eq .Section "sliders"}}
+  <label>Title<input type="text" name="title" required></label>
+  <label>Subtitle<textarea name="sub_title" rows="2"></textarea></label>
+  <div class="form-row-3">
+    <label>Button text<input type="text" name="btn_text"></label>
+    <label>Button link<input type="url" name="btn_link"></label>
+    <label>Image<input type="file" name="image" accept="image/*"></label>
+  </div>
+  {{else if eq .Section "features"}}
+  <label>Title<input type="text" name="title" required></label>
+  <label>Description<textarea name="description" rows="2"></textarea></label>
+  <label>Icon
+    <select name="icon">
+      <option value="card">Card</option><option value="qr">QR</option><option value="clock">Clock</option>
+      <option value="chart">Chart</option><option value="inbox">Inbox</option><option value="globe">Globe</option>
+    </select>
+  </label>
+  {{else if eq .Section "faqs"}}
+  <label>Question<input type="text" name="question" required></label>
+  <label>Answer<textarea name="answer" rows="3"></textarea></label>
+  {{else if eq .Section "testimonials"}}
+  <div class="form-row">
+    <label>Name<input type="text" name="name" required></label>
+    <label>Position<input type="text" name="position"></label>
+  </div>
+  <label>Quote<textarea name="description" rows="3"></textarea></label>
+  {{else if eq .Section "blogs"}}
+  <label>Title<input type="text" name="title" required></label>
+  <label>Slug (optional)<input type="text" name="slug"></label>
+  <label>Content<textarea name="description" rows="5"></textarea></label>
+  {{else}}
+  <label>Title<input type="text" name="title" required></label>
+  <label>Slug (optional)<input type="text" name="slug"></label>
+  <label>Content<textarea name="content" rows="6"></textarea></label>
+  {{end}}
+  <label class="check"><input type="checkbox" name="is_active" value="1" checked> Visible</label>
+  <button class="btn btn-primary" type="submit">{{$.Tr "common.add"}}</button>
+</form>
+
+<div class="card form-card">
+  <h2>Existing items ({{len .Items}})</h2>
+  {{range .Items}}
+  <div class="list-item">
+    <div>
+      {{if eq $.Data.Section "faqs"}}<strong>{{truncate .Question 60}}</strong><p class="muted">{{truncate .Answer 80}}</p>
+      {{else if eq $.Data.Section "sliders"}}<strong>{{truncate .Title 50}}</strong><p class="muted">{{truncate .SubTitle 80}}</p>
+      {{else if eq $.Data.Section "testimonials"}}<strong>{{.Name}}</strong><p class="muted">{{truncate .Description 80}}</p>
+      {{else if eq $.Data.Section "blogs"}}<strong>{{.Title}}</strong><p class="muted">/{{.Slug}}</p>
+      {{else if eq $.Data.Section "pages"}}<strong>{{.Title}}</strong><p class="muted">/page/{{.Slug}}</p>
+      {{else}}<strong>{{.Title}}</strong><p class="muted">{{truncate .Description 80}}</p>{{end}}
+    </div>
+    <form method="post" action="/admin/cms/{{$.Data.Section}}/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+      <input type="hidden" name="_token" value="{{$.CSRF}}">
+      <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+    </form>
+  </div>
+  {{else}}<p class="muted">Nothing here yet.</p>{{end}}
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,35 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions"><h1>Transactions</h1></div>
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Transaction</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+  <tbody>
+  {{range .Transactions}}
+  <tr>
+    <td class="mono">{{.TransactionID}}</td>
+    <td>{{.Email}}</td>
+    <td>{{.PlanName}}</td>
+    <td>${{printf "%.2f" .Amount}}</td>
+    <td>{{if eq .Type 1}}Manual{{else if eq .Type 2}}Stripe{{else if eq .Type 3}}Razorpay{{else}}—{{end}}</td>
+    <td>{{if eq .Status 1}}<span class="badge badge-success">Paid</span>{{else if eq .Status 2}}<span class="badge badge-danger">Rejected</span>{{else}}<span class="badge badge-warn">Pending</span>{{end}}</td>
+    <td class="muted">{{.CreatedAt.Format "Jan 2, 15:04"}}</td>
+    <td class="table-actions">
+      {{if eq .Status 0}}
+      <form method="post" action="/admin/transactions/{{.TransactionID}}/approve" class="inline-form">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-primary" type="submit">Approve</button>
+      </form>
+      <form method="post" action="/admin/transactions/{{.TransactionID}}/reject" class="inline-form">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">Reject</button>
+      </form>
+      {{end}}
+    </td>
+  </tr>
+  {{else}}<tr><td colspan="8" class="muted">No transactions yet.</td></tr>{{end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,18 @@
+/* vCards Go — theme 06 "Blossom" (ported from original vcard6.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t6 {
+  --vc-a: #fe80ab; --vc-a2: #6571ff;
+  --vc-bg: #f3efff; --vc-surface: #ffffff; --vc-text: #3a3357; --vc-muted: #8c9eff;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #f3efff; color: #3a3357;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t6 h1, .theme-t6 h2, .theme-t6 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t6 .vc-service,.theme-t6 .vc-product,.theme-t6 .vc-action,.theme-t6 .vc-facts div,.theme-t6 .vc-contact-row{
+  background:#ffffff}
+.theme-t6 .vc-quote{background:#ffffff}
+.theme-t6 .vc-heading{color:#fe80ab}
+.theme-t6 .vc-btn{border-radius:999px}
+.theme-t6 .vc-btn{background:#fe80ab; color:#fff}
+.theme-t6 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,61 @@
+{{define "content"}}
+{{with .Data}}
+{{$views := .ViewCounts}}
+<div class="page-actions">
+  <div>
+    <h1>{{$.Tr "dash.welcome" "name" $.User.FirstName}}</h1>
+    <p class="page-sub">Here is how your digital cards are performing.</p>
+  </div>
+  <a class="btn btn-primary" href="/dashboard/cards/create">{{template "ico-plus"}} {{$.Tr "dash.create_card"}}</a>
+</div>
+
+<div class="stat-grid">
+  <div class="stat-card"><span class="stat-icon">{{template "ico-cards"}}</span><span class="stat-label">{{$.Tr "dash.cards"}}</span><span class="stat-value">{{.Stats.Cards}}</span></div>
+  <div class="stat-card"><span class="stat-icon sky">{{template "ico-eye"}}</span><span class="stat-label">{{$.Tr "dash.views"}}</span><span class="stat-value">{{.Stats.Views}}</span></div>
+  <div class="stat-card"><span class="stat-icon amber">{{template "ico-mail"}}</span><span class="stat-label">{{$.Tr "dash.enquiries"}}</span><span class="stat-value">{{.Stats.Enquiries}}</span></div>
+  <div class="stat-card">
+    <span class="stat-icon violet">{{template "ico-bolt"}}</span>
+    <span class="stat-label">{{$.Tr "dash.plan"}}</span>
+    <span class="stat-value plan-name">{{if .Stats.ActivePlan}}{{.Stats.ActivePlan.Name}}{{else}}—{{end}}</span>
+    {{if .Stats.Subscription}}<span class="stat-sub">{{$.Tr "dash.expires" "date" (.Stats.Subscription.EndsAt.Format "Jan 2, 2006")}}</span>{{end}}
+  </div>
+</div>
+
+<div class="quick-grid">
+  <a class="quick" href="/dashboard/cards/create"><span class="stat-icon">{{template "ico-plus"}}</span><div><b>New vCard</b><span>Pick a template and publish</span></div></a>
+  <a class="quick" href="/dashboard/cards"><span class="stat-icon green">{{template "ico-palette"}}</span><div><b>Edit designs</b><span>Change template, colours, fonts</span></div></a>
+  <a class="quick" href="/dashboard/nfc"><span class="stat-icon amber">{{template "ico-nfc"}}</span><div><b>Order NFC card</b><span>Tap-to-share physical cards</span></div></a>
+  <a class="quick" href="/dashboard/subscription"><span class="stat-icon violet">{{template "ico-credit"}}</span><div><b>Plan &amp; billing</b><span>Upgrade or manage your plan</span></div></a>
+</div>
+
+{{if .Cards}}
+<div class="panel-head"><h2 class="section-title" style="margin:0 0 12px">Your vCards</h2><a class="text-link small" href="/dashboard/cards">View all</a></div>
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Card</th><th>URL</th><th>Views</th><th>{{$.Tr "common.status"}}</th><th>{{$.Tr "common.actions"}}</th></tr></thead>
+  <tbody>
+  {{range .Cards}}
+  <tr>
+    <td><strong>{{.Name}}</strong><div class="muted small">{{truncate .Occupation 40}}</div></td>
+    <td><a class="text-link" href="/{{.URLAlias}}" target="_blank" rel="noopener">/{{.URLAlias}}</a></td>
+    <td>{{index $views .ID}}</td>
+    <td>{{if .Status}}<span class="badge badge-success">{{$.Tr "dash.status.active"}}</span>{{else}}<span class="badge badge-muted">{{$.Tr "dash.status.inactive"}}</span>{{end}}</td>
+    <td class="table-actions">
+      <a class="btn btn-sm btn-outline" href="/dashboard/cards/{{.ID}}">{{$.Tr "common.edit"}}</a>
+      <a class="btn btn-sm btn-outline" href="/dashboard/cards/{{.ID}}/qr">QR</a>
+    </td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+{{else}}
+<div class="empty card">
+  <span class="stat-icon" style="position:static;width:56px;height:56px">{{template "ico-cards"}}</span>
+  <h2>Create your first vCard</h2>
+  <p>{{$.Tr "dash.no_cards"}}</p>
+  <a class="btn btn-primary" href="/dashboard/cards/create">{{template "ico-plus"}} {{$.Tr "dash.create_card"}}</a>
+</div>
+{{end}}
+{{end}}
+{{end}}

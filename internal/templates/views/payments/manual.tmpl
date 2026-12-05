@@ -1,0 +1,18 @@
+{{define "content"}}
+{{with .Data}}
+<div class="auth-card">
+  <h1>Bank transfer</h1>
+  <p class="muted">You are purchasing the <strong>{{.Plan.Name}}</strong> plan for <strong>${{printf "%.2f" .Plan.Price}}</strong>.</p>
+  <div class="pay-instructions">
+    <p>Transfer the amount to:</p>
+    <p class="pay-detail">Bank: <b>Example Bank — 0000</b><br>
+    IBAN: <b>XX00 0000 0000 0000 0000</b><br>
+    Reference: <b class="mono">{{.Txn.TransactionID}}</b></p>
+    <p class="muted">Your subscription is activated as soon as an administrator confirms the payment (Transactions in the admin panel). The transaction reference above must be included in your transfer description.</p>
+  </div>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="/dashboard/subscription">Back to subscription</a>
+  </div>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,43 @@
+{{define "content"}}
+<main class="wp" data-store="{{.Data.Store.URLAlias}}">
+  <header class="wp-head">
+    <h1>{{.Data.Store.StoreName}}</h1>
+    <p>{{.Data.Store.Description}}</p>
+  </header>
+  <div class="wp-banner">{{if .Data.Store.BannerURL}}<img src="{{.Data.Store.BannerURL}}" alt="">{{end}}</div>
+  <div class="wp-logo">{{if .Data.Store.LogoURL}}<img src="{{.Data.Store.LogoURL}}" alt="">{{else}}{{slice .Data.Store.StoreName 0 1}}{{end}}</div>
+  <div class="wp-body">
+    <div class="wp-note" data-role="note">{{.Tr "store.sent"}}</div>
+    {{if .Data.Store.Categories}}
+    <nav class="wp-cats">
+      <button type="button" class="wp-cat on" data-cat="0">{{.Tr "store.all"}}</button>
+      {{range .Data.Store.Categories}}
+      <button type="button" class="wp-cat" data-cat="{{.ID}}">{{.Name}}</button>
+      {{end}}
+    </nav>
+    {{end}}
+    <div class="wp-grid" data-role="grid">
+      {{range .Data.Store.Products}}
+      <article class="wp-item {{if not .IsAvailable}}out{{end}}" data-cat="{{.CategoryID}}">
+        <div class="img">{{if .ImageURL}}<img src="{{.ImageURL}}" alt="{{.Name}}" loading="lazy">{{else}}no image{{end}}</div>
+        <div class="body">
+          <h3>{{.Name}}</h3>
+          {{if .Description}}<p class="desc">{{.Description}}</p>{{end}}
+          <span class="price">{{$.Data.Symbol}}{{printf "%.2f" .SellingPrice}}</span>
+          <button class="add" type="button" data-add="{{.ID}}" data-name="{{.Name}}" data-price="{{.SellingPrice}}" {{if not .IsAvailable}}disabled{{end}}>
+            {{if .IsAvailable}}{{$.Tr "store.add"}}{{else}}Out of stock{{end}}
+          </button>
+        </div>
+      </article>
+      {{end}}
+      {{if not .Data.Store.Products}}<p class="muted">No products published yet.</p>{{end}}
+    </div>
+  </div>
+</main>
+<form id="storeOrder" method="post" action="/store/{{.Data.Store.URLAlias}}/order">
+  <input type="hidden" name="_token" value="{{.CSRF}}">
+  <input type="hidden" name="items">
+  <input type="hidden" name="name">
+  <input type="hidden" name="phone">
+</form>
+{{end}}

@@ -1,0 +1,20 @@
+/* vCards Go — theme 40 "Noir Gold" (ported from original vcard40.css) */
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700;800&display=swap');
+.theme-t40 {
+  --vc-a: #cfb88d; --vc-a2: #918070;
+  --vc-bg: #20232b; --vc-surface: #2a2e38; --vc-text: #f5f1e8; --vc-muted: #b9b2a2;
+  --vc-display: "Mulish", Georgia, serif;
+  background: #20232b; color: #f5f1e8;
+  font-family: "Mulish", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t40 h1, .theme-t40 h2, .theme-t40 h3 { font-family: "Mulish", Georgia, serif; }
+.theme-t40 .vc-service,.theme-t40 .vc-product,.theme-t40 .vc-action,.theme-t40 .vc-facts div,.theme-t40 .vc-contact-row{
+  background:#2a2e38; border-color:rgba(255,255,255,.09)}
+.theme-t40 .vc-form input,.theme-t40 .vc-form textarea{
+  background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); color:#f5f1e8}
+.theme-t40 .vc-apt-date,.theme-t40 .vc-apt-slot{background:rgba(255,255,255,.06)}
+.theme-t40 .vc-quote{background:#2a2e38}
+.theme-t40 .hero-frame .vc-cover-bg{background:#2a2e38}
+.theme-t40 .vc-btn{background:#cfb88d; color:#fff}
+.theme-t40 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,17 @@
+/* vCards Go — theme 02 "Coral" (ported from original vcard2.css) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+.theme-t2 {
+  --vc-a: #fb5253; --vc-a2: #fa393a;
+  --vc-bg: #fdeeee; --vc-surface: #ffffff; --vc-text: #3a4151; --vc-muted: #969696;
+  --vc-display: "Outfit", Georgia, serif;
+  background: #fdeeee; color: #3a4151;
+  font-family: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t2 h1, .theme-t2 h2, .theme-t2 h3 { font-family: "Outfit", Georgia, serif; }
+.theme-t2 .vc-service,.theme-t2 .vc-product,.theme-t2 .vc-action,.theme-t2 .vc-facts div,.theme-t2 .vc-contact-row{
+  background:#ffffff}
+.theme-t2 .vc-quote{background:#ffffff}
+.theme-t2 .vc-heading{color:#fb5253}
+.theme-t2 .vc-btn{background:#fb5253; color:#fff}
+.theme-t2 .vc-btn:hover{filter:brightness(1.08)}
+}

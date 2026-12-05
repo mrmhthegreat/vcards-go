@@ -1,0 +1,22 @@
+/* vCards Go — theme 11 "Portfolio" (ported from original vcard11.css) */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Karla:wght@400;500;600;700;800&display=swap');
+.theme-t11 {
+  --vc-a: #8a6d3b; --vc-a2: #b39055;
+  --vc-bg: #f7f6f2; --vc-surface: #ffffff; --vc-text: #1c1c1c; --vc-muted: #6f6f6f;
+  --vc-display: "Marcellus", Georgia, serif;
+  background: #f7f6f2; color: #1c1c1c;
+  font-family: "Karla", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t11 h1, .theme-t11 h2, .theme-t11 h3 { font-family: "Marcellus", Georgia, serif; }
+.theme-t11 .vc-service,.theme-t11 .vc-product,.theme-t11 .vc-action,.theme-t11 .vc-facts div,.theme-t11 .vc-contact-row{
+  background:#ffffff}
+.theme-t11 .vc-quote{background:#ffffff}
+.theme-t11 .vc-heading{color:#8a6d3b}
+.theme-t11 .vc-id h1{font-family:"Marcellus",Georgia,serif;font-size:2.2rem;letter-spacing:0}
+.theme-t11 .vc-occupation{font-family:"Marcellus",Georgia,serif}
+.theme-t11 .vc-btn{border-radius:0px}
+.theme-t11 .vc-gallery img,.theme-t11 .vc-gcell{border-radius:0px}
+.theme-t11 .hero-frame .vc-cover-bg{background:#ffffff}
+.theme-t11 .vc-btn{background:#8a6d3b; color:#fff}
+.theme-t11 .vc-btn:hover{filter:brightness(1.08)}
+}

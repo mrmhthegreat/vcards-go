@@ -1,0 +1,26 @@
+{{define "content"}}
+<div class="page-head"><h1>WhatsApp stores</h1></div>
+<div class="card">
+  {{if .Data.Rows}}
+  <table class="table">
+    <thead><tr><th>Store</th><th>Address</th><th>WhatsApp</th><th>Products</th><th>Orders</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data.Rows}}
+    <tr>
+      <td><b>{{.Store.StoreName}}</b></td>
+      <td><a href="/store/{{.Store.URLAlias}}" target="_blank" rel="noopener">/store/{{.Store.URLAlias}}</a></td>
+      <td>+{{.Store.WhatsAppNo}}</td>
+      <td>{{.Products}}</td>
+      <td>{{.Orders}}</td>
+      <td>{{if .Store.Status}}<span class="badge badge-success">live</span>{{else}}<span class="badge badge-muted">hidden</span>{{end}}</td>
+      <td><form method="post" action="/admin/stores/{{.Store.ID}}/toggle">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm" type="submit">{{if .Store.Status}}Hide{{else}}Publish{{end}}</button>
+      </form></td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="muted">No stores created yet.</p>{{end}}
+</div>
+{{end}}

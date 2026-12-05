@@ -1,0 +1,53 @@
+{{define "content"}}
+{{with .Data}}
+<section class="page-head">
+  <div class="container">
+    <h1>{{$.Tr "home.pricing.title"}}</h1>
+    <p class="muted">{{$.Tr "home.pricing.subtitle"}}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container">
+    <div class="grid-3 pricing-grid">
+      {{range .Plans}}
+      {{$current := eq .ID $.Data.CurrentPlanID}}
+      <div class="price-card {{if eq .Name "Pro"}}featured{{end}}">
+        {{if eq .Name "Pro"}}<span class="price-tag">{{$.Tr "pricing.most_popular"}}</span>{{end}}
+        <h3>{{.Name}}</h3>
+        <div class="price">
+          {{if .Currency}}{{.Currency.CurrencyIcon}}{{end}}{{printf "%.2f" .Price}}
+          <small>{{if eq .Frequency 2}}{{$.Tr "pricing.per_year"}}{{else}}{{$.Tr "pricing.per_month"}}{{end}}</small>
+        </div>
+        <p class="muted">{{.Description}}</p>
+        <ul class="price-list">
+          {{if eq .NoOfVCards -1}}<li>{{$.Tr "pricing.unlimited"}}</li>{{else}}<li>{{$.Tr "pricing.cards_limit" "count" (printf "%d" .NoOfVCards)}}</li>{{end}}
+          {{if .Feature}}
+          {{if .Feature.ProductsServices}}<li>Services &amp; products section</li>{{end}}
+          {{if .Feature.Testimonials}}<li>Testimonials</li>{{end}}
+          {{if .Feature.SocialLinks}}<li>Social links</li>{{end}}
+          {{if .Feature.EnquiryForm}}<li>Enquiry form</li>{{end}}
+          {{if .Feature.Gallery}}<li>Image gallery</li>{{end}}
+          {{if .Feature.Blog}}<li>Card blog</li>{{end}}
+          {{if .Feature.Analytics}}<li>Analytics</li>{{end}}
+          {{if .Feature.PasswordProtect}}<li>Password protection</li>{{end}}
+          {{if .Feature.CustomCSS}}<li>Custom CSS</li>{{end}}
+          {{if .Feature.CustomJS}}<li>Custom JS</li>{{end}}
+          {{if .Feature.HideBranding}}<li>Hide branding</li>{{end}}
+          {{end}}
+        </ul>
+        {{if $current}}
+          <span class="btn btn-outline btn-block">{{$.Tr "pricing.current"}}</span>
+        {{else if $.User}}
+          <a href="/dashboard/subscription/checkout/{{.ID}}?gateway=stripe" class="btn {{if eq .Name "Pro"}}btn-primary{{else}}btn-outline{{end}} btn-block">{{$.Tr "pricing.choose"}}</a>
+        {{else}}
+          <a href="/register" class="btn {{if eq .Name "Pro"}}btn-primary{{else}}btn-outline{{end}} btn-block">{{$.Tr "pricing.choose"}}</a>
+        {{end}}
+        {{if eq .Price 0.0}}<span class="price-note">{{$.Tr "pricing.free_forever"}}</span>{{end}}
+      </div>
+      {{end}}
+    </div>
+    <p class="pricing-note muted">Payments are processed by Stripe and Razorpay. Manual bank transfer is available on request.</p>
+  </div>
+</section>
+{{end}}
+{{end}}

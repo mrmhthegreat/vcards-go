@@ -1,0 +1,34 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <div><h1>Overview</h1><p class="page-sub">Platform health at a glance.</p></div>
+  <a class="btn btn-outline" href="/admin/settings">{{template "ico-settings"}} Settings</a>
+</div>
+<div class="stat-grid">
+  <div class="stat-card"><span class="stat-icon">{{template "ico-users"}}</span><span class="stat-label">Users</span><span class="stat-value">{{.Users}}</span></div>
+  <div class="stat-card"><span class="stat-icon violet">{{template "ico-cards"}}</span><span class="stat-label">vCards</span><span class="stat-value">{{.Cards}}</span></div>
+  <div class="stat-card"><span class="stat-icon green">{{template "ico-bolt"}}</span><span class="stat-label">Active subscriptions</span><span class="stat-value">{{.ActiveSubs}}</span></div>
+  <div class="stat-card"><span class="stat-icon sky">{{template "ico-eye"}}</span><span class="stat-label">Card views</span><span class="stat-value">{{.Views}}</span></div>
+  <div class="stat-card"><span class="stat-icon amber">{{template "ico-mail"}}</span><span class="stat-label">Enquiries</span><span class="stat-value">{{.Enquiries}}</span></div>
+  <div class="stat-card"><span class="stat-icon rose">{{template "ico-dollar"}}</span><span class="stat-label">Revenue</span><span class="stat-value">${{printf "%.2f" .Revenue}}</span></div>
+</div>
+<div class="quick-grid">
+  <a class="quick" href="/admin/users"><span class="stat-icon">{{template "ico-users"}}</span><div><b>Manage users</b><span>Accounts, roles, status</span></div></a>
+  <a class="quick" href="/admin/plans"><span class="stat-icon green">{{template "ico-tag"}}</span><div><b>Plans &amp; pricing</b><span>Features and limits</span></div></a>
+  <a class="quick" href="/admin/transactions"><span class="stat-icon rose">{{template "ico-receipt"}}</span><div><b>Transactions</b><span>Payments and approvals</span></div></a>
+  <a class="quick" href="/admin/cms/sliders"><span class="stat-icon amber">{{template "ico-layout"}}</span><div><b>Site content</b><span>Landing page &amp; blog</span></div></a>
+</div>
+<div class="grid-2">
+  <div class="card form-card">
+    <div class="panel-head"><h2>Newest users</h2><a class="text-link small" href="/admin/users">View all</a></div>
+    {{range .RecentUsers}}<div class="list-item"><div class="user-cell"><span class="avatar">{{initial .FirstName}}</span><div><b>{{.FullName}}</b><span class="muted small">{{.Email}}</span></div></div><span class="muted small">{{.CreatedAt.Format "Jan 2"}}</span></div>
+    {{else}}<p class="muted">No users yet.</p>{{end}}
+  </div>
+  <div class="card form-card">
+    <div class="panel-head"><h2>Newest vCards</h2><a class="text-link small" href="/admin/cards">View all</a></div>
+    {{range .RecentCards}}<div class="list-item"><div><b>{{.Name}}</b><p class="muted">/{{.URLAlias}}</p></div><span class="muted small">{{.CreatedAt.Format "Jan 2"}}</span></div>
+    {{else}}<p class="muted">No cards yet.</p>{{end}}
+  </div>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,26 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+<div class="grid-2">
+  <form class="card form-card" method="post" action="/dashboard/cards/{{.Data.Card.ID}}/services">
+    <input type="hidden" name="_token" value="{{.CSRF}}">
+    <h2>Add service</h2>
+    <label>Name *<input type="text" name="name" required></label>
+    <label>Description<textarea name="description" rows="3"></textarea></label>
+    <label>Service URL<input type="url" name="service_url" placeholder="https://"></label>
+    <button class="btn btn-primary" type="submit">{{.Tr "common.add"}}</button>
+  </form>
+  <div class="card form-card">
+    <h2>Your services ({{len .Data.Items}})</h2>
+    {{range .Data.Items}}
+    <div class="list-item">
+      <div><strong>{{.Name}}</strong><p class="muted">{{truncate .Description 120}}</p></div>
+      <form method="post" action="/dashboard/cards/{{$.Data.Card.ID}}/services/{{.ID}}/delete" class="inline-form" data-confirm="Delete?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">{{$.Tr "card.delete"}}</button>
+      </form>
+    </div>
+    {{else}}<p class="muted">No services yet.</p>{{end}}
+  </div>
+</div>
+{{end}}

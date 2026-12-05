@@ -1,0 +1,348 @@
+{{- $sl := socialOf $.V.SocialLink -}}
+<!DOCTYPE html>
+<html lang="{{repl "_" "-" $.LangSession}}" dir="{{if isRTL $.LangSession}}rtl{{else}}ltr{{end}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="csrf-token" content="{{$.CSRF}}">
+<title>{{if and $.Feat.SEO $.V.HomeTitle}}{{$.V.HomeTitle}}{{if $.V.SiteTitle}} | {{$.V.SiteTitle}}{{end}}{{else}}{{$.V.Name}} | {{$.AppName}}{{end}}</title>
+<meta name="description" content="{{if and $.Feat.SEO $.V.MetaDescription}}{{$.V.MetaDescription}}{{else}}{{striptags $.V.Description}}{{end}}">
+{{if and $.Feat.SEO $.V.MetaKeyword}}<meta name="keywords" content="{{$.V.MetaKeyword}}">{{end}}
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{$.V.Name}}{{if $.V.Occupation}} · {{$.V.Occupation}}{{end}}">
+<meta property="og:description" content="{{striptags $.V.Description}}">
+<meta property="og:image" content="{{if or (eq $.V.CoverType 1) (eq $.V.CoverType 2)}}{{$.V.ProfileUrl}}{{else}}{{$.V.CoverUrl}}{{end}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+{{with $.VcardFavicon}}<link rel="icon" href="{{.}}">{{end}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap">
+{{if and $.Feat.CustomFonts $.V.FontFamily}}<link rel="stylesheet" href="https://fonts.googleapis.com/css?family={{$.V.FontFamily}}">{{end}}
+<link rel="stylesheet" href="/assets/css/studio.css">
+<style id="sv-theme">
+:root{
+{{- /* builder brand colour; #6366f1 is the builder default, so it means "not customised" */ -}}
+{{if and $.V.PrimaryColor (ne $.V.PrimaryColor "#6366f1")}}--u-accent:{{$.V.PrimaryColor}};{{end}}
+{{with $.Dynamic}}
+{{if and .PrimaryColor (ne .PrimaryColor "#358ef4")}}--u-accent:{{.PrimaryColor}};{{end}}
+{{if .BackColor}}--u-bg:{{.BackColor}};{{end}}
+{{if .BackSecondsColor}}--u-surface:{{.BackSecondsColor}};{{end}}
+{{if .TextLabelColor}}--u-ink:{{.TextLabelColor}};{{end}}
+{{if .TextDescriptionColor}}--u-muted:{{.TextDescriptionColor}};{{end}}
+{{if .ButtonTextColor}}--u-on-accent:{{.ButtonTextColor}};{{end}}
+{{end}}
+{{if and $.Feat.CustomFonts $.V.FontFamily}}--u-font:"{{$.V.FontFamily}}",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;{{end}}
+}
+</style>
+{{if $.Feat.AdvancedCustomCss}}{{if $.V.CustomCss}}<style>{{raw $.V.CustomCss}}</style>{{end}}{{end}}
+{{if $.V.GoogleAnalytics}}{{raw $.V.GoogleAnalytics}}{{end}}
+</head>
+<body class="sv" data-variant="{{template "studio-variant"}}" data-appt="{{if and $.Feat.Appointments (or (not $.MSExists) (eq $.MS.Appointments "1"))}}1{{end}}">
+{{template "card-studio-icons"}}
+<main class="sv-wrap">
+<article class="sv-card">
+
+  <header class="sv-hero{{if eq $.V.CoverType 2}} sv-hero--nocover{{end}}">
+    <div class="sv-cover" aria-hidden="true">
+      {{if eq $.V.CoverType 0}}
+        {{if $.V.CoverUrl}}<img src="{{$.V.CoverUrl}}" alt="" loading="eager" decoding="async">{{end}}
+      {{else if eq $.V.CoverType 1}}
+        {{if $.V.CoverUrl}}<video src="{{$.V.CoverUrl}}" autoplay muted loop playsinline preload="metadata"></video>{{end}}
+      {{end}}
+    </div>
+
+    <div class="sv-top">
+      {{if and (eq $.V.LanguageEnable 1) (gt (len $.Languages) 1)}}
+      <details class="sv-lang">
+        <summary aria-label="Language">{{template "sv-i-globe"}}<span>{{upper $.V.DefaultLangISO}}</span></summary>
+        <ul>
+          {{range $.Languages}}
+          <li><a href="/language/{{.IsoCode}}/{{$.V.UrlAlias}}"{{if eq $.V.DefaultLangISO .IsoCode}} aria-current="true"{{end}}>{{.Name}}</a></li>
+          {{end}}
+        </ul>
+      </details>
+      {{end}}
+    </div>
+
+    <div class="sv-id">
+      <div class="sv-avatar">
+        {{if $.V.ProfileUrl}}<img src="{{$.V.ProfileUrl}}" alt="{{$.V.Name}}" width="120" height="120" decoding="async">{{else}}<span>{{initials $.V.Name}}</span>{{end}}
+      </div>
+      <h1 class="sv-name">{{$.V.Name}}{{if eq $.V.IsVerified 1}} <span class="sv-verified-wrap" title="Verified">{{template "sv-i-verified"}}</span>{{end}}</h1>
+      {{if or $.V.Occupation $.V.Company}}
+      <p class="sv-role">{{$.V.Occupation}}{{if and $.V.Occupation $.V.Company}} · {{end}}{{$.V.Company}}</p>
+      {{end}}
+      {{if $.V.Location}}<p class="sv-loc">{{template "sv-i-pin"}}<span>{{$.V.Location}}</span></p>{{end}}
+      {{if and (eq $.V.CoverType 2) $.V.YoutubeLink}}<a class="sv-pill" href="{{$.V.YoutubeLink}}" target="_blank" rel="noopener">{{template "sv-i-play"}} Video</a>{{end}}
+    </div>
+  </header>
+
+  <div class="sv-body">
+
+    <div class="sv-cta">
+      <a class="sv-btn sv-btn--primary" href="{{$.R.AddContact}}">{{template "sv-i-adduser"}}<span>{{t "messages.studio.save_contact"}}</span></a>
+      <button class="sv-btn sv-btn--icon" type="button" data-sv-share data-title="{{$.V.Name}}" data-url="{{$.CardURLFull}}" aria-label="{{t "messages.studio.share"}}">{{template "sv-i-share"}}</button>
+      {{if eq $.V.ShowQrCode 1}}<button class="sv-btn sv-btn--icon" type="button" data-sv-qr aria-label="{{t "messages.vcard.qr_code"}}">{{template "sv-i-qr"}}</button>{{end}}
+    </div>
+
+    {{if or $.V.Phone $.V.Email $sl.WhatsApp $.V.LocationUrl $sl.Website}}
+    <nav class="sv-quick" aria-label="Quick actions">
+      {{if $.V.Phone}}<a href="tel:{{if $.V.RegionCode}}+{{$.V.RegionCode}}{{end}}{{$.V.Phone}}">{{template "sv-i-phone"}}<span>{{t "messages.studio.call"}}</span></a>{{end}}
+      {{if $.V.Email}}<a href="mailto:{{$.V.Email}}">{{template "sv-i-mail"}}<span>{{t "messages.studio.email"}}</span></a>{{end}}
+      {{if $sl.WhatsApp}}<a href="{{waURL $sl.WhatsApp}}" target="_blank" rel="noopener">{{template "sv-b-whatsapp"}}<span>{{t "messages.studio.whatsapp"}}</span></a>{{end}}
+      {{if $.V.LocationUrl}}<a href="{{$.V.LocationUrl}}" target="_blank" rel="noopener">{{template "sv-i-pin"}}<span>{{t "messages.studio.directions"}}</span></a>{{end}}
+      {{if $sl.Website}}<a href="{{socialURL $sl.Website}}" target="_blank" rel="noopener">{{template "sv-i-globe"}}<span>{{t "messages.studio.website"}}</span></a>{{end}}
+    </nav>
+    {{end}}
+
+    {{if $.V.Description}}<div class="sv-about">{{raw $.V.Description}}</div>{{end}}
+
+    {{if and $.Feat.SocialLinks (or $sl.Facebook $sl.Twitter $sl.Instagram $sl.LinkedIn $sl.Youtube $sl.Pinterest $sl.Reddit $sl.Tumblr)}}
+    <ul class="sv-social" aria-label="{{t "messages.vcard.social_links"}}">
+      {{with $sl.Facebook}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="Facebook">{{template "sv-b-facebook"}}</a></li>{{end}}
+      {{with $sl.Twitter}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="X">{{template "sv-b-twitter"}}</a></li>{{end}}
+      {{with $sl.Instagram}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="Instagram">{{template "sv-b-instagram"}}</a></li>{{end}}
+      {{with $sl.LinkedIn}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="LinkedIn">{{template "sv-b-linkedin"}}</a></li>{{end}}
+      {{with $sl.Youtube}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="YouTube">{{template "sv-b-youtube"}}</a></li>{{end}}
+      {{with $sl.Pinterest}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="Pinterest">{{template "sv-b-pinterest"}}</a></li>{{end}}
+      {{with $sl.Reddit}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="Reddit">{{template "sv-b-reddit"}}</a></li>{{end}}
+      {{with $sl.Tumblr}}<li><a href="{{socialURL .}}" target="_blank" rel="noopener" aria-label="Tumblr">{{template "sv-b-tumblr"}}</a></li>{{end}}
+    </ul>
+    {{end}}
+
+    {{if and $.Banner (or (not $.MSExists) (eq $.MS.Banner "1"))}}
+    <a class="sv-banner" href="{{$.Banner.URL}}" target="_blank" rel="noopener">
+      <span class="sv-banner-k">{{t "messages.studio.featured"}}</span>
+      <strong>{{$.Banner.Title}}</strong>
+      <span>{{$.Banner.Description}}</span>
+      {{if $.Banner.BannerButton}}<em>{{$.Banner.BannerButton}} {{template "sv-i-arrow"}}</em>{{end}}
+    </a>
+    {{end}}
+
+    {{if or (not $.MSExists) (eq $.MS.ContactList "1")}}
+    {{if or $.V.Phone $.V.Email $.V.AlternativePhone $.V.AlternativeEmail $.V.Dob $.V.Location}}
+    <section class="sv-sec" id="info">
+      <h2 class="sv-h">{{t "messages.vcard.contact"}}</h2>
+      <ul class="sv-list">
+        {{if $.V.Phone}}<li><a href="tel:{{if $.V.RegionCode}}+{{$.V.RegionCode}}{{end}}{{$.V.Phone}}"><i>{{template "sv-i-phone"}}</i><span><small>{{t "messages.common.phone"}}</small>{{if $.V.RegionCode}}+{{$.V.RegionCode}} {{end}}{{$.V.Phone}}</span></a></li>{{end}}
+        {{if $.V.AlternativePhone}}<li><a href="tel:{{if $.V.AlternativeRegionCode}}+{{$.V.AlternativeRegionCode}}{{end}}{{$.V.AlternativePhone}}"><i>{{template "sv-i-phone"}}</i><span><small>{{t "messages.vcard.alternative_phone"}}</small>{{if $.V.AlternativeRegionCode}}+{{$.V.AlternativeRegionCode}} {{end}}{{$.V.AlternativePhone}}</span></a></li>{{end}}
+        {{if $.V.Email}}<li><a href="mailto:{{$.V.Email}}"><i>{{template "sv-i-mail"}}</i><span><small>{{t "messages.vcard.email_address"}}</small>{{$.V.Email}}</span></a></li>{{end}}
+        {{if $.V.AlternativeEmail}}<li><a href="mailto:{{$.V.AlternativeEmail}}"><i>{{template "sv-i-mail"}}</i><span><small>{{t "messages.vcard.alternate_email"}}</small>{{$.V.AlternativeEmail}}</span></a></li>{{end}}
+        {{if $.V.Dob}}<li><div><i>{{template "sv-i-calendar"}}</i><span><small>{{t "messages.vcard.date_of_birth"}}</small>{{$.V.Dob}}</span></div></li>{{end}}
+        {{if $.V.Location}}{{if $.V.LocationUrl}}<li><a href="{{$.V.LocationUrl}}" target="_blank" rel="noopener"><i>{{template "sv-i-pin"}}</i><span><small>{{t "messages.vcard.location"}}</small>{{$.V.Location}}</span></a></li>{{else}}<li><div><i>{{template "sv-i-pin"}}</i><span><small>{{t "messages.vcard.location"}}</small>{{$.V.Location}}</span></div></li>{{end}}{{end}}
+      </ul>
+    </section>
+    {{end}}
+    {{end}}
+
+    {{if $.CustomLinks}}
+    <section class="sv-sec" id="links">
+      <ul class="sv-links">
+        {{range $.CustomLinks}}
+        <li><a href="{{socialURL .Link}}"{{if eq .OpenNewTab 1}} target="_blank" rel="noopener"{{end}}{{if .ButtonColor}} style="--c:{{.ButtonColor}}"{{end}}>{{template "sv-i-link"}}<span>{{.LinkName}}</span>{{template "sv-i-chev"}}</a></li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and $.Feat.Services (or (not $.MSExists) (eq $.MS.Services "1")) $.V.Services}}
+    <section class="sv-sec" id="services">
+      <h2 class="sv-h">{{t "messages.vcard.our_service"}}</h2>
+      <ul class="sv-cards">
+        {{range $.V.Services}}
+        <li class="sv-svc">
+          {{if .ServiceIcon}}<img src="{{.ServiceIcon}}" alt="" loading="lazy" width="56" height="56">{{else}}<i class="sv-svc-ph">{{template "sv-i-star"}}</i>{{end}}
+          <div>
+            <h3>{{if .ServiceUrl}}<a href="{{.ServiceUrl}}" target="_blank" rel="noopener">{{.Name}}</a>{{else}}{{.Name}}{{end}}</h3>
+            {{if .Description}}<p>{{.Description}}</p>{{end}}
+          </div>
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and $.Feat.Products (or (not $.MSExists) (eq $.MS.Products "1")) $.V.Products}}
+    <section class="sv-sec" id="products">
+      <div class="sv-sec-head"><h2 class="sv-h">{{t "messages.vcard.products"}}</h2>{{if $.ProductURL}}<a class="sv-more" href="{{$.ProductURL}}">{{t "messages.studio.view_all"}} {{template "sv-i-arrow"}}</a>{{end}}</div>
+      <ul class="sv-rail">
+        {{range $.V.Products}}
+        <li class="sv-prod">
+          <a href="{{or .ProductUrl $.ProductURL}}"{{if .ProductUrl}} target="_blank" rel="noopener"{{end}}>
+            <span class="sv-prod-img">{{if .CoverUrl}}<img src="{{.CoverUrl}}" alt="" loading="lazy">{{else}}{{template "sv-i-bag"}}{{end}}</span>
+            <strong>{{.Name}}</strong>
+            <em>{{if .Currency}}{{currencyFmt .Price 2 (or .Currency.CurrencyIcon .Currency.CurrencyCode)}}{{else}}{{currencyFmt .Price 2 $.UserCurrencyIcon}}{{end}}</em>
+          </a>
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and $.Feat.Gallery (or (not $.MSExists) (eq $.MS.Galleries "1")) $.V.Gallery}}
+    <section class="sv-sec" id="gallery">
+      <h2 class="sv-h">{{t "messages.vcard.gallery"}}</h2>
+      <ul class="sv-gal">
+        {{range $.V.Gallery}}
+        {{if eq .Type 0}}<li><a href="{{.GalleryImage}}" data-sv-lb><img src="{{.GalleryImage}}" alt="" loading="lazy"></a></li>
+        {{else if eq .Type 3}}<li><a href="{{.GalleryImage}}" data-sv-lb data-kind="video"><video src="{{.GalleryImage}}#t=0.1" preload="metadata" muted playsinline></video><b>{{template "sv-i-play"}}</b></a></li>
+        {{else if eq .Type 4}}<li class="sv-gal-wide"><div class="sv-audio">{{template "sv-i-music"}}<audio controls preload="none" src="{{.GalleryImage}}"></audio></div></li>
+        {{else}}<li class="sv-gal-wide"><a class="sv-file" href="{{.GalleryImage}}" target="_blank" rel="noopener">{{template "sv-i-file"}}<span>{{if .Ext}}.{{.Ext}} · {{end}}{{t "messages.studio.open_file"}}</span></a></li>
+        {{end}}
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and $.Feat.Testimonials (or (not $.MSExists) (eq $.MS.Testimonials "1")) $.V.Testimonials}}
+    <section class="sv-sec" id="testimonials">
+      <h2 class="sv-h">{{t "messages.vcard.testimonials"}}</h2>
+      <ul class="sv-rail sv-rail--quotes">
+        {{range $.V.Testimonials}}
+        <li class="sv-quote">
+          <i class="sv-quote-mark">{{template "sv-i-quote"}}</i>
+          <p>{{.Description}}</p>
+          <footer>
+            <span class="sv-q-av">{{if .ImageUrl}}<img src="{{.ImageUrl}}" alt="" loading="lazy">{{else}}{{initials .Name}}{{end}}</span>
+            <b>{{.Name}}</b>
+          </footer>
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and $.Feat.Blog (or (not $.MSExists) (eq $.MS.Blogs "1")) $.V.Blogs}}
+    <section class="sv-sec" id="blogs">
+      <h2 class="sv-h">{{t "messages.vcard.blogs"}}</h2>
+      <ul class="sv-cards">
+        {{range $.V.Blogs}}
+        <li class="sv-blog">
+          <a href="{{or .BlogURL "#"}}">
+            {{if .BlogIcon}}<img src="{{.BlogIcon}}" alt="" loading="lazy" width="72" height="72">{{end}}
+            <div><h3>{{.Title}}</h3>{{if .ShortDesc}}<p>{{.ShortDesc}}</p>{{end}}{{if .CreatedAt}}<small>{{.CreatedAt}}</small>{{end}}</div>
+          </a>
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and (or (not $.MSExists) (eq $.MS.BusinessHours "1")) $.BDT}}
+    <section class="sv-sec" id="hours">
+      <h2 class="sv-h">{{t "messages.vcard.business_hours"}}</h2>
+      <ul class="sv-hours">
+        {{range $.BDT}}
+        <li{{if eq (dow .Key) $.TodayWeek}} class="is-today"{{end}}>
+          <span>{{t (sprint "messages.business.%s" (dow .Key))}}{{if eq (dow .Key) $.TodayWeek}} <b>{{t "messages.common.today"}}</b>{{end}}</span>
+          <span>{{or .Time (t "messages.common.closed")}}</span>
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if and $.Feat.Appointments (or (not $.MSExists) (eq $.MS.Appointments "1"))}}
+    <section class="sv-sec" id="appointments" data-sv-appt data-base="/{{$.V.UrlAlias}}/appointments" hidden>
+      <h2 class="sv-h">{{t "messages.vcard.appointments"}}</h2>
+      <p class="sv-step">{{t "messages.studio.pick_date"}}</p>
+      <div class="sv-dates" data-dates></div>
+      <p class="sv-step" data-slots-label hidden>{{t "messages.studio.pick_time"}}</p>
+      <div class="sv-slots" data-slots></div>
+      <p class="sv-empty" data-noslots hidden>{{t "messages.studio.no_slots"}}</p>
+      <form class="sv-form" method="post" action="/{{$.V.UrlAlias}}/appointments" data-appt-form hidden>
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <input type="hidden" name="date" data-f-date>
+        <input type="hidden" name="from_time" data-f-from>
+        <input type="hidden" name="to_time" data-f-to>
+        <p class="sv-picked" data-picked></p>
+        <input type="text" name="name" required maxlength="120" placeholder="{{t "messages.studio.your_name"}}" autocomplete="name">
+        <input type="email" name="email" required maxlength="190" placeholder="{{t "messages.studio.your_email"}}" autocomplete="email">
+        <input type="tel" name="phone" maxlength="40" placeholder="{{t "messages.studio.your_phone"}}" autocomplete="tel">
+        <textarea name="notes" rows="2" maxlength="500" placeholder="{{t "messages.studio.notes"}}"></textarea>
+        <button class="sv-btn sv-btn--primary" type="submit">{{template "sv-i-calendar"}}<span>{{t "messages.vcard.book_now"}}</span></button>
+      </form>
+    </section>
+    {{end}}
+
+    {{if and (or (not $.MSExists) (eq $.MS.Map "1")) (or $.V.LocationEmbedTag $.V.LocationUrl)}}
+    {{if $.V.LocationEmbedTag}}
+    <section class="sv-sec" id="map">
+      <h2 class="sv-h">{{t "messages.vcard.map"}}</h2>
+      <div class="sv-map">{{raw $.V.LocationEmbedTag}}</div>
+    </section>
+    {{end}}
+    {{end}}
+
+    {{if and $.Feat.Iframes (or (not $.MSExists) (eq $.MS.Iframe "1")) $.Iframes}}
+    <section class="sv-sec" id="embeds">
+      {{range $.Iframes}}<div class="sv-embed"><iframe src="{{.Url}}" loading="lazy" allowfullscreen referrerpolicy="no-referrer"></iframe></div>{{end}}
+    </section>
+    {{end}}
+
+    {{if and (or (not $.MSExists) (eq $.MS.PaymentLink "1")) $.PaymentLinks}}
+    <section class="sv-sec" id="pay">
+      <h2 class="sv-h">{{t "messages.studio.pay"}}</h2>
+      <ul class="sv-links">
+        {{range $.PaymentLinks}}
+        <li>{{if .IsImageType}}<div class="sv-payimg"><img src="{{.LinkURL}}" alt="{{.Label}}" loading="lazy"><b>{{.Label}}</b></div>{{else}}<a href="{{.LinkURL}}" target="_blank" rel="noopener">{{if .IconURL}}<img class="sv-payico" src="{{.IconURL}}" alt="">{{else}}{{template "sv-i-link"}}{{end}}<span>{{.Label}}</span>{{template "sv-i-chev"}}</a>{{end}}</li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+
+    {{if eq $.V.EnableEnquiryForm 1}}
+    <section class="sv-sec" id="contact">
+      <h2 class="sv-h">{{t "messages.studio.get_in_touch"}}</h2>
+      <form class="sv-form" method="post" action="/{{$.V.UrlAlias}}/enquiry">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <input type="text" name="name" required maxlength="120" placeholder="{{t "messages.studio.your_name"}}" autocomplete="name">
+        <input type="email" name="email" required maxlength="190" placeholder="{{t "messages.studio.your_email"}}" autocomplete="email">
+        <input type="tel" name="phone" maxlength="40" placeholder="{{t "messages.studio.your_phone"}}" autocomplete="tel">
+        <textarea name="message" rows="4" required maxlength="2000" placeholder="{{t "messages.studio.your_message"}}"></textarea>
+        <button class="sv-btn sv-btn--primary" type="submit">{{template "sv-i-send"}}<span>{{t "messages.studio.send"}}</span></button>
+      </form>
+    </section>
+    {{end}}
+
+    <footer class="sv-foot">
+      {{if or (not $.Feat.Advanced) (and $.Feat.Advanced.HideBranding (eq $.V.Branding 0))}}
+        {{if $.V.MadeBy}}<a{{if $.V.MadeByUrl}} href="{{$.V.MadeByUrl}}" target="_blank" rel="noopener"{{end}}>{{t "messages.made_by"}} {{$.V.MadeBy}}</a>
+        {{else}}<span>{{t "messages.made_by"}} {{$.Setting.AppName}}</span>{{end}}
+      {{end}}
+    </footer>
+  </div>
+</article>
+</main>
+
+{{if ne $.V.HideStickybar 1}}
+<div class="sv-sticky" data-sv-sticky>
+  <a class="sv-btn sv-btn--primary" href="{{$.R.AddContact}}">{{template "sv-i-adduser"}}<span>{{t "messages.studio.save_contact"}}</span></a>
+  <button class="sv-btn sv-btn--icon" type="button" data-sv-share data-title="{{$.V.Name}}" data-url="{{$.CardURLFull}}" aria-label="{{t "messages.studio.share"}}">{{template "sv-i-share"}}</button>
+</div>
+{{end}}
+
+{{if eq $.V.ShowQrCode 1}}
+<div class="sv-modal" id="sv-qr" role="dialog" aria-modal="true" aria-label="{{t "messages.vcard.qr_code"}}" hidden>
+  <div class="sv-sheet">
+    <button class="sv-x" type="button" data-sv-close aria-label="{{t "messages.studio.close"}}">{{template "sv-i-x"}}</button>
+    <h3>{{$.V.Name}}</h3>
+    <p>{{t "messages.vcard.scan_to_contact"}}</p>
+    <img class="sv-qr-img" src="/{{$.V.UrlAlias}}/qr.png" alt="QR" width="240" height="240" loading="lazy">
+    {{if $.V.EnableDownloadQrCode}}<a class="sv-btn sv-btn--primary" href="/{{$.V.UrlAlias}}/qr.png?download=1" download>{{template "sv-i-download"}}<span>{{t "messages.common.download"}}</span></a>{{end}}
+  </div>
+</div>
+{{end}}
+
+<div class="sv-modal sv-modal--lb" id="sv-lb" role="dialog" aria-modal="true" hidden>
+  <button class="sv-x" type="button" data-sv-close aria-label="{{t "messages.studio.close"}}">{{template "sv-i-x"}}</button>
+  <div class="sv-lb-stage" data-lb-stage></div>
+</div>
+
+<div class="sv-toast" id="sv-copied" role="status" hidden>{{t "messages.studio.link_copied"}}</div>
+
+<script src="/assets/js/studio.js" defer></script>
+{{if $.Feat.AdvancedCustomJs}}{{if $.V.CustomJs}}<script>{{raw $.V.CustomJs}}</script>{{end}}{{end}}
+</body>
+</html>

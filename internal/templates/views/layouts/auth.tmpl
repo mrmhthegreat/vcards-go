@@ -1,0 +1,29 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}" dir="{{if or (eq .Lang "ar") (eq .Lang "fa")}}rtl{{else}}ltr{{end}}">
+<head>
+{{template "head_common" .}}
+<title>{{.Title}} · {{.AppName}}</title>
+</head>
+<body class="auth-body">
+<aside class="auth-side">
+  <a class="brand light" href="/"><span class="brand-mark" style="background:rgba(255,255,255,.2);box-shadow:none">v</span> {{.AppName}}</a>
+  <div>
+    <h2>Your professional identity, one tap away.</h2>
+    <ul class="auth-points">
+      <li>{{template "ico-check"}}<span>Beautiful card templates, ready in minutes</span></li>
+      <li>{{template "ico-check"}}<span>Share with a link, QR code or NFC tap</span></li>
+      <li>{{template "ico-check"}}<span>Track views, enquiries and appointments</span></li>
+    </ul>
+  </div>
+  <div class="auth-foot">© {{.Year}} {{.AppName}}</div>
+</aside>
+<main class="auth-main">
+  <div class="auth-wrap">
+    <a class="brand auth-brand" href="/"><span class="brand-mark">v</span> {{.AppName}}</a>
+    {{template "flash" .}}
+    {{block "content" .}}{{end}}
+  </div>
+</main>
+<script src="/assets/js/vcards-ui.js"></script>
+</body>
+</html>{{end}}

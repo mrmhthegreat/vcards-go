@@ -1,0 +1,41 @@
+{{define "content"}}
+{{with .Data}}
+<div class="page-actions">
+  <h1>Plans</h1>
+  <a class="btn btn-primary" href="/admin/plans/create">New plan</a>
+</div>
+<div class="card-table-wrap card">
+<table class="table">
+  <thead><tr><th>Name</th><th>Cards</th><th>Price</th><th>Frequency</th><th>Default</th><th>Status</th><th>Features</th><th>Actions</th></tr></thead>
+  <tbody>
+  {{range .Plans}}
+  <tr>
+    <td><strong>{{.Name}}</strong><div class="muted">{{truncate .Description 30}}</div></td>
+    <td>{{if eq .NoOfVCards -1}}Unlimited{{else}}{{.NoOfVCards}}{{end}}</td>
+    <td>{{if .Currency}}{{.Currency.CurrencyIcon}}{{end}}{{printf "%.2f" .Price}}</td>
+    <td>{{if eq .Frequency 2}}Yearly{{else}}Monthly{{end}}</td>
+    <td>{{if .IsDefault}}<span class="badge badge-primary">default</span>{{end}}</td>
+    <td>{{if .IsActive}}<span class="badge badge-success">active</span>{{else}}<span class="badge badge-muted">off</span>{{end}}</td>
+    <td class="feature-cells">
+      {{with .Feature}}
+      {{if .ProductsServices}}<span class="chip">services</span>{{end}}
+      {{if .Gallery}}<span class="chip">gallery</span>{{end}}
+      {{if .Blog}}<span class="chip">blog</span>{{end}}
+      {{if .Analytics}}<span class="chip">analytics</span>{{end}}
+      {{if .HideBranding}}<span class="chip">no-branding</span>{{end}}
+      {{end}}
+    </td>
+    <td class="table-actions">
+      <a class="btn btn-sm btn-outline" href="/admin/plans/{{.ID}}/edit">Edit</a>
+      <form method="post" action="/admin/plans/{{.ID}}/delete" class="inline-form" data-confirm="Delete plan?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  {{end}}
+  </tbody>
+</table>
+</div>
+{{end}}
+{{end}}

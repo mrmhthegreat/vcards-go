@@ -1,0 +1,18 @@
+/* vCards Go — theme 41 "Plum Script" (ported from original vcard41.css) */
+@import url('https://fonts.googleapis.com/css2?family=Tangerine&family=Mulish:wght@400;500;600;700;800&display=swap');
+.theme-t41 {
+  --vc-a: #6c367c; --vc-a2: #dcb8a2;
+  --vc-bg: #fcebe9; --vc-surface: #ffffff; --vc-text: #43293f; --vc-muted: #ac5fa2;
+  --vc-display: "Tangerine", Georgia, serif;
+  background: #fcebe9; color: #43293f;
+  font-family: "Mulish", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t41 h1, .theme-t41 h2, .theme-t41 h3 { font-family: "Tangerine", Georgia, serif; }
+.theme-t41 .vc-service,.theme-t41 .vc-product,.theme-t41 .vc-action,.theme-t41 .vc-facts div,.theme-t41 .vc-contact-row{
+  background:#ffffff}
+.theme-t41 .vc-quote{background:#ffffff}
+.theme-t41 .vc-heading{color:#6c367c}
+.theme-t41 .vc-btn{border-radius:999px}
+.theme-t41 .vc-btn{background:#6c367c; color:#fff}
+.theme-t41 .vc-btn:hover{filter:brightness(1.08)}
+}

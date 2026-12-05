@@ -1,0 +1,28 @@
+{{define "content"}}
+{{template "card_header" .}}
+{{template "card_tabs" .}}
+{{with .Data}}
+<div class="grid-2">
+  <div class="card form-card qr-card">
+    <h2>Scan to open</h2>
+    <img class="qr-big" src="/{{.Card.URLAlias}}/qr.png" alt="QR code for {{.Card.Name}}" width="300" height="300">
+    <div class="btn-row">
+      <a class="btn btn-outline" href="/{{.Card.URLAlias}}/qr.png?download=1">Download PNG</a>
+      <a class="btn btn-outline" href="/{{.Card.URLAlias}}/vcf">Download .vcf</a>
+    </div>
+  </div>
+  <div class="card form-card">
+    <h2>Share</h2>
+    <label>Public link<input type="text" readonly value="{{.PublicURL}}" id="copyLink"></label>
+    <button class="btn btn-primary" type="button" data-copy="#copyLink">Copy link</button>
+    <div class="share-row">
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://wa.me/?text={{.PublicURL | urlquery}}">WhatsApp</a>
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://t.me/share/url?url={{.PublicURL | urlquery}}">Telegram</a>
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url={{.PublicURL | urlquery}}">X</a>
+      <a class="btn btn-outline" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url={{.PublicURL | urlquery}}">LinkedIn</a>
+    </div>
+    <p class="muted">Print the QR on paper cards, stickers or shop windows — it always opens the latest version of this card.</p>
+  </div>
+</div>
+{{end}}
+{{end}}

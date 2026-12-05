@@ -1,0 +1,17 @@
+/* vCards Go — theme 01 "Classic Blue" (ported from original vcard1.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t1 {
+  --vc-a: #313bac; --vc-a2: #6777ef;
+  --vc-bg: #e9ecf5; --vc-surface: #ffffff; --vc-text: #232742; --vc-muted: #7a80a6;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #e9ecf5; color: #232742;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t1 h1, .theme-t1 h2, .theme-t1 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t1 .vc-service,.theme-t1 .vc-product,.theme-t1 .vc-action,.theme-t1 .vc-facts div,.theme-t1 .vc-contact-row{
+  background:#ffffff}
+.theme-t1 .vc-quote{background:#ffffff}
+.theme-t1 .vc-heading{color:#313bac}
+.theme-t1 .vc-btn{background:#313bac; color:#fff}
+.theme-t1 .vc-btn:hover{filter:brightness(1.08)}
+}

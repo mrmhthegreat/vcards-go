@@ -1,0 +1,17 @@
+/* vCards Go — theme 31 "Racing" (ported from original vcard31.css) */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap');
+.theme-t31 {
+  --vc-a: #da242b; --vc-a2: #152b63;
+  --vc-bg: #d3d7e1; --vc-surface: #ffffff; --vc-text: #152b63; --vc-muted: #616d85;
+  --vc-display: "Figtree", Georgia, serif;
+  background: #d3d7e1; color: #152b63;
+  font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t31 h1, .theme-t31 h2, .theme-t31 h3 { font-family: "Figtree", Georgia, serif; }
+.theme-t31 .vc-service,.theme-t31 .vc-product,.theme-t31 .vc-action,.theme-t31 .vc-facts div,.theme-t31 .vc-contact-row{
+  background:#ffffff}
+.theme-t31 .vc-quote{background:#ffffff}
+.theme-t31 .vc-heading{color:#da242b}
+.theme-t31 .vc-btn{background:#da242b; color:#fff}
+.theme-t31 .vc-btn:hover{filter:brightness(1.08)}
+}

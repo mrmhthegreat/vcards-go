@@ -1,0 +1,19 @@
+/* vCards Go — theme 17 "Amber Dark" (ported from original vcard17.css) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+.theme-t17 {
+  --vc-a: #f7ae00; --vc-a2: #ffae00;
+  --vc-bg: #232323; --vc-surface: #343434; --vc-text: #ffffff; --vc-muted: #b9b9b9;
+  --vc-display: "Outfit", Georgia, serif;
+  background: #232323; color: #ffffff;
+  font-family: "Outfit", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t17 h1, .theme-t17 h2, .theme-t17 h3 { font-family: "Outfit", Georgia, serif; }
+.theme-t17 .vc-service,.theme-t17 .vc-product,.theme-t17 .vc-action,.theme-t17 .vc-facts div,.theme-t17 .vc-contact-row{
+  background:#343434; border-color:rgba(255,255,255,.09)}
+.theme-t17 .vc-form input,.theme-t17 .vc-form textarea{
+  background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.16); color:#ffffff}
+.theme-t17 .vc-apt-date,.theme-t17 .vc-apt-slot{background:rgba(255,255,255,.06)}
+.theme-t17 .vc-quote{background:#343434}
+.theme-t17 .vc-btn{background:#f7ae00; color:#fff}
+.theme-t17 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,32 @@
+{{define "content"}}
+<div class="page-head">
+  <h1>{{.Tr "nfc.my_orders"}}</h1>
+  <a class="btn btn-primary" href="/nfc">{{.Tr "nfc.order"}}</a>
+</div>
+<div class="card">
+  {{if .Data.Orders}}
+  <table class="table">
+    <thead><tr><th>Card</th><th>{{.Tr "nfc.quantity"}}</th><th>{{.Tr "nfc.total"}}</th><th>Status</th><th>Placed</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data.Orders}}
+    <tr>
+      <td>{{if .Nfc}}{{.Nfc.Name}}{{else}}#{{.NfcID}}{{end}}<br><small class="muted">{{.Name}}</small></td>
+      <td>{{.Quantity}}</td>
+      <td>{{$.Data.Symbol}}{{printf "%.2f" .Amount}}</td>
+      <td><span class="badge {{if eq .OrderStatus 3}}badge-success{{else if eq .OrderStatus 4}}badge-danger{{else}}badge-muted{{end}}">{{NfcStatusLabel .OrderStatus}}</span></td>
+      <td>{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+      <td>
+        {{if eq .OrderStatus 0}}
+        <form method="post" action="/dashboard/nfc/{{.ID}}/cancel" data-confirm="Cancel this order?">
+          <input type="hidden" name="_token" value="{{$.CSRF}}">
+          <button class="btn btn-sm btn-danger" type="submit">Cancel</button>
+        </form>
+        {{end}}
+      </td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="muted">You have not ordered any NFC cards yet.</p>{{end}}
+</div>
+{{end}}

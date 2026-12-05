@@ -1,0 +1,18 @@
+/* vCards Go — theme 21 "Carnival" (ported from original vcard21.css) */
+@import url('https://fonts.googleapis.com/css2?family=Rye&family=Saira:wght@400;500;600;700;800&display=swap');
+.theme-t21 {
+  --vc-a: #6228d7; --vc-a2: #ee2a7b;
+  --vc-bg: #fdf3ea; --vc-surface: #ffffff; --vc-text: #3d2b4f; --vc-muted: #8d7ba0;
+  --vc-display: "Rye", Georgia, serif;
+  background: #fdf3ea; color: #3d2b4f;
+  font-family: "Saira", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t21 h1, .theme-t21 h2, .theme-t21 h3 { font-family: "Rye", Georgia, serif; }
+.theme-t21 .vc-service,.theme-t21 .vc-product,.theme-t21 .vc-action,.theme-t21 .vc-facts div,.theme-t21 .vc-contact-row{
+  background:#ffffff}
+.theme-t21 .vc-quote{background:#ffffff}
+.theme-t21 .vc-heading{color:#6228d7}
+.theme-t21 .vc-btn{border-radius:999px}
+.theme-t21 .vc-btn{background:#6228d7; color:#fff}
+.theme-t21 .vc-btn:hover{filter:brightness(1.08)}
+}

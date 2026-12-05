@@ -1,0 +1,12 @@
+{{define "content"}}
+{{with .Data}}
+<section class="page-head"><div class="container"><h1>{{$.Tr "home.faq.title"}}</h1></div></section>
+<section class="section">
+  <div class="container container-narrow">
+    {{range .FAQs}}
+    <details class="faq-item" open><summary>{{.Question}}</summary><p>{{.Answer}}</p></details>
+    {{end}}
+  </div>
+</section>
+{{end}}
+{{end}}

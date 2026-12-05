@@ -1,0 +1,65 @@
+{{define "content"}}
+<div class="page-head"><h1>{{.Tr "affiliate.title"}}</h1></div>
+{{if not .Data.Enabled}}
+<div class="card"><p class="muted">The affiliate program is currently disabled by the platform.</p></div>
+{{else}}
+<div class="stat-row">
+  <div class="stat-card"><span>{{.Tr "affiliate.earnings"}}</span><b>{{printf "%.2f" .Data.Stats.TotalEarned}}</b></div>
+  <div class="stat-card"><span>{{.Tr "affiliate.balance"}}</span><b>{{printf "%.2f" .Data.Stats.Balance}}</b></div>
+  <div class="stat-card"><span>Pending withdrawals</span><b>{{printf "%.2f" .Data.Stats.Pending}}</b></div>
+  <div class="stat-card"><span>{{.Tr "affiliate.referred"}}</span><b>{{.Data.Stats.Referred}}</b></div>
+</div>
+<div class="grid-2">
+  <div class="card">
+    <h2>{{.Tr "affiliate.link"}}</h2>
+    <p class="muted">Earn {{.Data.Amount}}{{if eq .Data.Kind "percentage"}}%{{end}} of every subscription paid by users you refer.</p>
+    <div class="ref-box">
+      <code id="reflink">{{.Data.ShareURL}}</code>
+      <button class="btn btn-sm" type="button" data-copy="{{.Data.ShareURL}}">Copy</button>
+    </div>
+    <p class="muted">{{.Tr "affiliate.code"}}: <code>{{.Data.Code}}</code></p>
+    <h3>{{.Tr "affiliate.withdraw"}}</h3>
+    <form method="post" action="/dashboard/affiliate/withdraw" class="inline-form">
+      <input type="hidden" name="_token" value="{{.CSRF}}">
+      <div class="form-row-2">
+        <label>{{.Tr "affiliate.amount"}}<input type="number" step="0.01" min="{{.Data.MinWithdraw}}" name="amount" required></label>
+        <button class="btn btn-primary" type="submit" {{if lt .Data.Stats.Balance .Data.MinWithdraw}}disabled{{end}}>Request</button>
+      </div>
+      <small class="muted">Minimum {{printf "%.2f" .Data.MinWithdraw}} · current balance {{printf "%.2f" .Data.Stats.Balance}}</small>
+    </form>
+  </div>
+  <div class="card">
+    <h2>{{.Tr "affiliate.history"}}</h2>
+    {{if .Data.Ledger}}
+    <table class="table">
+      <thead><tr><th>Referred user</th><th>Commission</th><th>When</th></tr></thead>
+      <tbody>
+      {{range .Data.Ledger}}
+      <tr>
+        <td>{{if .Referred}}{{.Referred.FullName}}{{else}}#{{.UserID}}{{end}}</td>
+        <td>+{{printf "%.2f" .Amount}}</td>
+        <td>{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}<p class="muted">{{.Tr "affiliate.no_earnings"}}</p>{{end}}
+    <h3>{{.Tr "affiliate.payouts"}}</h3>
+    {{if .Data.Withdrawals}}
+    <table class="table">
+      <thead><tr><th>Amount</th><th>Status</th><th>When</th></tr></thead>
+      <tbody>
+      {{range .Data.Withdrawals}}
+      <tr>
+        <td>{{printf "%.2f" .Amount}}</td>
+        <td>{{if eq .IsApproved 1}}<span class="badge badge-success">approved</span>{{else if eq .IsApproved 2}}<span class="badge badge-danger">rejected</span>{{else}}<span class="badge badge-muted">pending</span>{{end}}</td>
+        <td>{{.CreatedAt.Format "Jan 2, 2006"}}</td>
+      </tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{else}}<p class="muted">No withdrawal requests yet.</p>{{end}}
+  </div>
+</div>
+{{end}}
+{{end}}

@@ -1,0 +1,24 @@
+{{define "content"}}
+<div class="page-head"><h1>Appointments</h1></div>
+<div class="card">
+  {{if .Data.Booked}}
+  <table class="table">
+    <thead><tr><th>Card</th><th>When</th><th>Visitor</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {{range .Data.Booked}}
+    <tr>
+      <td>{{index $.Data.Cards .VcardID}}</td>
+      <td><b>{{.Date}}</b> <small class="muted">{{.FromTime}}–{{.ToTime}}</small></td>
+      <td>{{.Name}}<br><small class="muted">{{.Email}}</small></td>
+      <td><span class="badge {{if eq .Status 1}}badge-success{{else if eq .Status 2}}badge-danger{{else}}badge-muted{{end}}">{{StatusLabel .Status}}</span></td>
+      <td><form method="post" action="/admin/appointments/{{.ID}}/delete" data-confirm="Delete this appointment?">
+        <input type="hidden" name="_token" value="{{$.CSRF}}">
+        <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+      </form></td>
+    </tr>
+    {{end}}
+    </tbody>
+  </table>
+  {{else}}<p class="muted">No appointments booked yet.</p>{{end}}
+</div>
+{{end}}

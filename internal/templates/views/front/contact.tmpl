@@ -1,0 +1,20 @@
+{{define "content"}}
+<section class="page-head"><div class="container"><h1>{{$.Tr "nav.contact"}}</h1></div></section>
+<section class="section">
+  <div class="container container-narrow">
+    <form class="card form-card" method="post" action="/contact">
+      <input type="hidden" name="_token" value="{{$.CSRF}}">
+      <div class="form-row">
+        <label>{{$.Tr "public.name"}}<input type="text" name="name" required></label>
+        <label>{{$.Tr "public.email"}}<input type="email" name="email" required></label>
+      </div>
+      <div class="form-row">
+        <label>{{$.Tr "public.phone"}}<input type="tel" name="phone"></label>
+        <label>Subject<input type="text" name="subject"></label>
+      </div>
+      <label>{{$.Tr "public.message"}}<textarea name="message" rows="5" required></textarea></label>
+      <button class="btn btn-primary" type="submit">{{$.Tr "public.send"}}</button>
+    </form>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,49 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Lang}}" dir="{{if or (eq .Lang "ar") (eq .Lang "fa")}}rtl{{else}}ltr{{end}}">
+<head>
+{{template "head_common" .}}
+<title>{{.Title}} · {{.AppName}}</title>
+</head>
+<body class="app-body">
+<aside class="sidebar" id="sidebar">
+  <a class="brand light" href="/dashboard"><span class="brand-mark">v</span> {{.AppName}}</a>
+  <nav class="side-nav" aria-label="Main">
+    <span class="side-label">Workspace</span>
+    <a href="/dashboard" class="side-link {{if eq .Path "/dashboard"}}active{{end}}">{{template "ico-grid"}} Dashboard</a>
+    <a href="/dashboard/cards" class="side-link {{if hasPrefix .Path "/dashboard/cards"}}active{{end}}">{{template "ico-cards"}} My vCards</a>
+    <span class="side-label">Grow</span>
+    <a href="/dashboard/store" class="side-link {{if hasPrefix .Path "/dashboard/store"}}active{{end}}">{{template "ico-store"}} WhatsApp store</a>
+    <a href="/dashboard/nfc" class="side-link {{if hasPrefix .Path "/dashboard/nfc"}}active{{end}}">{{template "ico-nfc"}} NFC cards</a>
+    <a href="/dashboard/affiliate" class="side-link {{if hasPrefix .Path "/dashboard/affiliate"}}active{{end}}">{{template "ico-gift"}} Affiliate</a>
+    <span class="side-label">Account</span>
+    <a href="/dashboard/subscription" class="side-link {{if eq .Path "/dashboard/subscription"}}active{{end}}">{{template "ico-credit"}} Subscription</a>
+    <a href="/dashboard/profile" class="side-link {{if eq .Path "/dashboard/profile"}}active{{end}}">{{template "ico-user"}} Profile</a>
+    {{if .User}}{{if .User.IsSuperAdmin}}
+    <div class="side-sep"></div>
+    <a href="/admin" class="side-link admin-link">{{template "ico-shield"}} Admin panel</a>
+    {{end}}{{end}}
+  </nav>
+  <div class="side-foot">
+    {{if .User}}<div class="side-user"><span class="avatar">{{initial .User.FirstName}}</span><div><b>{{.User.FullName}}</b><small>{{.User.Email}}</small></div></div>{{end}}
+    <a href="/" class="side-link">{{template "ico-external"}} Visit website</a>
+    <form method="post" action="/logout" class="inline-form">
+      <input type="hidden" name="_token" value="{{.CSRF}}">
+      <button class="link-btn" type="submit">{{template "ico-logout"}} Log out</button>
+    </form>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="app-main">
+  <header class="topbar">
+    <button class="nav-toggle dark" id="navToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <div class="topbar-title">{{.Title}}</div>
+    <div class="topbar-user">{{if .User}}<span class="avatar">{{initial .User.FirstName}}</span><span class="uname">{{.User.FullName}}</span>{{end}}</div>
+  </header>
+  {{template "flash" .}}
+  <main class="container-wide">
+  {{block "content" .}}{{end}}
+  </main>
+</div>
+<script src="/assets/js/vcards-ui.js"></script>
+</body>
+</html>{{end}}

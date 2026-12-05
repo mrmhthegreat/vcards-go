@@ -1,0 +1,18 @@
+/* vCards Go — theme 07 "Slate" (ported from original vcard7.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t7 {
+  --vc-a: #2e4d5c; --vc-a2: #5b8291;
+  --vc-bg: #ecf0f3; --vc-surface: #ffffff; --vc-text: #1c4854; --vc-muted: #7d8fa0;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #ecf0f3; color: #1c4854;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t7 h1, .theme-t7 h2, .theme-t7 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t7 .vc-service,.theme-t7 .vc-product,.theme-t7 .vc-action,.theme-t7 .vc-facts div,.theme-t7 .vc-contact-row{
+  background:#ffffff}
+.theme-t7 .vc-quote{background:#ffffff}
+.theme-t7 .vc-heading{color:#2e4d5c}
+.theme-t7 .hero-frame .vc-cover-bg{background:#ffffff}
+.theme-t7 .vc-btn{background:#2e4d5c; color:#fff}
+.theme-t7 .vc-btn:hover{filter:brightness(1.08)}
+}

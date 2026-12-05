@@ -1,0 +1,17 @@
+/* vCards Go — theme 04 "Evergreen" (ported from original vcard4.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t4 {
+  --vc-a: #134e5e; --vc-a2: #71b280;
+  --vc-bg: #eaf2ee; --vc-surface: #ffffff; --vc-text: #141414; --vc-muted: #5c6b64;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #eaf2ee; color: #141414;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t4 h1, .theme-t4 h2, .theme-t4 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t4 .vc-service,.theme-t4 .vc-product,.theme-t4 .vc-action,.theme-t4 .vc-facts div,.theme-t4 .vc-contact-row{
+  background:#ffffff}
+.theme-t4 .vc-quote{background:#ffffff}
+.theme-t4 .vc-heading{color:#134e5e}
+.theme-t4 .vc-btn{background:#134e5e; color:#fff}
+.theme-t4 .vc-btn:hover{filter:brightness(1.08)}
+}

@@ -1,0 +1,18 @@
+/* vCards Go — theme 14 "Peach" (ported from original vcard14.css) */
+@import url('https://fonts.googleapis.com/css2?family=Merienda:wght@400;500;600;700;800&display=swap');
+.theme-t14 {
+  --vc-a: #ff5a0e; --vc-a2: #ff8f52;
+  --vc-bg: #ffcdad; --vc-surface: #fff6ee; --vc-text: #282c32; --vc-muted: #a9afb8;
+  --vc-display: "Merienda", Georgia, serif;
+  background: #ffcdad; color: #282c32;
+  font-family: "Merienda", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t14 h1, .theme-t14 h2, .theme-t14 h3 { font-family: "Merienda", Georgia, serif; }
+.theme-t14 .vc-service,.theme-t14 .vc-product,.theme-t14 .vc-action,.theme-t14 .vc-facts div,.theme-t14 .vc-contact-row{
+  background:#fff6ee}
+.theme-t14 .vc-quote{background:#fff6ee}
+.theme-t14 .vc-heading{color:#ff5a0e}
+.theme-t14 .vc-btn{border-radius:999px}
+.theme-t14 .vc-btn{background:#ff5a0e; color:#fff}
+.theme-t14 .vc-btn:hover{filter:brightness(1.08)}
+}

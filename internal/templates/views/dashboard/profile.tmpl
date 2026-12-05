@@ -1,0 +1,41 @@
+{{define "content"}}
+{{with .User}}
+<h1>Profile</h1>
+<div class="grid-2">
+  <form class="card form-card" method="post" action="/dashboard/profile">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <h2>Personal details</h2>
+    <div class="form-row">
+      <label>{{$.Tr "auth.first_name"}}<input type="text" name="first_name" value="{{.FirstName}}" required></label>
+      <label>{{$.Tr "auth.last_name"}}<input type="text" name="last_name" value="{{.LastName}}" required></label>
+    </div>
+    <div class="form-row">
+      <label>{{$.Tr "auth.email"}}<input type="email" value="{{.Email}}" disabled></label>
+      <label>{{$.Tr "auth.phone"}}<input type="tel" name="contact" value="{{.Contact}}"></label>
+    </div>
+    <label>Interface language
+      <select name="language">
+        {{$l := .Language}}
+        <option value="en" {{if eq $l "en"}}selected{{end}}>English</option>
+        <option value="es" {{if eq $l "es"}}selected{{end}}>Español</option>
+        <option value="fr" {{if eq $l "fr"}}selected{{end}}>Français</option>
+        <option value="de" {{if eq $l "de"}}selected{{end}}>Deutsch</option>
+        <option value="pt" {{if eq $l "pt"}}selected{{end}}>Português</option>
+        <option value="ar" {{if eq $l "ar"}}selected{{end}}>العربية</option>
+        <option value="hi" {{if eq $l "hi"}}selected{{end}}>हिन्दी</option>
+        <option value="zh" {{if eq $l "zh"}}selected{{end}}>中文</option>
+      </select>
+    </label>
+    <button class="btn btn-primary" type="submit">{{$.Tr "common.save"}}</button>
+  </form>
+  <form class="card form-card" method="post" action="/dashboard/change-password">
+    <input type="hidden" name="_token" value="{{$.CSRF}}">
+    <h2>Change password</h2>
+    <label>Current password<input type="password" name="current_password" required></label>
+    <label>New password<input type="password" name="password" minlength="8" required></label>
+    <label>{{$.Tr "auth.password_confirm"}}<input type="password" name="password_confirmation" minlength="8" required></label>
+    <button class="btn btn-primary" type="submit">Update password</button>
+  </form>
+</div>
+{{end}}
+{{end}}

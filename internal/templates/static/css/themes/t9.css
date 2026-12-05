@@ -1,0 +1,17 @@
+/* vCards Go — theme 09 "Flamingo" (ported from original vcard9.css) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+.theme-t9 {
+  --vc-a: #b24592; --vc-a2: #f15f79;
+  --vc-bg: #fdeef2; --vc-surface: #ffffff; --vc-text: #181818; --vc-muted: #808080;
+  --vc-display: "Inter", Georgia, serif;
+  background: #fdeef2; color: #181818;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t9 h1, .theme-t9 h2, .theme-t9 h3 { font-family: "Inter", Georgia, serif; }
+.theme-t9 .vc-service,.theme-t9 .vc-product,.theme-t9 .vc-action,.theme-t9 .vc-facts div,.theme-t9 .vc-contact-row{
+  background:#ffffff}
+.theme-t9 .vc-quote{background:#ffffff}
+.theme-t9 .vc-heading{color:#b24592}
+.theme-t9 .vc-btn{background:#b24592; color:#fff}
+.theme-t9 .vc-btn:hover{filter:brightness(1.08)}
+}

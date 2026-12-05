@@ -1,0 +1,18 @@
+/* vCards Go — theme 23 "Olive" (ported from original vcard23.css) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+.theme-t23 {
+  --vc-a: #665d1e; --vc-a2: #9a8d3f;
+  --vc-bg: #e7e6db; --vc-surface: #ffffff; --vc-text: #2c2a1c; --vc-muted: #6e6a4d;
+  --vc-display: "Poppins", Georgia, serif;
+  background: #e7e6db; color: #2c2a1c;
+  font-family: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+.theme-t23 h1, .theme-t23 h2, .theme-t23 h3 { font-family: "Poppins", Georgia, serif; }
+.theme-t23 .vc-service,.theme-t23 .vc-product,.theme-t23 .vc-action,.theme-t23 .vc-facts div,.theme-t23 .vc-contact-row{
+  background:#ffffff}
+.theme-t23 .vc-quote{background:#ffffff}
+.theme-t23 .vc-heading{color:#665d1e}
+.theme-t23 .hero-frame .vc-cover-bg{background:#ffffff}
+.theme-t23 .vc-btn{background:#665d1e; color:#fff}
+.theme-t23 .vc-btn:hover{filter:brightness(1.08)}
+}

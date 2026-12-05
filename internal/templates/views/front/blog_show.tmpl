@@ -1,0 +1,12 @@
+{{define "content"}}
+{{with .Data}}
+<article class="section">
+  <div class="container container-narrow">
+    <a class="text-link" href="/blog">← {{$.Tr "nav.blog"}}</a>
+    <h1 class="post-title">{{.Post.Title}}</h1>
+    <time class="muted">{{.Post.CreatedAt.Format "Jan 2, 2006"}}</time>
+    <p class="post-text">{{.Post.Description | nl2br}}</p>
+  </div>
+</article>
+{{end}}
+{{end}}
